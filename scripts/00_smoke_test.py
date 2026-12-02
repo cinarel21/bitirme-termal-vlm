@@ -79,7 +79,7 @@ for c in crops:
     inputs = V.build_inputs(vlm, V.prepare_image(c["path"]), V.PROMPTS["free"])
     gen = V.generate_reasoning(vlm, inputs, args.max_new)
     rlen = V.reasoning_length(vlm, gen)
-    sweep, lens_layer = {}, {}
+    sweep, lens_layer, lens_curve = {}, {}, {}
     for b in budgets:
         ids = V.forced_sequence(vlm, inputs, gen, min(b, rlen))
         o = V.forward(vlm, inputs, ids, output_hidden_states=True)
@@ -87,11 +87,13 @@ for c in crops:
         d = V.logit_lens(vlm, o.hidden_states)
         s = np.sign(d[-1])
         lens_layer[b] = next(i for i in range(len(d)) if np.all(np.sign(d[i:]) == s))
+        lens_curve[b] = [float(v) for v in d]
         del o
     att = V.visual_attention_shares(vlm, inputs, gen[:rlen])["image"].mean(0) if rlen else np.array([])
     r = {**c, "reasoning_len": rlen,
          "reasoning": vlm.tok.decode(gen, skip_special_tokens=True),
-         "logit_diff": sweep, "decision_layer": lens_layer,
+         "logit_diff": sweep, "decision_layer": lens_layer, "lens_curve": lens_curve,
+         "image_attention": [float(v) for v in att],
          "image_attention_first_last": [float(att[:16].mean()), float(att[-16:].mean())] if len(att) >= 32 else None}
     results.append(r)
     torch.cuda.empty_cache()

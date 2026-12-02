@@ -1,6 +1,6 @@
-# Termal Görüntülerde Görsel Dil Modellerinin Muhakeme Sürecinin Mekanistik Yorumlanması
+# Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi
 
-**Drone doğrulama üzerine bir uygulama**
+**Drone Tespiti Uygulaması** · İTÜ Fizik Mühendisliği, Bitirme Projesi · Danışman: Prof. Dr. Emre Onur Kahya
 
 Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek karar verebiliyor. Bu proje, termal (kızılötesi) görüntülerde bu düşünme sürecinin **içeride nasıl işlediğini** inceliyor ve bu bilgiyi düşünme maliyetini (token, süre) azaltmak için kullanıyor.
 
@@ -32,6 +32,9 @@ scripts/
   04_patching.py           nedensellik deneyi (aktivasyon yamalama)
   05_analyze.py            özet rapor: B*, karar katmanı, dikkat, probe, erken durdurma
   06_intervene.py          müdahale deneyleri: doğruluk, token, süre karşılaştırması
+  07_figures.py            sunum/rapor şekilleri (veri örnekleri, bütçe, logit lens, dikkat)
+notebooks/
+  01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
 tests/test_core.py         modelden bağımsız birim testleri (CPU)
 docs/                      literatür, deney protokolü, Kaggle rehberi
 ```
