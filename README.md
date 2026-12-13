@@ -33,6 +33,7 @@ scripts/
   05_analyze.py            özet rapor: B*, karar katmanı, dikkat, probe, erken durdurma
   06_intervene.py          müdahale deneyleri: doğruluk, token, süre karşılaştırması
   07_figures.py            sunum/rapor şekilleri (veri örnekleri, bütçe, logit lens, dikkat)
+  08_weightwatcher.py      ağırlık spektrumu analizi: katman başına α (GPU gerekmez)
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
 tests/test_core.py         modelden bağımsız birim testleri (CPU)
