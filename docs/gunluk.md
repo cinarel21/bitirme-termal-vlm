@@ -8,7 +8,7 @@
 ## 2026-12-02
 - Başlık kesinleşti, sunum hazırlandı.
 - Şekil betiği ve Kaggle defteri eklendi (ilk veriler).
-- Bitirme 2 için WeightWatcher ile katman analizi planlandı.
+- WeightWatcher ile katman analizi planlandı.
 
 ## 2026-12-13
 - Taslak raporun giriş, arka plan ve yöntem bölümleri yazıldı.

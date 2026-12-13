@@ -1,16 +1,16 @@
-# Taslak rapor (FIZ4901E · teslim: 11 Ocak 2027)
+# Çalışma raporu (taslak)
 
 > Çalışma metni. Köşeli parantezli `[...]` yerler deney sonuçlarıyla doldurulacak. Sonuç bölümüne yalnızca koşulan deneylerin sayıları girer.
 
 **Başlık:** Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması
 
-**Öğrenci:** Elif Beyza Çınar · **Danışman:** Prof. Dr. Emre Onur Kahya
+**Hazırlayan:** Elif Beyza Çınar
 
 ---
 
 ## Özet (taslak)
 
-Düşünen (reasoning) görsel dil modelleri (VLM) bir görüntü hakkında karar vermeden önce uzun bir ara akıl yürütme metni üretir. Bu süreç hesaplama maliyetini artırır ve literatürde düşünce uzadıkça modelin görsel kanıttan uzaklaştığı gösterilmiştir. Termal (kızılötesi) görüntülerde ise VLM'lerin başarımı renkli görüntülere göre belirgin şekilde düşüktür. Bu çalışmada açık ağırlıklı Qwen3-VL-2B-Thinking modelinin termal görüntülerde drone olup olmadığına karar verirken iç temsillerinde neler olduğu mekanistik yorumlanabilirlik araçlarıyla incelenmektedir: kararın düşüncenin hangi anında ve hangi katmanda oluştuğu (logit lens, doğrusal probe), düşünme boyunca dikkatin görüntüye ve drone bölgesine ne kadar yöneldiği (dikkat payı) ve kararın gerçekten termal kanıta dayanıp dayanmadığı (aktivasyon yamalama). Bitirme 1 kapsamında ölçüm altyapısı kurulmuş ve ilk iki soru için deneyler başlatılmıştır. Bitirme 2'de bu bulgular, modeli yeniden eğitmeden düşünme sürecine müdahale ederek daha kısa ve görsel kanıta daha bağlı akıl yürütme elde etmek için kullanılacaktır.
+Düşünen (reasoning) görsel dil modelleri (VLM) bir görüntü hakkında karar vermeden önce uzun bir ara akıl yürütme metni üretir. Bu süreç hesaplama maliyetini artırır ve literatürde düşünce uzadıkça modelin görsel kanıttan uzaklaştığı gösterilmiştir. Termal (kızılötesi) görüntülerde ise VLM'lerin başarımı renkli görüntülere göre belirgin şekilde düşüktür. Bu çalışmada açık ağırlıklı Qwen3-VL-2B-Thinking modelinin termal görüntülerde drone olup olmadığına karar verirken iç temsillerinde neler olduğu mekanistik yorumlanabilirlik araçlarıyla incelenmektedir: kararın düşüncenin hangi anında ve hangi katmanda oluştuğu (logit lens, doğrusal probe), düşünme boyunca dikkatin görüntüye ve drone bölgesine ne kadar yöneldiği (dikkat payı) ve kararın gerçekten termal kanıta dayanıp dayanmadığı (aktivasyon yamalama). 1. aşamada ölçüm altyapısı kurulmuş ve ilk iki soru için deneyler başlatılmıştır. 2. aşamada bu bulgular, modeli yeniden eğitmeden düşünme sürecine müdahale ederek daha kısa ve görsel kanıta daha bağlı akıl yürütme elde etmek için kullanılacaktır.
 
 ## 1. Giriş
 
@@ -24,11 +24,11 @@ Düşünen (reasoning) görsel dil modelleri (VLM) bir görüntü hakkında kara
 ### 1.2 Araştırma soruları
 | | Soru | Dönem |
 |---|---|---|
-| AS1 | Drone kararı iç temsillerde ne zaman (hangi token, hangi katman) oluşuyor? | Bitirme 1 |
-| AS2 | Düşünme boyunca dikkatin görüntüye ve drone bölgesine giden payı nasıl değişiyor? | Bitirme 1 |
-| AS3 | Karar termal kanıttan mı, dil önyargısından mı geliyor? | Bitirme 2 |
-| AS4 | Kararın erken oluştuğunu gösteren iç sinyal gereksiz düşünmeyi kesmek için kullanılabilir mi? | Bitirme 2 |
-| AS5 | Eğitimsiz müdahalelerle (durma yönü, görsel dikkat güçlendirme, termal→RGB temsil kaydırma) daha kısa ve daha doğru düşünme elde edilebilir mi? | Bitirme 2 |
+| AS1 | Drone kararı iç temsillerde ne zaman (hangi token, hangi katman) oluşuyor? | 1. aşama |
+| AS2 | Düşünme boyunca dikkatin görüntüye ve drone bölgesine giden payı nasıl değişiyor? | 1. aşama |
+| AS3 | Karar termal kanıttan mı, dil önyargısından mı geliyor? | 2. aşama |
+| AS4 | Kararın erken oluştuğunu gösteren iç sinyal gereksiz düşünmeyi kesmek için kullanılabilir mi? | 2. aşama |
+| AS5 | Eğitimsiz müdahalelerle (durma yönü, görsel dikkat güçlendirme, termal→RGB temsil kaydırma) daha kısa ve daha doğru düşünme elde edilebilir mi? | 2. aşama |
 
 ### 1.3 Katkı (bildiğimiz kadarıyla)
 Mekanistik yorumlanabilirlik, düşünme verimliliği ve termal VLM başarımı literatürde ayrı ayrı çalışılmıştır. Bu üçünü birleştirip termal görüntüde düşünen bir VLM'in iç işleyişini inceleyen bir çalışma taramamızda bulunamamıştır (bkz. `literatur.md`, "Boşluk").
@@ -50,7 +50,7 @@ Mekanistik yorumlanabilirlik, düşünme verimliliği ve termal VLM başarımı 
 - **Doğrusal probe:** Belirli bir katman ve düşünce anındaki temsilden nihai kararı tahmin eden basit bir lojistik regresyon. Yüksek başarı, bilginin o noktada temsilde doğrusal olarak bulunduğunu gösterir.
 - **Dikkat payı:** Üretilen her düşünce tokenının dikkatinin ne kadarının görüntü tokenlarına, ne kadarının drone kutusuna karşılık gelen tokenlara gittiği.
 - **Aktivasyon yamalama:** Drone'u silinmiş (inpaint) görüntüyle çalıştırılan modelin belirli katmanlarına temiz görüntünün aktivasyonları yerleştirilir; kararın geri gelmesi o katmanın nedensel rolünü gösterir.
-- **Ağırlık spektrumu (WeightWatcher):** Her katmanın ağırlık matrisi W için WᵀW'nin özdeğer dağılımına güç yasası uydurulur; üs α, rastgele matris teorisine göre katmanın ne kadar iyi eğitildiğinin veri gerektirmeyen bir göstergesidir (α≈2–6 iyi, büyük α az eğitilmiş) [Martin & Mahoney, 2021]. Bitirme 2'de karar katmanlarıyla karşılaştırılacak.
+- **Ağırlık spektrumu (WeightWatcher):** Her katmanın ağırlık matrisi W için WᵀW'nin özdeğer dağılımına güç yasası uydurulur; üs α, rastgele matris teorisine göre katmanın ne kadar iyi eğitildiğinin veri gerektirmeyen bir göstergesidir (α≈2–6 iyi, büyük α az eğitilmiş) [Martin & Mahoney, 2021]. 2. aşamada karar katmanlarıyla karşılaştırılacak.
 
 ## 3. İlgili çalışmalar
 Ayrıntılı ve kaynaklı liste: `docs/literatur.md`. Rapor için özet gruplar:
@@ -83,16 +83,16 @@ Ayrıntılı ve kaynaklı liste: `docs/literatur.md`. Rapor için özet gruplar:
 4. Dikkat payı: her düşünce adımında görüntü tokenlarına ve drone bölgesi tokenlarına giden dikkat; ilk 32 ve son 32 token karşılaştırması.
 
 ### 4.5 Yazılım
-Tüm kod `github.com/cinarel21/bitirme-termal-vlm` adresindedir. Model gerektirmeyen bileşenler birim testleriyle doğrulanmıştır. GPU deneyleri Kaggle (T4, 16 GB) üzerinde koşulur.
+Tüm kod `github.com/cinarel21/termal-vlm` adresindedir. Model gerektirmeyen bileşenler birim testleriyle doğrulanmıştır. GPU deneyleri Kaggle (T4, 16 GB) üzerinde koşulur.
 
-## 5. Bitirme 1 bulguları
+## 5. 1. aşama bulguları
 > Kaggle deneyleri tamamlandıkça doldurulacak. Burada uydurma sayı yok.
 
 - 5.1 Veri seti özeti ve örnek görüntüler: `[Şekil: 01_veri_ozeti, 02_termal_rgb_ornekler, 03_kirpmalar]`
 - 5.2 İlk deneme (n = `[...]`): bütçeye göre karar `[Şekil: 04_butce_karar]`, karar katmanı `[Şekil: 05_logit_lens]`, görsel dikkat `[Şekil: 06_dikkat]`
 - 5.3 IR val üzerinde AS1/AS2 (n = `[...]`): B\* dağılımı `[...]`, kararsızlık oranı `[...]`, probe sonuçları `[...]`
 
-## 6. Bitirme 2 planı
+## 6. 2. aşama planı
 - AS3: aktivasyon yamalama (tüm görüntü tokenları ve yalnız drone bölgesi).
 - AS4: probe tabanlı erken durdurma; token tasarrufu ve doğruluk kaybı.
 - AS5: durma yönü, görsel dikkat güçlendirme, termal→RGB temsil kaydırma; doğruluk, token, süre.
@@ -104,9 +104,7 @@ Tüm kod `github.com/cinarel21/bitirme-termal-vlm` adresindedir. Model gerektirm
 |---|---|
 | Aralık 2026 | Kaggle'da veri incelemesi, ilk deneme, şekiller |
 | Aralık 2026 – Ocak 2027 | IR val üzerinde AS1/AS2 (≈200 kırpma) |
-| 11 Ocak 2027 | Taslak rapor |
-| 18–20 Ocak 2027 | Sunum |
-| 20 Ocak 2027 | Son rapor |
+| Ocak 2027 | 1. aşama raporu |
 
 ## Kaynaklar (taslak)
 BibTeX kayıtları arXiv sayfalarından alınacak; yazar adları elle yazılmayacak. Liste: `docs/literatur.md`.

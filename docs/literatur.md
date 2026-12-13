@@ -85,10 +85,10 @@ Taramada **termal görüntülerde VLM'lerin mekanistik yorumlamasını yapan bir
 43. **Viscot-steer** — [arXiv 2611.11209](https://arxiv.org/pdf/2611.11209) — görsel düşünce zincirinde steering (yalnızca başlık doğrulandı, tam metin okunmalı).
 44. Görsel dikkat güçlendirme uygulaması: Hugging Face [AttentionInterface](https://huggingface.co/docs/transformers/attention_interface) belgesi.
 
-## I. Ağırlık spektrumu (Bitirme 2)
+## I. Ağırlık spektrumu
 
 44. **Implicit Self-Regularization in Deep Neural Networks: Evidence from Random Matrix Theory** — Martin & Mahoney, JMLR 2021. [arXiv 1810.01075](https://arxiv.org/abs/1810.01075) — ağır kuyruklu özdeğer dağılımı ve α üssü.
-45. **Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data** — Nature Communications 2021. [arXiv 2002.06716](https://arxiv.org/abs/2002.06716) · [WeightWatcher](https://github.com/CalculatedContent/WeightWatcher) — veri olmadan katman kalitesi. Danışman önerisi.
+45. **Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data** — Nature Communications 2021. [arXiv 2002.06716](https://arxiv.org/abs/2002.06716) · [WeightWatcher](https://github.com/CalculatedContent/WeightWatcher) — veri olmadan katman kalitesi.
 
 ## G. Veri ve model
 
