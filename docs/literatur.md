@@ -10,6 +10,7 @@ Tarama tarihi: Kasım 2026. Özetler arama sonuçları ve makale özetlerinden d
 | Düşünen VLM'lerde görsel temellendirme | Uzun düşünmede görsel dikkatin azaldığı ve halüsinasyonun arttığı gösterilmiş | Genel RGB benchmark'ları. Termal ve küçük hedef yok. Mekanizmanın nedenselliği tartışmalı. |
 | İç sinyalle erken durdurma | Metin modellerinde gizli durumun sonucu erkenden taşıdığı gösterilmiş | VLM'de, görsel güvenlik görevinde ve termalde yok. |
 | VLM ve termal görüntü | Benchmark'lar modellerin termalde başarısız olduğunu ve dil önyargısına dayandığını gösteriyor | Neden başarısız oldukları içeriden incelenmemiş. |
+| Ağırlık spektrumuna göre düzeltme (HT-SR) | WeightWatcher α'sına göre katman başına öğrenme oranı, budama oranı, LoRA dağıtımı; SVD ile rank azaltma (LASER) | Hep metin modellerinde (ve CIFAR gibi görüntü sınıflandırmada) denenmiş. Düşünen VLM'de, termal görevde ve iç mekanizma bulgularıyla (logit lens) birlikte yok. |
 
 Taramada **termal görüntülerde VLM'lerin mekanistik yorumlamasını yapan bir çalışma bulunamadı.** Yenilik iddiası: "Bildiğimiz kadarıyla, termal görüntülerde görsel dil modellerinin muhakeme sürecini mekanistik olarak inceleyen ve bu bulguları muhakeme maliyetini azaltmak için kullanan ilk çalışmalardan biri."
 
@@ -89,6 +90,21 @@ Taramada **termal görüntülerde VLM'lerin mekanistik yorumlamasını yapan bir
 
 44. **Implicit Self-Regularization in Deep Neural Networks: Evidence from Random Matrix Theory** — Martin & Mahoney, JMLR 2021. [arXiv 1810.01075](https://arxiv.org/abs/1810.01075) — ağır kuyruklu özdeğer dağılımı ve α üssü.
 45. **Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data** — Nature Communications 2021. [arXiv 2002.06716](https://arxiv.org/abs/2002.06716) · [WeightWatcher](https://github.com/CalculatedContent/WeightWatcher) — veri olmadan katman kalitesi.
+
+46. **Eliciting Latent Predictions from Transformers with the Tuned Lens** — Belrose vd. [arXiv 2303.08112](https://arxiv.org/abs/2303.08112) — logit lensin (nostalgebraist, 2020) katman başına öğrenilmiş afin düzeltmeyle daha güvenilir hali. Logit lensin bazı modellerde yanlı olduğunu gösteriyor: bizim logit lens okumalarımız için sınırlılık notu.
+
+### I-2. Ağırlık spektrumuna göre düzeltme (2026-12-14 eklendi, özetler doğrulandı)
+
+47. **Temperature Balancing, Layer-wise Weight Analysis, and Neural Network Training (TempBalance)** — Zhou vd., NeurIPS 2023 (spotlight). [arXiv 2312.00359](https://arxiv.org/abs/2312.00359) — katman başına öğrenme oranını α'ya göre ayarlıyor; CIFAR/SVHN/TinyImageNet'te SGD ve spektral norm düzenlileştirmesinden iyi.
+48. **Model Balancing Helps Low-data Training and Fine-tuning** — Liu vd., EMNLP 2024 (oral). [arXiv 2410.12178](https://arxiv.org/abs/2410.12178) — az veride katman kalitesi dengesizleşiyor; TempBalance ile ince ayarda kazanç, veri azaldıkça artıyor. **Bizim az veriyle hedefli LoRA fikrimizin dayanağı.**
+49. **AlphaPruning** — Lu vd., NeurIPS 2024. [arXiv 2410.10912](https://arxiv.org/abs/2410.10912) — budama oranlarını α'ya göre dağıtıyor; iyi eğitilmiş (düşük α) katmanlar daha az budanıyor. Veri ve gradyan gerektirmiyor.
+50. **AlphaLoRA: Assigning LoRA Experts Based on Layer Training Quality** — EMNLP 2024. [arXiv 2410.10054](https://arxiv.org/abs/2410.10054) — LoRA uzmanlarını katman kalitesine (α) göre dağıtıyor; eğitimsiz bir atama.
+51. **AlphaDecay** — [arXiv 2506.14562](https://arxiv.org/abs/2506.14562) — ağırlık azaltmayı (weight decay) modül başına α'ya göre ayarlıyor.
+52. **The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction (LASER)** — Sharma, Ash, Misra; ICLR 2024. [arXiv 2312.13558](https://arxiv.org/abs/2312.13558) · [kod](https://github.com/pratyushasharma/laser) — seçilmiş matrislerin küçük tekil bileşenlerini atınca bazı muhakeme görevlerinde doğruluk artıyor; kazanç genelde geç katmanlarda, erken katmanlarda bozuluyor. **Bizim 10_agirlik_duzenleme deneyinin doğrudan karşılığı.**
+53. **WeightWatcher SVDSmoothing** — kütüphane işlevi (v0.7.7 kaynak kodunda doğrulandı): `method=LAMBDA_MIN` seçilince her matriste yalnızca güç yasası kuyruğundaki `num_pl_spikes` bileşen tutuluyor. Makalesi yok; kod referansı olarak verilmeli. Bizdeki `tail:` koşulu bununla aynı kural.
+54. **Nullu** (tam başlığı arXiv sayfasından teyit et) — [arXiv 2412.13817](https://arxiv.org/abs/2412.13817) — LVLM ağırlıklarını, doğru/halüsinasyonlu öznitelik farkından çıkarılan düşük ranklı alana dik hale getiriyor; ek çıkarım maliyeti yok. Veriyle yönlendirilen ağırlık düzenlemesi (yalnızca özet doğrulandı). Benzer: HIME [2602.18711](https://arxiv.org/html/2602.18711).
+
+Arama notu: LASER tarzı rank azaltmanın VLM'de görsel tanıma/halüsinasyon için uygulandığı bir çalışma bulunamadı (aynı adı taşıyan iki farklı 2026 VLM yöntemi rank azaltma değil, verimlilik ve kod çözme üzerine).
 
 ## G. Veri ve model
 
