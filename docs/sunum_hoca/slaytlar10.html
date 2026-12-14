@@ -155,6 +155,9 @@ h1{font-size:66px;margin-bottom:38px}
 .sum p{font:600 46px/1.2 Rubik;color:#fff}
 .sum small{display:block;font:400 30px "Nunito Sans";color:var(--nsoft);margin-top:6px}
 .note{font-size:24px}
+ol.refs{margin:0;padding-left:34px;columns:2;column-gap:60px;font-size:23px;line-height:1.38;color:#2B3142}
+ol.refs li{break-inside:avoid;margin-bottom:14px}
+ol.refs b{color:var(--hot)}
 .te{flex:1;background:var(--card);border-radius:26px;padding:40px 38px;display:flex;flex-direction:column;gap:14px}
 .te .g{font:700 100px/1 Rubik;color:var(--hot);margin-bottom:10px}
 .te h3{font-size:40px}
@@ -998,7 +1001,7 @@ h1{font-size:66px;margin-bottom:38px}
 
 <section class="s">
   <div class="sec"><i></i>DENEY 2 · LORA</div>
-  <h1>LoRA: model donuk, küçük ek parça eğitilir</h1>
+  <h1>Neden LoRA? Küçük ve hedefli değişiklik</h1>
   <div class="row grow" style="gap:50px;align-items:center">
     <div style="flex:none"><svg width="980" height="520" viewBox="0 0 980 520">
 <rect x="40" y="70" width="330" height="330" rx="18" fill="#B9B3A6"/>
@@ -1029,7 +1032,7 @@ h1{font-size:66px;margin-bottom:38px}
 <text x="708.0" y="452.0" font-family="Nunito Sans" font-size="26" fill="#B8410E" text-anchor="middle" font-weight="800" >küçük ek parça · eğitilir</text>
 <text x="708.0" y="486.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="400" >2,2 milyon · modelin %0,1'i</text>
 </svg></div>
-    <div class="kw"><div><span class="pill">Eğitim</span><span>609 termal kırpma · 300 adım</span></div><div><span class="pill">Hedef</span><span>layer 17–23</span></div><div><span class="pill">Kontrol</span><span>layer 8–14</span></div></div>
+    <div class="kw"><div><span class="pill">Neden?</span><span>pruning dili bozdu; daha küçük bir değişiklik lazım</span></div><div><span class="pill">Yer seçilir</span><span>hedef 17–23 · kontrol 8–14</span></div><div><span class="pill">Eğitim</span><span>609 termal kare · 300 adım</span></div><div><span class="pill">Geri alınır</span><span>parça çıkınca model eski hali</span></div></div>
   </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>20 / 24</span></div>
 </section>
 
@@ -1198,6 +1201,12 @@ h1{font-size:66px;margin-bottom:38px}
   <h1>Dört cümlede</h1>
   <div class="sum" style="flex:1;min-height:0;grid-auto-rows:1fr"><div><div class="no">1</div><p>Görüyor<small>içeride ayırt ediyor · AUROC 0,95</small></p></div><div><div class="no">2</div><p>Bozulma<small>karar layer 18–22'de değişiyor · weights 17–23'te zayıf</small></p></div><div><div class="no">3</div><p>Pruning<small>recall arttı, ama dil bozuldu</small></p></div><div><div class="no">4</div><p>LoRA 8–14<small>recall %5 → %87 · dil sağlam</small></p></div></div>
   <p style="font:700 60px Rubik;color:var(--o);margin-top:34px;text-align:center;flex:none">Teşekkürler</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>24 / 24</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>KAYNAKÇA</div>
+  <h1>Kaynaklar</h1>
+  <ol class="refs"><li><b>Logit lens</b> · nostalgebraist (2020). interpreting GPT: the logit lens. LessWrong.</li><li><b>Tuned lens</b> · Belrose vd. (2023). Eliciting Latent Predictions from Transformers with the Tuned Lens. arXiv:2303.08112</li><li><b>VLM yorumlama</b> · Towards Interpreting Visual Information Processing in Vision-Language Models. ICLR 2025. arXiv:2410.07149</li><li><b>Reasoning VLM</b> · More Thinking, Less Seeing? Assessing Amplified Hallucination in Multimodal Reasoning Models. NeurIPS 2025. arXiv:2505.21523</li><li><b>ThermEval</b> · ThermEval: A Structured Benchmark for Evaluation of Vision-Language Models on Thermal Imagery (2026). arXiv:2602.14989</li><li><b>WeightWatcher</b> · Martin vd. (2021). Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data. Nature Communications. arXiv:2002.06716</li><li><b>Random matrix</b> · Martin &amp; Mahoney (2021). Implicit Self-Regularization in Deep Neural Networks: Evidence from Random Matrix Theory. JMLR. arXiv:1810.01075</li><li><b>LASER</b> · Sharma, Ash &amp; Misra (2024). The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction. ICLR 2024. arXiv:2312.13558</li><li><b>AlphaLoRA</b> · AlphaLoRA: Assigning LoRA Experts Based on Layer Training Quality. EMNLP 2024. arXiv:2410.10054</li><li><b>LoRA</b> · Hu vd. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685</li><li><b>Model</b> · Qwen Team (2025). Qwen3-VL Technical Report. arXiv:2511.21631</li><li><b>Veri</b> · Jiang vd. (2021). Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking. arXiv:2101.08466</li></ol><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Kaynaklar</span></div>
 </section>
 
 <section class="s">
