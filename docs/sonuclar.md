@@ -50,3 +50,66 @@ Qwen3-VL-2B-Thinking, yalnızca dil modelinin 28 katmanı (katman başına 7 mat
 En yüksek tek matris α'ları: katman 17 (22,3) ve 20 (17,1). Tam tablo: Kaggle çıktısı `ww_alpha_per_layer.csv`.
 
 Gözlem: bandın üstüne çıkan (WeightWatcher'a göre daha az eğitilmiş) katmanlar 17–23; ilk denemede karar katmanı 19–22. Örtüşme ilginç ama n = 4'e dayanıyor; α'nın büyük dil modellerinde yorumu da tartışmalı. 2. aşamada hedefli ince ayar için aday katmanlar.
+
+## 2026-12-14 · Ağırlıkları doğrudan değiştirme (`10_agirlik_duzenleme.py`)
+
+Ortam: bulut makinesi, CPU (4 çekirdek), bf16, model HuggingFace'ten. Veri: Anti-UAV300 kopyası
+`CornBac0n/Anti-UAV-RGBT` (HF; yapı resmi sürümle aynı, 318 video), `02_build_crops.py --frames-per-video 2`.
+Her videodan ilk seçilen kare: drone'lu kırpma + aynı kareden drone'suz kırpma (`--per-video 1`).
+Karar B=0 (düşünmeden hemen "DECISION:" ile zorlanmış), Δ = logit YES − logit NO, istem `free`.
+TPR = drone'lu kırpmada Δ>0, TNR = drone'suzda Δ≤0, denge = (TPR+TNR)/2, AUROC Δ'dan.
+ΔAUROC için 1000 eşli bootstrap. Dil sağlığı: 6 sabit İngilizce cümlede token başına kayıp (düşük = iyi).
+`@-9`: aynı matris türleri, aynı tutulan rank oranı, 8–14. katmanlarda (kontrol).
+
+### Doğrulama taraması (val, 129 kırpma: 67 drone'lu + 62 drone'suz)
+
+| Koşul | AUROC | ΔAUROC %95 | Denge | TPR | TNR | Dil kaybı |
+|---|---|---|---|---|---|---|
+| düzenlemesiz | 0,975 | | 0,619 | 0,24 | 1,00 | 2,83 |
+| WW kuyruğu, α>6 (17–23, 26 matris) | 0,854 | [−0,181, −0,065] | 0,649 | 0,30 | 1,00 | 4,50 |
+| aynısı 8–14 | 0,668 | [−0,415, −0,202] | 0,524 | 1,00 | 0,05 | 3,39 |
+| %50 rank tut, 49 matris (17–23) | 0,897 | [−0,134, −0,024] | 0,649 | 0,30 | 1,00 | 4,59 |
+| aynısı 8–14 | 0,782 | [−0,271, −0,124] | 0,604 | 0,22 | 0,98 | 3,30 |
+| %10 rank tut, MLP (17–23, LASER tarzı) | 0,985 | [−0,001, +0,030] | 0,500 | 1,00 | 0,00 | 4,51 |
+| aynısı 8–14 | 0,307 | [−0,758, −0,567] | 0,500 | 1,00 | 0,00 | 3,53 |
+| WW kuyruğu, yalnız dikkat (17–23, 13 matris) | 0,785 | [−0,269, −0,123] | 0,619 | 0,24 | 1,00 | 3,47 |
+| aynısı 8–14 | 0,846 | [−0,194, −0,060] | 0,798 | 0,81 | 0,79 | 2,94 |
+| WW kuyruğu, tüm katmanlar (0–27) | 0,131 | [−0,917, −0,756] | 0,191 | 0,27 | 0,11 | 16,24 |
+
+Gözlemler:
+- Düzenlemesiz model drone'lu/drone'suz kırpmaları içeride çok iyi ayırıyor (AUROC 0,975) ama eşik 0'da
+  drone'ların yalnız %24'üne EVET diyor. Doğrulamada en iyi eşik (Δ = −4,9) ile denge doğruluğu 0,947
+  (örneklem içi): hatanın çoğu ayırt etmede değil, karar eşiğinde.
+- Hiçbir veri gerektirmeyen düzenleme AUROC'u belirgin artırmadı; hepsi dil kaybını artırdı.
+- Aynı düzenleme 17–23'te yapılınca 4 çiftin 3'ünde ayırt etme 8–14'tekinden daha iyi korundu.
+  En büyük fark LASER tarzı MLP kırpmada: 17–23'te 0,985, 8–14'te 0,307. İstisna: yalnız dikkat
+  matrislerinde kontrol (8–14) daha iyi çıktı ve eşiği kaydırdı (denge 0,798).
+- WeightWatcher SVDSmoothing kuralını bütün modele uygulamak modeli çökertiyor (dil kaybı 16,2).
+- 17–23'teki "zayıf" (α > 6) matrislerin küçük bileşenleri gürültü değil: atılınca dil bozuluyor.
+
+### Test kümesi (178 kırpma: 91 drone'lu + 87 drone'suz; seçim kuralı teste bakmadan önce)
+
+Seçim kuralı: doğrulamada AUROC'u en yüksek 17–23 düzenlemesi → `frac:17-23:0.1:mlp`. Testte bir kez ölçüldü.
+
+| Koşul | AUROC | ΔAUROC %95 | Denge | TPR | TNR | Dil kaybı |
+|---|---|---|---|---|---|---|
+| düzenlemesiz | 0,949 | | 0,527 | 0,05 | 1,00 | 2,83 |
+| %10 rank tut, MLP (17–23) | 0,964 | [+0,005, +0,026] | 0,500 | 1,00 | 0,00 | 4,51 |
+| aynısı 8–14 | 0,381 | [−0,650, −0,490] | 0,500 | 1,00 | 0,00 | 3,53 |
+
+- 17–23 kırpması testte AUROC'u küçük ama anlamlı artırdı (+0,015); 8–14'te ayırt etme çöktü.
+- İkisi de eşik 0'da her şeye EVET diyor (Δ hep pozitif); karar için tek başına kullanılamaz.
+- Düşünme açıkken (128 token, 8 drone'lu kırpma) düzenlemesiz modelin Δ'ları hep negatif (−21,4 … −1,25).
+  %90 atılmış modeller (17–23 ve 8–14) düşüncede yalnız boşluk/yeni satır üretti: 0/8 okunur metin.
+
+### Kıyas çizgisi: yalnız eşik ayarı, ağırlık değişikliği yok (`12_esik_kiyas.py`)
+
+Düzenlemesiz modelin Δ'sı için eşik doğrulamada seçildi (denge doğruluğunu en yükselten orta nokta: Δ = −4,94),
+testte bir kez uygulandı. %95 aralık: 2000 bootstrap (sınıf içinde yeniden örnekleme).
+
+| | TPR | TNR | Denge |
+|---|---|---|---|
+| eşik 0 | 0,05 | 1,00 | 0,527 |
+| eşik −4,94 (val'de seçildi) | 0,87 | 0,94 | **0,905** [0,861, 0,945] |
+
+Sorunun büyük kısmı ayırt etmede değil, karar eşiğinde. Her ağırlık düzeltmesi bu kıyas çizgisiyle karşılaştırılmalı.

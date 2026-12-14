@@ -122,6 +122,15 @@ for L in ["17-23", "8-14"]:
         --out /kaggle/working/runs/lora_{L.replace('-', '_')}
 ```
 
+## Adım 9 — Kıyas çizgisi: yalnız eşik ayarı
+
+Ağırlığa dokunmadan, eşiği val'de seçip test'e bir kez uygula (Adım 7'nin val ve test çıktıları gerekir):
+
+```python
+!python scripts/12_esik_kiyas.py --val /kaggle/working/runs/agirlik_val/per_image.csv \
+    --test /kaggle/working/runs/agirlik_test/per_image.csv --out /kaggle/working/runs/esik_kiyas.json
+```
+
 ## Notlar
 
 - Kaggle oturumu ~12 saatte kapanır. Betikler yarıda kalırsa aynı komutla devam eder, biten örnekleri atlar.
