@@ -2,7 +2,7 @@
 
 ## 10 dakikalık sunum (güncel)
 
-- `Termal_VLM_Sunum_10dk.pdf`: 15 ana slayt + 4 yedek slayt (16:9). Yedekler özetten sonra; soru gelirse açılır.
+- `Termal_VLM_Sunum_10dk.pdf`: 15 ana slayt + 5 yedek slayt (16:9). Yedekler özetten sonra; soru gelirse açılır.
 - `Sunum_Metni_10dk.pdf`: slayt slayt konuşma metni (~9,5 dakika), yöntem notları ve olası sorular.
 - `slaytlar10.html`: PDF'in kaynağı (Chromium ile 1920×1080 sayfa olarak yazdırılır; `img/` klasörünü kullanır).
 
@@ -15,7 +15,7 @@ Akış: ne yapıyorum (1–4) → literatür ve boşluk (5) → ne buldum (6–9
 ## Sayıların kaynağı
 
 Bütün sayılar koşulmuş deneylerden gelir: `docs/sonuclar.md` (tablolar) ve `docs/veri/` (özet JSON ve resim başına CSV).
-- Ağırlık kırpma: `scripts/10_agirlik_duzenleme.py` (val 129, test 178 kırpma).
+- Ağırlık kırpma ve doz–cevap: `scripts/10_agirlik_duzenleme.py` (val 129, test 178 kırpma).
 - Yalnız eşik ayarı: `scripts/12_esik_kiyas.py`.
 - Hedefli LoRA: `scripts/11_lora_hedefli.py` (tek tohum).
 - "45 kat → 610 kat", bina (logit lens) ve dikkat bulguları 4 resimlik ilk denemeden; büyük örneklemde tekrarlanacak.

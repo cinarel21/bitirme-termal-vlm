@@ -141,3 +141,32 @@ Gözlemler:
 - 8–14 LoRA modelin kendi cevabıyla (eşik 0) yalnız eşik ayarı kadar iyi; dışarıdan eşik gerektirmiyor.
 - Sınırlar: tek tohum, tek bütçe (rank 8, 300 adım). Sırada: her 7'li blokta (0–6, 7–13, 14–20, 21–27) ve 3 tohumla
   katman taraması; düşünme açıkken (B>0) değerlendirme.
+
+## 2026-12-14 · Doz–cevap: 17–23 MLP kırpması (`10_agirlik_duzenleme.py`)
+
+Önceden yazılmış kural: doğrulamada eşik 0'daki denge doğruluğu en yüksek tutulan oran seçilir (eşitlikte büyük oran),
+testte o oran + 8–14 kontrolü bir kez ölçülür.
+
+Doğrulama (129), 17–23'te yalnız MLP matrisleri (21 matris), tutulan rank oranı ρ:
+
+| Atılan pay (1−ρ) | AUROC | Denge | TPR | TNR | Δ+ | Δ− | Dil kaybı |
+|---|---|---|---|---|---|---|---|
+| 0 (düzenlemesiz) | 0,975 | 0,619 | 0,24 | 1,00 | −1,55 | −9,04 | 2,83 |
+| %50 | 0,981 | 0,657 | 0,31 | 1,00 | −0,30 | −5,30 | 3,01 |
+| %70 | 0,986 | 0,746 | 0,49 | 1,00 | +0,89 | −3,16 | 3,76 |
+| **%80** | 0,987 | **0,953** | 0,97 | 0,94 | +2,34 | −0,72 | 4,18 |
+| %90 | 0,985 | 0,500 | 1,00 | 0,00 | +2,93 | +0,92 | 4,51 |
+
+Test (178), seçilen %80:
+
+| Koşul | AUROC | Denge | TPR | TNR | Dil kaybı |
+|---|---|---|---|---|---|
+| düzenlemesiz | 0,949 | 0,527 | 0,05 | 1,00 | 2,83 |
+| %80 kırpma, 17–23 MLP | 0,962 | **0,904** | 0,95 | 0,86 | 4,18 |
+| aynısı 8–14 | 0,385 | 0,500 | 1,00 | 0,00 | 3,35 |
+
+- Kırpma arttıkça iki sınıfın Δ'sı da yukarı kayıyor (terazi "evet"e); ayırt etme (AUROC) neredeyse sabit.
+  "Hayır" itmesinin bir kısmı 17–23'ün MLP matrislerinin küçük tekil bileşenlerinde.
+- Testte %80 kırpma yalnız eşik ayarı kadar iyi (0,904'e karşı 0,905); 8–14'te aynı işlem ayırt etmeyi yıkıyor.
+- Bedeli: dil kaybı 2,83 → 4,18; düşünme açıkken (128 token, 8 drone'lu kırpma) 0/8 okunur metin, yalnız boş satır.
+  Yani düzeltme yalnız düşünmeden zorlanan kararda geçerli.

@@ -51,6 +51,9 @@ ap.add_argument("--device", default="cpu")
 ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--think-n", type=int, default=0, help="düşünme kontrolü: ilk N drone'lu kırpma")
 ap.add_argument("--think-budget", type=int, default=128)
+ap.add_argument("--think-neg", action="store_true", help="düşünme kontrolüne ilk N drone'suz kırpmayı da ekle")
+ap.add_argument("--adapter", default="",
+                help="LoRA adaptör klasörü (11_lora_hedefli.py çıktısı); yalnız 'base' koşuluyla, adaptörlü modeli ölçer")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--out", default="runs/agirlik")
 args = ap.parse_args()
@@ -88,6 +91,10 @@ print(f"{args.split}: {len(rows)} kırpma ({n_pos} drone'lu, {len(rows) - n_pos}
 # ----------------------------------------------------------------------------- model
 dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[args.dtype]
 vlm = V.load_vlm(args.model, dtype=dtype, device=args.device, attn_implementation="sdpa")
+if args.adapter:
+    from peft import PeftModel
+    vlm.model = PeftModel.from_pretrained(vlm.model, args.adapter).eval()  # adaptör fp32, gövde bf16
+    print(f"adaptör yüklendi: {args.adapter}", flush=True)
 layers = V.decoder_layers(vlm)
 details = None
 if args.ww_csv:
@@ -179,6 +186,8 @@ if not done:
     w.writerow(["condition", "crop_id", "label", "size_bin", "delta"])
 
 conds = [c.strip() for c in args.conditions.split(";") if c.strip()]
+if args.adapter and conds != ["base"]:
+    raise SystemExit("--adapter yalnız --conditions base ile kullanılır")
 y = np.array([int(r["label"]) for r in rows])
 deltas: dict[str, np.ndarray] = {}
 summary: dict[str, dict] = {}
@@ -200,9 +209,13 @@ for c in conds:
         nll = WT.text_nll(vlm.model, vlm.tok)
         if args.think_n:
             thinking[c] = []
-            for r in [r for r in rows if r["label"] == "1"][: args.think_n]:
+            pick = [r for r in rows if r["label"] == "1"][: args.think_n]
+            if args.think_neg:
+                pick += [r for r in rows if r["label"] == "0"][: args.think_n]
+            for r in pick:
                 th = think(r)
                 th["crop_id"] = r["crop_id"]
+                th["label"] = int(r["label"])
                 thinking[c].append(th)
                 print(f"  [{c}] düşünme {r['crop_id']}: Δ={th['delta_think']:+.2f} "
                       f"uzunluk={th['reason_len']} karar={th['self_decision']}", flush=True)
@@ -216,9 +229,13 @@ for c in conds:
         m["mean_shift_pos"] = float((deltas[c] - deltas["base"])[y == 1].mean())
         m["mean_shift_neg"] = float((deltas[c] - deltas["base"])[y == 0].mean())
     if thinking.get(c):
-        m["think_mean_delta"] = float(np.mean([t["delta_think"] for t in thinking[c]]))
-        m["think_yes_rate"] = float(np.mean([t["self_decision"] == 1 for t in thinking[c]]))
-        m["think_mean_len"] = float(np.mean([t["reason_len"] for t in thinking[c]]))
+        tp = [t for t in thinking[c] if t["label"] == 1]
+        m["think_mean_delta"] = float(np.mean([t["delta_think"] for t in tp]))
+        m["think_yes_rate"] = float(np.mean([t["self_decision"] == 1 for t in tp]))
+        m["think_mean_len"] = float(np.mean([t["reason_len"] for t in tp]))
+        tn = [t for t in thinking[c] if t["label"] == 0]
+        if tn:
+            m["think_mean_delta_neg"] = float(np.mean([t["delta_think"] for t in tn]))
     summary[c] = m
     print(f"{c:28s} AUROC={m['auroc']:.3f} denge={m['bal_acc']:.3f} TPR={m['tpr']:.2f} "
           f"TNR={m['tnr']:.2f} Δ+={m['mean_delta_pos']:+.2f} Δ-={m['mean_delta_neg']:+.2f} "
