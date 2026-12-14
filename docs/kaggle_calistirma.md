@@ -9,8 +9,8 @@
 5. Bu repoyu GitHub'a yükledikten sonra ilk hücrede çek:
 
 ```python
-!git clone https://github.com/<kullanici-adin>/bitirme-termal-vlm.git
-%cd bitirme-termal-vlm
+!git clone https://github.com/cinarel21/termal-vlm.git
+%cd termal-vlm
 !pip -q install -U "transformers>=4.57" accelerate
 !pytest -q tests
 ```

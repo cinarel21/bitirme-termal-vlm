@@ -9,3 +9,4 @@ reports/
 *.png
 !docs/**/*.png
 .ipynb_checkpoints/
+docs/hazirlik.md
