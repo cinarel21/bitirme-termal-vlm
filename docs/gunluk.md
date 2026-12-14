@@ -19,3 +19,4 @@
 - Kaggle'da veri seti incelendi: 318 video, yapı kodla uyumlu.
 - Yeni transformers sürümü için düzeltme yapıldı, model ilk kez çalıştı.
 - İlk deneme (4 termal görüntü) sonuçları `sonuclar.md`'ye yazıldı.
+- WeightWatcher 28 dil katmanında çalıştı; 17–23. katmanlar yüksek α veriyor.

@@ -36,3 +36,17 @@ Gözlemler (n = 4, genelleme yok):
 - Düşünce 128 tokenda kesildi, hiçbirinde düşünme bitmedi.
 
 Sınırlar ve sıradakiler: yalnız pozitif örnek olduğu için "her zaman HAYIR" önyargısı ayrılamıyor → negatif kırpmalar; termal ipuçlu istem; daha uzun düşünce (512); val bölmesinde daha çok örnek.
+
+## 2026-12-14 · WeightWatcher (`08_weightwatcher.py`)
+
+Qwen3-VL-2B-Thinking, yalnızca dil modelinin 28 katmanı (katman başına 7 matris: q, k, v, o, gate, up, down), fp32, CPU. Değer = katmandaki matrislerin ortalama α'sı.
+
+| Katmanlar | Ortalama α | Not |
+|---|---|---|
+| 0–16 | 5,19 | hepsi 4,6–6,0 arası (iyi eğitilmiş bant 2–6) |
+| 17–23 | 6,99 | 17: 7,99 · 18: 6,64 · 19: 6,91 · 20: 8,03 · 21: 5,30 · 22: 7,48 · 23: 6,55 |
+| 24–27 | 5,54 | |
+
+En yüksek tek matris α'ları: katman 17 (22,3) ve 20 (17,1). Tam tablo: Kaggle çıktısı `ww_alpha_per_layer.csv`.
+
+Gözlem: bandın üstüne çıkan (WeightWatcher'a göre daha az eğitilmiş) katmanlar 17–23; ilk denemede karar katmanı 19–22. Örtüşme ilginç ama n = 4'e dayanıyor; α'nın büyük dil modellerinde yorumu da tartışmalı. 2. aşamada hedefli ince ayar için aday katmanlar.

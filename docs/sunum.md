@@ -69,6 +69,10 @@ Termal video kareleri → drone'lu / drone'suz kırpmalar → Qwen3-VL (2B) dü�
 - Her katmanın ağırlık matrisinin özdeğer dağılımından α üssü; α ≈ 2–6 iyi eğitilmiş, büyük α az eğitilmiş. Veri gerekmez. (Rastgele matris teorisi)
 - Plan: katmanları tara → zayıf katmanlar kararın oluştuğu katlarla örtüşüyor mu? → yalnızca o katmanlarda küçük termal veriyle ince ayar (LoRA) → önce/sonra karşılaştırma.
 
+### 9a. İlk ağırlık analizi
+- Ortalama α: katman 0–16 → 5,2 · katman 17–23 → 7,0 · katman 24–27 → 5,5
+- 17–23. katlar iyi eğitilmiş bandın (2–6) üstünde; ilk denemede karar 19–22. katlarda oluşmuştu. Örtüşme ilginç ama henüz ipucu düzeyinde.
+
 ### 10. Uygulanırsa ne kazanırız?
 - **Daha hızlı, daha ucuz:** daha az token, küçük saha cihazlarında çalışabilir.
 - **Daha güvenilir:** model emin olduğunu içeriden belli eder; emin değilse insana sorar.
