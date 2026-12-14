@@ -64,7 +64,7 @@ Taramada **termal görüntülerde VLM'lerin mekanistik yorumlamasını yapan bir
 
 ## E. VLM'ler ve termal görüntü
 
-26. **ThermEval** — [arXiv 2602.14989](https://arxiv.org/html/2602.14989v1) — 25 VLM termalde sıcaklık temelli muhakemede başarısız, renk haritası değişince bozuluyor, dil önyargısına düşüyor; prompt ve SFT az kazanç sağlıyor. **Motivasyonun ana kaynağı.**
+26. **ThermEval: A Structured Benchmark for Evaluation of Vision-Language Models on Thermal Imagery** — Shrivastava, Gangani, Jain, Goel, Batra; KDD 2026 (32nd ACM SIGKDD). [doi:10.1145/3770855.3817469](https://doi.org/10.1145/3770855.3817469) · [arXiv 2602.14989](https://arxiv.org/html/2602.14989v1) · [proje sayfası](https://sustainability-lab.github.io/thermeval/) — yayımlanan sürümde 70 binden fazla termal VQA çifti (eski README 55 bin diyordu); modeller sahneden bağımsız 36,8°C ya da "11" gibi sabit cevaplara kayıyor — 25 VLM termalde sıcaklık temelli muhakemede başarısız, renk haritası değişince bozuluyor, dil önyargısına düşüyor; prompt ve SFT az kazanç sağlıyor. **Motivasyonun ana kaynağı.**
 27. **RGB-Th-Bench** — [arXiv 2503.19654](https://arxiv.org/html/2503.19654v2)
 28. **Right Answer, Wrong Heat** — [arXiv 2608.09145](https://arxiv.org/html/2608.09145v1) — doğru IR cevaplarının önemli kısmı termal kanıta dayanmıyor; çok ajanlı eğitimsiz düzeltme (maliyet ölçülmemiş).
 29. **IF-Bench** — [arXiv 2512.09663](https://arxiv.org/html/2512.09663)
@@ -112,3 +112,17 @@ Arama notu: LASER tarzı rank azaltmanın VLM'de görsel tanıma/halüsinasyon i
 33. **Anti-UAV410** — IEEE TPAMI 2023. [ACM](https://dl.acm.org/doi/abs/10.1109/TPAMI.2023.3335338) — yalnızca IR.
 34. **Securing the Skies: A Comprehensive Survey on Anti-UAV Methods** — CVPRW 2025. [arXiv 2504.11967](https://arxiv.org/pdf/2504.11967)
 35. **Qwen3-VL Technical Report** — [arXiv 2511.21631](https://arxiv.org/pdf/2511.21631) · [Qwen3-VL-2B-Thinking](https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking) (Apache-2.0)
+
+## J. Aralık 2026 tarama eki (künyeler Hugging Face makale dizininde doğrulandı)
+
+55. **Vision-Default, Prior-Override: Causal Mechanisms of Perception-Knowledge Conflict in Vision-Language Models** — Lietzow, Bitterman, Eickhoff, Rudman, Golovanevsky (2026). [arXiv 2606.28273](https://arxiv.org/abs/2606.28273) — activation patching ve head/MLP ablasyonuyla görsel kanıt ile dil önbilgisi çatışmasını nedensel olarak inceliyor. Bizim 18–22. layer bulgusunu nedensel olarak sınamak için en yakın yöntem örneği. Yayın yeri (Findings of EMNLP 2026 olduğu söylendi) buradan doğrulanamadı.
+56. **IF-Bench: Benchmarking and Enhancing MLLMs for Infrared Images with Generative Visual Prompting** — Zhang vd. (2025). [arXiv 2512.09663](https://arxiv.org/abs/2512.09663) — infrared görüntülerde MLLM benchmark'ı; ThermEval gibi başarıyı ölçüyor, modelin içine bakmıyor. CVPR 2026 olduğu söylendi, buradan doğrulanamadı.
+57. **Layer-wise Importance Matters: Less Memory for Better Performance in Parameter-efficient Fine-tuning of Large Language Models** — Yao vd. (2024). [arXiv 2410.11772](https://arxiv.org/abs/2410.11772) — PEFT güncellemesini yalnızca önemli layer'lara uyguluyor (IST). LoRA'yı hangi layer'a koymalı sorusu için.
+58. **Fixing Imbalanced Attention to Mitigate In-Context Hallucination of Large Vision-Language Model** — Arif vd. (2025). [arXiv 2501.12206](https://arxiv.org/abs/2501.12206) — görsel token'lara giden dikkatin dengesizliği ve seçici güçlendirme. Attention steering adımı için.
+59. **Traditional and Heavy-Tailed Self Regularization in Neural Network Models** — Martin & Mahoney, ICML 2019. [arXiv 1901.08278](https://arxiv.org/abs/1901.08278) — HT-SR'nin ilk makalelerinden (künye buradan doğrulanamadı).
+
+Notlar:
+- "More Thinking, Less Seeing?" makalesinin arXiv'deki ilk yazarı Chengzhi Liu (Liu vd.).
+- Qwen3-VL-2B-Thinking config.json: dil modeli 28 layer, vision encoder 24 layer, DeepStack görsel özellikleri vision layer 5, 11, 17'den alıyor. Sunumdaki bütün layer numaraları dil modelinin layer'ları.
+- WeightWatcher'da **yüksek** α (> 6) zayıf eğitilmiş demek; 17–23 bu yüzden işaretlendi.
+

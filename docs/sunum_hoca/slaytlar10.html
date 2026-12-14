@@ -159,8 +159,8 @@ h1{font-size:66px;margin-bottom:38px}
 .qline .qn{background:var(--navy);color:#fff;font:800 20px "Nunito Sans";letter-spacing:2px;padding:7px 14px;border-radius:8px}
 .qline b{color:var(--navy);font-weight:800}
 .qline .how::before{content:"·";margin-right:16px;color:#9AA0AE}
-ol.refs{margin:0;padding-left:34px;columns:2;column-gap:60px;font-size:23px;line-height:1.38;color:#2B3142}
-ol.refs li{break-inside:avoid;margin-bottom:14px}
+ol.refs{margin:0;padding-left:34px;columns:2;column-gap:60px;font-size:21px;line-height:1.34;color:#2B3142}
+ol.refs li{break-inside:avoid;margin-bottom:11px}
 ol.refs b{color:var(--hot)}
 .te{flex:1;background:var(--card);border-radius:26px;padding:40px 38px;display:flex;flex-direction:column;gap:14px}
 .te .g{font:700 100px/1 Rubik;color:var(--hot);margin-bottom:10px}
@@ -212,18 +212,18 @@ ol.refs b{color:var(--hot)}
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>LİTERATÜR · THERMEVAL · 25 VLM</div>
+  <div class="sec"><i></i>LİTERATÜR · THERMEVAL (KDD 2026) · 25 VLM</div>
   <h1>VLM'ler termalde neye göre iyi değil?</h1>
   <div class="row grow" style="gap:34px;align-items:stretch">
     <div class="te"><div class="g">“11”</div><h3>İnsan sayma</h3><p>termal yol görüntüsünde hata 0,5 ile 4,7 kişi arası; bir model emin değilken hep “11” diyor</p></div>
-    <div class="te"><div class="g">37°C</div><h3>Sıcaklık</h3><p>görüntüye bakmadan vücut sıcaklığı ezberi</p></div>
+    <div class="te"><div class="g">36,8°C</div><h3>Sıcaklık</h3><p>görüntüye bakmadan vücut sıcaklığı ezberi</p></div>
     <div class="callout" style="flex:1.25;display:flex;flex-direction:column;gap:22px;justify-content:center">
       <div style="font:700 30px Rubik;color:var(--o)">Ortak sebep</div>
       <div>Eğitim çoğunlukla <em>renkli fotoğraf + metin</em> → termalde görüntü yerine ezber</div>
       <div style="font:500 30px/1.35 Nunito Sans;color:#DDE1EE">Drone tespitini ThermEval ölçmüyor → <em>onu ben ölçtüm</em></div>
     </div>
   </div>
-  <p class="note" style="margin-top:22px">Kaynak: ThermEval (arXiv 2602.14989) · 25 açık ve kapalı VLM, 7 görev, ~55 bin termal soru · sayılar yazarların özet tablosundan</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>3 / 24</span></div>
+  <p class="note" style="margin-top:22px">Kaynak: Shrivastava vd., ThermEval, KDD 2026 · 25 açık ve kapalı VLM, 7 görev, 70 binden fazla termal soru · sayılar yazarların sonuç tablosundan</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>3 / 24</span></div>
 </section>
 
 <section class="s">
@@ -310,12 +310,13 @@ ol.refs b{color:var(--hot)}
 <text x="385.0" y="342.0" font-family="Nunito Sans" font-size="24" fill="#FF6B35" text-anchor="middle" font-weight="800" >termal</text>
 </svg></div>
     <div class="lit" style="flex:1">
-      <div style="border-color:#2F5BD8"><h3>Interpretability</h3><p>Logit lens · Tuned lens (arXiv 2303.08112) · VLM internals, ICLR 2025</p></div>
-      <div style="border-color:#B8410E"><h3>Reasoning VLM</h3><p>More Thinking, Less Seeing? NeurIPS 2025 · ThermEval (arXiv 2602.14989): 25 model termalde zorlanıyor</p></div>
-      <div style="border-color:#8E3BB8"><h3>Weight analysis</h3><p>WeightWatcher (arXiv 2002.06716) · LASER, ICLR 2024 · AlphaLoRA 2024</p></div>
+      <div style="border-color:#2F5BD8"><h3>Interpretability</h3><p>Logit lens · Tuned lens · VLM internals, ICLR 2025 · activation patching ile VLM, 2026</p></div>
+      <div style="border-color:#B8410E"><h3>Reasoning VLM</h3><p>More Thinking, Less Seeing?, NeurIPS 2025: düşündükçe görüntüye daha az bakıyor</p></div>
+      <div style="border-color:#8E3BB8"><h3>Weight analysis</h3><p>WeightWatcher, Nature Comms 2021 · LASER, ICLR 2024 · AlphaLoRA, EMNLP 2024</p></div>
+      <div style="border-color:#9AA0AE"><h3>Termal VLM</h3><p>ThermEval, KDD 2026 · IF-Bench, 2025: başarıyı ölçüyor, modelin içine bakmıyor</p></div>
     </div>
   </div>
-  <p class="take">→ Boşluk: üçü birlikte, termal görüntüde çalışılmamış</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>9 / 24</span></div>
+  <p class="take">→ Boşluk: üçünü birleştiren, termalde bir çalışma bulamadım</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>9 / 24</span></div>
 </section>
 
 <section class="s">
@@ -1214,7 +1215,7 @@ ol.refs b{color:var(--hot)}
 <section class="s">
   <div class="sec"><i></i>KAYNAKÇA</div>
   <h1>Kaynaklar</h1>
-  <ol class="refs"><li><b>Logit lens</b> · nostalgebraist (2020). interpreting GPT: the logit lens. LessWrong.</li><li><b>Tuned lens</b> · Belrose vd. (2023). Eliciting Latent Predictions from Transformers with the Tuned Lens. arXiv:2303.08112</li><li><b>VLM yorumlama</b> · Towards Interpreting Visual Information Processing in Vision-Language Models. ICLR 2025. arXiv:2410.07149</li><li><b>Reasoning VLM</b> · More Thinking, Less Seeing? Assessing Amplified Hallucination in Multimodal Reasoning Models. NeurIPS 2025. arXiv:2505.21523</li><li><b>ThermEval</b> · ThermEval: A Structured Benchmark for Evaluation of Vision-Language Models on Thermal Imagery (2026). arXiv:2602.14989</li><li><b>WeightWatcher</b> · Martin vd. (2021). Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data. Nature Communications. arXiv:2002.06716</li><li><b>Random matrix</b> · Martin &amp; Mahoney (2021). Implicit Self-Regularization in Deep Neural Networks: Evidence from Random Matrix Theory. JMLR. arXiv:1810.01075</li><li><b>LASER</b> · Sharma, Ash &amp; Misra (2024). The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction. ICLR 2024. arXiv:2312.13558</li><li><b>AlphaLoRA</b> · AlphaLoRA: Assigning LoRA Experts Based on Layer Training Quality. EMNLP 2024. arXiv:2410.10054</li><li><b>LoRA</b> · Hu vd. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685</li><li><b>Model</b> · Qwen Team (2025). Qwen3-VL Technical Report. arXiv:2511.21631</li><li><b>Veri</b> · Jiang vd. (2021). Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking. arXiv:2101.08466</li></ol><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Kaynaklar</span></div>
+  <ol class="refs"><li><b>Logit lens</b> · nostalgebraist (2020). interpreting GPT: the logit lens. LessWrong.</li><li><b>Tuned lens</b> · Belrose vd. (2023). Eliciting Latent Predictions from Transformers with the Tuned Lens. arXiv:2303.08112</li><li><b>VLM yorumlama</b> · Neo vd. (2025). Towards Interpreting Visual Information Processing in Vision-Language Models. ICLR 2025. arXiv:2410.07149</li><li><b>Activation patching</b> · Lietzow vd. (2026). Vision-Default, Prior-Override: Causal Mechanisms of Perception-Knowledge Conflict in Vision-Language Models. arXiv:2606.28273</li><li><b>Reasoning VLM</b> · Liu vd. (2025). More Thinking, Less Seeing? Assessing Amplified Hallucination in Multimodal Reasoning Models. NeurIPS 2025. arXiv:2505.21523</li><li><b>ThermEval</b> · Shrivastava vd. (2026). ThermEval: A Structured Benchmark for Evaluation of Vision-Language Models on Thermal Imagery. KDD 2026. doi:10.1145/3770855.3817469</li><li><b>IF-Bench</b> · Zhang vd. (2025). IF-Bench: Benchmarking and Enhancing MLLMs for Infrared Images with Generative Visual Prompting. arXiv:2512.09663</li><li><b>WeightWatcher</b> · Martin, Peng &amp; Mahoney (2021). Predicting trends in the quality of state-of-the-art neural networks without access to training or testing data. Nature Communications. arXiv:2002.06716</li><li><b>Random matrix</b> · Martin &amp; Mahoney (2021). Implicit Self-Regularization in Deep Neural Networks: Evidence from Random Matrix Theory and Implications for Learning. JMLR. arXiv:1810.01075</li><li><b>LASER</b> · Sharma, Ash &amp; Misra (2024). The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction. ICLR 2024. arXiv:2312.13558</li><li><b>AlphaLoRA</b> · Qing vd. (2024). AlphaLoRA: Assigning LoRA Experts Based on Layer Training Quality. EMNLP 2024. arXiv:2410.10054</li><li><b>LoRA</b> · Hu vd. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685</li><li><b>Model</b> · Bai vd. (2025). Qwen3-VL Technical Report. arXiv:2511.21631</li><li><b>Veri</b> · Jiang vd. (2021). Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking. arXiv:2101.08466</li></ol><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Kaynaklar</span></div>
 </section>
 
 <section class="s">
