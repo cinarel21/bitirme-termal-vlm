@@ -170,3 +170,19 @@ Test (178), seçilen %80:
 - Testte %80 kırpma yalnız eşik ayarı kadar iyi (0,904'e karşı 0,905); 8–14'te aynı işlem ayırt etmeyi yıkıyor.
 - Bedeli: dil kaybı 2,83 → 4,18; düşünme açıkken (128 token, 8 drone'lu kırpma) 0/8 okunur metin, yalnız boş satır.
   Yani düzeltme yalnız düşünmeden zorlanan kararda geçerli.
+
+## 2026-12-14 · Düşünme açıkken LoRA 8–14 (ön sonuç, koşu yarıda durduruldu)
+
+`10_agirlik_duzenleme.py --adapter runs/lora_8_14 --conditions base --think 8 --think-neg 8`, test, 128 token düşünme,
+sonra zorlanmış "DECISION:" ile Δ = logit(YES) − logit(NO). Koşu 8 drone'lu + 4 boş kırpmadan sonra durduruldu;
+sonuçlar JSON'a yazılmadı, yalnız günlükte (log) var.
+
+| Model | Drone'lu kırpmada Δ > 0 | Boş kırpmada Δ < 0 |
+|---|---|---|
+| düzenlemesiz (aynı 8 + 8 kırpma) | 0/8 | 8/8 |
+| LoRA 8–14 | 7/8 | 4/4 (Δ ≈ −19) |
+
+- LoRA 8–14, drone'lu kırpmalarda Δ: +2,00, +10,00, +5,25, +8,75, +0,38, +8,50, +4,62, −6,75.
+  Düşünme metninde açıkça "YES" yazılan kırpma 2/8; diğerlerinde karar zorlanmış adımda YES tarafında.
+- Az örnek ve tek koşu: ön sonuç. Tam test (bütün test kümesi, 17–23 ile birlikte) sırada.
+

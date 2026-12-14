@@ -103,80 +103,156 @@ table.t tr.grp td{font:700 24px Rubik;color:var(--hot);padding-top:22px;border-b
 .note{font-size:26px;color:var(--soft)}
 .stp h2{font-size:40px}
 table.t td{font-size:28px}
+
+:root{--paper:#F4EDE2;--card:#EADFCC;--line:#DCCDB4;--navy:#1D2744}
+.s.dark{background:var(--navy)}
+.dark .card{background:#27325A;border-color:#34406B}
+.sec{font:800 23px/1 "Nunito Sans";letter-spacing:2.5px;color:var(--hot);margin-bottom:22px}
+.dark .sec{color:var(--o)}
+h1{font-size:66px;margin-bottom:38px}
+.kw{display:flex;flex-direction:column;gap:22px}
+.kw>div{display:flex;gap:20px;align-items:baseline;font-size:32px;line-height:1.3}
+.pill{flex:none;display:inline-block;background:var(--card);border-radius:12px;padding:6px 18px;font:800 29px "Nunito Sans";color:var(--ink)}
+.dark .pill{background:#27325A;color:var(--nink)}
+.take{font:700 34px/1.3 "Nunito Sans";color:var(--hot);border-left:8px solid var(--o);padding:4px 0 4px 24px;margin-top:22px;flex:none}
+.dark .take{color:var(--y);border-color:var(--y)}
+.stp{background:var(--card);border:0}
+.stp p{color:#3E4456}
+.callout{background:var(--navy);color:#fff;border-radius:26px;padding:40px 44px;font:600 40px/1.3 Rubik}
+.callout em{font-style:normal;color:var(--o)}
+.fl{display:flex;align-items:center;gap:14px}
+.fl>div{flex:1;background:var(--card);border-radius:22px;padding:34px 12px 30px;text-align:center}
+.fl .vis{height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.fl b{display:block;font:700 36px Rubik}
+.fl small{display:block;font:400 27px "Nunito Sans";color:var(--soft)}
+.fl>i{font-style:normal;font:700 44px Rubik;color:var(--hot)}
+.yn{display:inline-block;width:150px;padding:14px 0;border-radius:999px;color:#fff;font:800 28px "Nunito Sans"}
+.stat{flex:1;background:var(--card);border-radius:22px;padding:24px 30px}
+.stat b{display:block;font:800 22px "Nunito Sans";letter-spacing:2px;color:var(--hot);margin-bottom:6px}
+.stat span{font-size:29px;line-height:1.3}
+.q3{flex:1;background:#27325A;border-radius:26px;padding:40px 40px;display:flex;flex-direction:column;gap:16px}
+.q3 .no{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 36px Rubik;background:var(--o);color:#fff}
+.q3 h2{font-size:54px;color:#fff}
+.q3 p{font-size:36px;line-height:1.35;color:var(--nsoft)}
+.q3 .ans{margin-top:auto;font:800 24px "Nunito Sans";letter-spacing:1.5px;color:var(--y)}
+.lit{display:flex;flex-direction:column;gap:22px}
+.lit>div{background:var(--card);border-radius:20px;padding:22px 28px;border-left:10px solid}
+.lit h3{font-size:31px;margin-bottom:4px}
+.lit p{font-size:24px;line-height:1.35;color:#3E4456}
+.ds{flex:1;background:var(--card);border-radius:26px;padding:34px 34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ds h2{font-size:48px}
+.ds p{font-size:34px;line-height:1.3;color:#3E4456}
+.ds .tg{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.ds .tg span{font:700 25px "Nunito Sans";padding:8px 16px;border-radius:999px;background:#F7F1E7;color:var(--ink)}
+.rm{display:flex;gap:22px;align-items:stretch;position:relative}
+.rm>div{flex:1;background:var(--card);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+.rm .no{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 30px Rubik;background:var(--navy);color:#fff}
+.rm h3{font-size:36px;line-height:1.15}
+.rm p{font-size:29px;line-height:1.35;color:#3E4456}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sum>div{background:#27325A;border-radius:24px;padding:44px 44px;display:flex;gap:26px;align-items:center}
+.sum .no{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 36px Rubik;background:var(--o);color:#fff}
+.sum p{font:600 46px/1.2 Rubik;color:#fff}
+.sum small{display:block;font:400 30px "Nunito Sans";color:var(--nsoft);margin-top:6px}
+.note{font-size:24px}
 </style>
 <body>
 <section class="s dark">
   <div class="row grow" style="align-items:center;gap:80px">
     <div class="col" style="flex:1.3;gap:0">
-      <div class="sec"><i></i>10 dk sunum · Aralık 2026</div>
-      <h1 style="font-size:84px;margin-bottom:30px">Termal görüntüde yapay zekânın içine bakmak</h1>
-      <p style="font:600 42px/1.25 Rubik;color:var(--y);margin-bottom:44px">Drone'u neden kaçırıyor, ağırlıklarını değiştirerek düzeltebilir miyiz?</p>
+      <div class="sec"><i></i>ARA SUNUM · ARALIK 2026</div>
+      <h1 style="font-size:92px;margin-bottom:30px">Termal görüntüde VLM'in içine bakmak</h1>
+      <p style="font:600 44px/1.25 Rubik;color:var(--o);margin-bottom:44px">Drone'u neden kaçırıyor? Weights değiştirerek düzelir mi?</p>
       <p class="soft" style="font-size:26px;max-width:1050px;margin-bottom:46px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</p>
       <p style="font:700 40px Rubik">Elif Beyza Çınar</p>
       <p class="soft" style="font-size:28px">Danışman: Prof. Dr. Emre Onur Kahya · İTÜ Fizik Mühendisliği</p>
     </div>
-    <div style="flex:.7"><div class="tile" style="width:560px;height:560px;margin-left:auto;box-shadow:0 0 0 6px #1A2036"><img src="img/r1_poz_kutusuz.png" alt=""></div></div>
+    <div style="flex:.7"><div class="tile" style="width:560px;height:560px;margin-left:auto;box-shadow:0 0 0 14px #27325A"><img src="img/r1_poz_kutusuz.png" alt="">
+      <div style="position:absolute;left:50%;top:50%;width:230px;height:180px;transform:translate(-50%,-58%);border:6px solid var(--o);border-radius:50%"></div></div></div>
   </div>
 </section>
 
-<section class="s dark">
-  <span class="chip">SİZCE?</span>
-  <h1 style="margin-bottom:46px">Bu üç termal kareden hangisinde drone var?</h1>
-  <div class="row grow" style="gap:48px;justify-content:center">
-    <div class="tile" style="width:540px;height:540px"><img src="img/r1_neg.png" alt=""><div class="lab">A</div></div>
-    <div class="tile" style="width:540px;height:540px"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div></div>
-    <div class="tile" style="width:540px;height:540px"><img src="img/r1_sil.png" alt=""><div class="lab">C</div></div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>2 / 15</span></div>
+<section class="s">
+  <div class="sec"><i></i>MOTİVASYON</div>
+  <h1>Neden termal kamera?</h1>
+  <div class="row" style="gap:30px;flex:none">
+    <div style="flex:1"><div class="tile" style="height:360px"><img src="img/v_pos1.png" alt=""></div><p style="text-align:center;font:700 27px Nunito Sans;margin-top:12px">drone var</p></div><div style="flex:1"><div class="tile" style="height:360px"><img src="img/r3_poz_kutusuz.png" alt=""></div><p style="text-align:center;font:700 27px Nunito Sans;margin-top:12px">drone var · şehir</p></div><div style="flex:1"><div class="tile" style="height:360px"><img src="img/r2_poz_kutusuz.png" alt=""></div><p style="text-align:center;font:700 27px Nunito Sans;margin-top:12px">drone var · ağaç</p></div><div style="flex:1"><div class="tile" style="height:360px"><img src="img/v_neg0.png" alt=""></div><p style="text-align:center;font:700 27px Nunito Sans;margin-top:12px">drone yok</p></div>
+  </div>
+  <div class="row" style="gap:24px;margin-top:34px;flex:none">
+    <div class="stat"><b>IŞIK DEĞİL ISI</b><span>gece, sis ve dumanda da görür</span></div>
+    <div class="stat"><b>DRONE</b><span>küçük, uzak, sıcak bir nokta</span></div>
+    <div class="stat"><b>VLM</b><span>görüntüye bakıp soruya cevap veren model</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>2 / 21</span></div>
 </section>
 
 <section class="s dark">
-  <h1>Cevap B. Biz hemen gördük, yapay zekâ çoğu zaman görmedi.</h1>
+  <div class="sec"><i></i>PROBLEM</div>
+  <h1>Model drone'u görüyor ama “YES” demiyor</h1>
   <div class="row grow" style="gap:70px;align-items:center">
-    <div class="tile" style="width:560px;height:560px;flex:none"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div>
+    <div class="tile" style="width:540px;height:540px;flex:none"><img src="img/r1_poz_kutusuz.png" alt="">
       <div style="position:absolute;left:50%;top:50%;width:200px;height:156px;transform:translate(-50%,-58%);border:6px solid var(--y);border-radius:50%"></div></div>
     <div class="col" style="flex:1;gap:34px">
       <div class="row" style="gap:70px;align-items:flex-end">
-        <div><div class="soft mid">drone olan 67 karede</div><div class="big" style="font-size:120px">16 / 67</div></div>
-        <div><div class="soft mid">“EVET” oranı</div><div class="big" style="color:var(--o);font-size:120px">%24</div></div>
+        <div><div class="soft mid">drone'lu 67 kare</div><div class="big" style="font-size:130px">16 / 67</div></div>
+        <div><div class="soft mid">YES oranı</div><div class="big" style="color:var(--o);font-size:130px">%24</div></div>
       </div>
-      <div class="quote" style="font-size:34px">“Ortada parlak, bulanık bir şekil var… ama drone'lar böyle görünmez.”</div>
-      <p class="lead"><b>Parlak lekeyi görüyor ama “drone” demiyor.</b> Neden?</p>
+      <div class="quote" style="font-size:31px">Reasoning: “a bright, somewhat heart-shaped or rounded object… too blurry to make out a drone”</div>
+      <p class="take">→ Parlak cismi fark ediyor, ama drone demiyor</p>
     </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>3 / 15</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>3 / 21</span></div>
+</section>
+
+<section class="s dark">
+  <div class="sec"><i></i>ARAŞTIRMA SORULARI</div>
+  <h1>Üç sorum var</h1>
+  <div class="row grow" style="gap:34px;align-items:stretch">
+    <div class="q3"><div class="no">1</div><h2>Görüyor mu?</h2><p>Model drone'u içeride ayırt ediyor mu?</p><div class="ans">→ BULGU 1</div></div>
+    <div class="q3"><div class="no">2</div><h2>Nerede bozuluyor?</h2><p>Karar hangi layer'da NO'ya dönüyor? Weights orada nasıl?</p><div class="ans">→ BULGU 2–4</div></div>
+    <div class="q3"><div class="no">3</div><h2>Düzelir mi?</h2><p>Weights'i değiştirerek drone'u buldurabilir miyiz?</p><div class="ans">→ DENEY 1–2</div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>4 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Ne yapıyorum?</div>
-  <h1>Projem tek cümlede</h1>
-  <p class="lead" style="max-width:1600px;margin-bottom:40px">Yapay zekânın <b>içine bakıyorum</b>, hatanın <b>nerede doğduğunu buluyorum</b> ve orayı <b>ağırlıklarından düzeltmeye</b> çalışıyorum.</p>
-  <div class="row grow" style="gap:36px;align-items:stretch">
-    <div class="stp"><div class="no">1</div><h2>BAK</h2><p>Her katmanda “şu an ne düşünüyorsun?” ve “nereye bakıyorsun?” diye ölçüyorum.</p></div>
-    <div class="stp"><div class="no">2</div><h2>BUL</h2><p>Kararın yanlışa döndüğü katmanları buluyorum: <b style="color:var(--ink)">17–23</b>.</p></div>
-    <div class="stp"><div class="no">3</div><h2>DÜZELT</h2><p>O katmanların ağırlıklarını doğrudan değiştirip sonucu ölçüyorum.</p></div>
+  <div class="sec"><i></i>MODEL VE KURULUM</div>
+  <h1>VLM nasıl karar veriyor?</h1>
+  <div class="fl"><div><div class="vis"><div class="tile" style="width:190px;height:190px;margin:0 auto"><img src="img/v_pos1.png" alt=""></div></div><b>Görüntü</b><small>termal kırpma</small></div><i>→</i><div><div class="vis"><svg width="190" height="190" viewBox="0 0 150 150"><rect x="8" y="8" width="30" height="30" rx="5" fill="#FF6B35"/><rect x="43" y="8" width="30" height="30" rx="5" fill="#1D2744"/><rect x="78" y="8" width="30" height="30" rx="5" fill="#1D2744"/><rect x="113" y="8" width="30" height="30" rx="5" fill="#FF6B35"/><rect x="8" y="43" width="30" height="30" rx="5" fill="#1D2744"/><rect x="43" y="43" width="30" height="30" rx="5" fill="#1D2744"/><rect x="78" y="43" width="30" height="30" rx="5" fill="#FF6B35"/><rect x="113" y="43" width="30" height="30" rx="5" fill="#1D2744"/><rect x="8" y="78" width="30" height="30" rx="5" fill="#1D2744"/><rect x="43" y="78" width="30" height="30" rx="5" fill="#FF6B35"/><rect x="78" y="78" width="30" height="30" rx="5" fill="#1D2744"/><rect x="113" y="78" width="30" height="30" rx="5" fill="#1D2744"/><rect x="8" y="113" width="30" height="30" rx="5" fill="#FF6B35"/><rect x="43" y="113" width="30" height="30" rx="5" fill="#1D2744"/><rect x="78" y="113" width="30" height="30" rx="5" fill="#1D2744"/><rect x="113" y="113" width="30" height="30" rx="5" fill="#FF6B35"/></svg></div><b>Token'lar</b><small>küçük parçalar</small></div><i>→</i><div><div class="vis"><svg width="190" height="190" viewBox="0 0 150 150"><rect x="20" y="6.0" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="16.3" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="26.6" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="36.9" width="110" height="7.5" rx="2" fill="#8E3BB8"/><rect x="20" y="47.2" width="110" height="7.5" rx="2" fill="#8E3BB8"/><rect x="20" y="57.5" width="110" height="7.5" rx="2" fill="#8E3BB8"/><rect x="20" y="67.8" width="110" height="7.5" rx="2" fill="#8E3BB8"/><rect x="20" y="78.1" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="88.4" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="98.7" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="109.0" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="119.3" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="129.6" width="110" height="7.5" rx="2" fill="#5C6787"/><rect x="20" y="139.9" width="110" height="7.5" rx="2" fill="#5C6787"/></svg></div><b>28 layer</b><small>bilgi işlenir</small></div><i>→</i><div><div class="vis"><svg width="210" height="185" viewBox="0 0 170 150"><path d="M10,20 q0,-12 12,-12 h126 q12,0 12,12 v74 q0,12 -12,12 h-90 l-26,28 v-28 h-10 q-12,0 -12,-12 z" fill="#1D2744"/><text x="85.0" y="52.0" font-family="Nunito Sans" font-size="21" fill="#fff" text-anchor="middle" font-weight="700" >So, let's</text><text x="85.0" y="80.0" font-family="Nunito Sans" font-size="21" fill="#fff" text-anchor="middle" font-weight="700" >look…</text></svg></div><b>Reasoning</b><small>önce düşünür</small></div><i>→</i><div><div class="vis"><div style="display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;height:190px"><span class="yn" style="background:#2F5BD8">YES</span><span class="yn" style="background:#5C6170">NO</span></div></div><b>Karar</b><small>YES / NO</small></div></div>
+  <div class="row" style="gap:24px;margin-top:auto;flex:none">
+    <div class="stat"><b>MODEL</b><span>Qwen3-VL-2B-Thinking · açık kaynak · 2 milyar parametre</span></div>
+    <div class="stat"><b>VERİ</b><span>Anti-UAV300 termal video · validation 129 / test 178 kırpma</span></div>
+    <div class="stat"><b>ÖLÇÜM</b><span>skor = YES − NO · ayar validation'da, test'te tek ölçüm</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>5 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>LİTERATÜR</div>
+  <h1>Bu konuda neler yapıldı?</h1>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div style="flex:none"><svg width="780" height="690" viewBox="0 0 780 690">
+<circle cx="275" cy="255" r="172" fill="#2F5BD8" fill-opacity=".13" stroke="#2F5BD8" stroke-width="4"/>
+<circle cx="495" cy="255" r="172" fill="#B8410E" fill-opacity=".13" stroke="#B8410E" stroke-width="4"/>
+<circle cx="385" cy="445" r="172" fill="#8E3BB8" fill-opacity=".13" stroke="#8E3BB8" stroke-width="4"/>
+<text x="190.0" y="40.0" font-family="Nunito Sans" font-size="30" fill="#2F5BD8" text-anchor="middle" font-weight="800" >Interpretability</text>
+<text x="190.0" y="70.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >layer'ları okumak</text>
+<text x="590.0" y="40.0" font-family="Nunito Sans" font-size="30" fill="#B8410E" text-anchor="middle" font-weight="800" >Reasoning VLM</text>
+<text x="590.0" y="70.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >düşünen modeller</text>
+<text x="385.0" y="652.0" font-family="Nunito Sans" font-size="30" fill="#8E3BB8" text-anchor="middle" font-weight="800" >Weight analysis</text>
+<text x="385.0" y="682.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >weights kalitesi</text>
+<rect x="300" y="274" width="170" height="86" rx="18" fill="#1D2744"/>
+<text x="385.0" y="310.0" font-family="Nunito Sans" font-size="26" fill="#fff" text-anchor="middle" font-weight="800" >bu çalışma</text>
+<text x="385.0" y="342.0" font-family="Nunito Sans" font-size="24" fill="#FF6B35" text-anchor="middle" font-weight="800" >termal</text>
+</svg></div>
+    <div class="lit" style="flex:1">
+      <div style="border-color:#2F5BD8"><h3>Interpretability</h3><p>Logit lens · Tuned lens (arXiv 2303.08112) · VLM internals, ICLR 2025</p></div>
+      <div style="border-color:#B8410E"><h3>Reasoning VLM</h3><p>More Thinking, Less Seeing? NeurIPS 2025 · ThermEval, KDD 2026: 25 model termalde zorlanıyor</p></div>
+      <div style="border-color:#8E3BB8"><h3>Weight analysis</h3><p>WeightWatcher (arXiv 2002.06716) · LASER, ICLR 2024 · AlphaLoRA 2024</p></div>
+    </div>
   </div>
-  <p class="note" style="margin-top:24px">Bu alanın adı: yorumlanabilir yapay zekâ (mechanistic interpretability)</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>4 / 15</span></div>
+  <p class="take">→ Boşluk: üçü birlikte, termal görüntüde çalışılmamış</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>6 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Bu alanda neler yapılmış?</div>
-  <h1>Literatürde üç kol var, ben üçünü birleştiriyorum</h1>
-  <div class="row" style="gap:32px;align-items:stretch;flex:1;min-height:0">
-    <div class="stp"><div class="no" style="background:var(--blue)">1</div><h2>Modelin içine bakmak</h2>
-      <p>Her katta “şu an ne cevap verirdin?” diye okumak.</p>
-      <p style="margin-top:auto;font-size:21px;line-height:1.35;color:#5B6172">Logit lens (2020) · Tuned Lens (arXiv 2303.08112) · görsel modellerin içi (ICLR 2025, arXiv 2410.07149)</p></div>
-    <div class="stp"><div class="no" style="background:var(--hot)">2</div><h2>Düşünmek görmeyi azaltıyor</h2>
-      <p>Düşündükçe resme daha az bakıyor; termalde 25 model zorlanıyor.</p>
-      <p style="margin-top:auto;font-size:21px;line-height:1.35;color:#5B6172">More Thinking, Less Seeing? (NeurIPS 2025, arXiv 2505.21523) · ThermEval (KDD 2026, arXiv 2602.14989)</p></div>
-    <div class="stp"><div class="no" style="background:var(--p)">3</div><h2>Ağırlıklara bakıp düzeltmek</h2>
-      <p>Veri olmadan katman kalitesini ölçmek (α), ona göre müdahale etmek.</p>
-      <p style="margin-top:auto;font-size:21px;line-height:1.35;color:#5B6172">WeightWatcher (arXiv 2002.06716) · LASER (ICLR 2024, arXiv 2312.13558) · TempBalance, AlphaLoRA (2023–24)</p></div>
-  </div>
-  <p class="mid" style="margin-top:22px;flex:none"><b>Boşluk:</b> üçünü aynı modelde, termal görüntüde birlikte inceleyen bir çalışma bulamadım.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>5 / 15</span></div>
-</section>
-
-<section class="s">
-  <div class="sec"><i></i>Bulgu 1 · Anti-UAV300 · 129 kırpma</div>
-  <h1>Asıl şaşırtıcı olan: içeride ayırt ediyor, dışarıda “evet” demiyor</h1>
+  <div class="sec"><i></i>BULGU 1 · VALIDATION (129 KIRPMA)</div>
+  <h1>İçeride ayırt ediyor, threshold yanlış yerde</h1>
   <div class="row grow" style="gap:50px;align-items:center">
     <div style="flex:none"><svg width="1120" height="520" viewBox="0 0 1120 520">
 <rect x="762.7" y="40" width="327.3" height="410" fill="#EEF2FD"/>
@@ -337,40 +413,44 @@ table.t td{font-size:28px}
 <circle cx="548.0" cy="305.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
 <circle cx="317.8" cy="381.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
 <line x1="762.7" x2="762.7" y1="40" y2="450" stroke="#121726" stroke-width="4"/>
-<text x="776.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >EVET tarafı →</text>
-<text x="748.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← HAYIR tarafı</text>
-<text x="640.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin karar puanı: “EVET” ile “HAYIR” arasındaki fark (Δ)</text>
+<text x="776.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >YES →</text>
+<text x="748.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← NO</text>
+<text x="640.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin skoru: YES − NO</text>
 </svg></div>
-    <div class="col" style="flex:1;gap:26px">
-      <p class="mid"><b style="color:#2F5BD8">Mavi</b> (drone var) noktalar <b style="color:#E0661F">turuncudan</b> (drone yok) açıkça sağda.</p>
-      <p class="mid">Ama çoğu çizginin solunda kalıyor: cevap <b>HAYIR</b>.</p>
-      <p class="mid">Ayırt etme puanı <b>0,975</b> <span class="soft">(1 = kusursuz)</span>, drone'u bulma <b class="hot">%24</b>.</p>
-      <p class="mid soft">Cevabı bilen ama hep “hayır” işaretleyen öğrenci gibi: terazinin ayarı kaymış.</p>
-    </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>6 / 15</span></div>
+    <div class="kw"><div><span class="pill">AUROC 0,98</span><span>neredeyse kusursuz ayırıyor</span></div><div><span class="pill">Recall %24</span><span>ama drone'ların çoğuna NO</span></div></div>
+  </div>
+  <p class="take">→ Sorun görmekte değil, karar vermekte</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>7 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Bulgu 2 · ilk deney (4 resim)</div>
-  <h1>Orta katlar “drone var”a yakın, üst katlar “hayır”a çeviriyor</h1>
+  <div class="sec"><i></i>BULGU 2 · PILOT (4 GÖRÜNTÜ)</div>
+  <h1>Düşündükçe görüntüden uzaklaşıyor</h1>
+  <div class="row grow" style="gap:120px;align-items:center;justify-content:center">
+    <div style="flex:none"><svg width="820" height="560" viewBox="0 0 820 560"><text x="0.0" y="32.0" font-family="Nunito Sans" font-size="30" fill="#121726" text-anchor="start" font-weight="800" >NO güveni</text><text x="0.0" y="64.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="start" font-weight="400" >NO, YES'ten kaç kat olası?</text><rect x="40.0" y="474.2" width="140.0" height="25.8" rx="8" fill="#FF6B35"/><text x="110.0" y="460.2" font-family="Nunito Sans" font-size="34" fill="#FF6B35" text-anchor="middle" font-weight="800" >45×</text><text x="110.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >0 token</text><rect x="240.0" y="396.7" width="140.0" height="103.3" rx="8" fill="#FF6B35"/><text x="310.0" y="382.7" font-family="Nunito Sans" font-size="34" fill="#FF6B35" text-anchor="middle" font-weight="800" >180×</text><text x="310.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >32</text><rect x="440.0" y="282.0" width="140.0" height="218.0" rx="8" fill="#FF6B35"/><text x="510.0" y="268.0" font-family="Nunito Sans" font-size="34" fill="#FF6B35" text-anchor="middle" font-weight="800" >380×</text><text x="510.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >64</text><rect x="640.0" y="150.0" width="140.0" height="350.0" rx="8" fill="#FF6B35"/><text x="710.0" y="136.0" font-family="Nunito Sans" font-size="34" fill="#FF6B35" text-anchor="middle" font-weight="800" >610×</text><text x="710.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >128</text><line x1="0" y1="500" x2="820" y2="500" stroke="#4B5163" stroke-width="2"/></svg></div><div style="flex:none"><svg width="520" height="560" viewBox="0 0 520 560"><text x="0.0" y="32.0" font-family="Nunito Sans" font-size="30" fill="#121726" text-anchor="start" font-weight="800" >Image attention</text><text x="0.0" y="64.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="start" font-weight="400" >dikkatin görüntüye düşen payı</text><rect x="47.5" y="150.0" width="175.0" height="350.0" rx="8" fill="#2F5BD8"/><text x="135.0" y="136.0" font-family="Nunito Sans" font-size="34" fill="#2F5BD8" text-anchor="middle" font-weight="800" >%10–13</text><text x="135.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >başta</text><rect x="297.5" y="408.7" width="175.0" height="91.3" rx="8" fill="#2F5BD8"/><text x="385.0" y="394.7" font-family="Nunito Sans" font-size="34" fill="#2F5BD8" text-anchor="middle" font-weight="800" >%2–4</text><text x="385.0" y="536.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="700" >128 token sonra</text><line x1="0" y1="500" x2="520" y2="500" stroke="#4B5163" stroke-width="2"/></svg></div>
+  </div>
+  <p class="take">→ Düşünmek düzeltmiyor, yanlışı pekiştiriyor · literatürle uyumlu</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>8 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>BULGU 3 · LOGIT LENS (PILOT)</div>
+  <h1>Karar hangi layer'da dönüyor?</h1>
   <div class="row grow" style="gap:70px;align-items:center">
     <svg id="bina2" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
     <div class="col" style="flex:1;gap:30px">
-      <p class="lead"><b style="color:var(--blue)">8–17. katlar:</b> okuma “drone var” tarafında.</p>
-      <p class="lead"><b class="hot">18–22. katlar:</b> fikrini değiştiriyor, karar “hayır”a dönüyor.</p>
-      <p class="mid soft">Terazinin ayarı burada kayıyor olabilir.</p>
+      <div class="kw"><div><span class="pill">Logit lens</span><span>her layer'da “şu an cevap ne olurdu?”</span></div><div><span class="pill">Layer 8–17</span><span>YES tarafında</span></div><div><span class="pill">Layer 18–22</span><span>NO'ya flip</span></div></div>
+      <p class="take">→ Karar layer 18–22'de NO'ya dönüyor</p>
     </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>7 / 15</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>9 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Bulgu 3 · resim göstermeden, sadece ağırlıklara bakarak</div>
-  <h1>Zayıf eğitilmiş katlar da tam aynı yerde: 17–23</h1>
-  <div class="row grow" style="gap:50px;align-items:center">
+  <div class="sec"><i></i>BULGU 4 · WEIGHTWATCHER (VERİ YOK, SADECE WEIGHTS)</div>
+  <h1>Zayıf eğitilmiş layer'lar nerede?</h1>
+  <div class="row grow" style="gap:40px;align-items:center">
     <div style="flex:none"><svg width="1150" height="560" viewBox="0 0 1150 560">
 <rect x="70" y="203.3" width="1060" height="191.1" fill="#E3EBFF"/>
 <rect x="110" y="30" width="26" height="18" fill="#E3EBFF" stroke="#2F5BD8" stroke-width="1.5"/>
-<text x="146.0" y="46.0" font-family="Nunito Sans" font-size="22" fill="#2F5BD8" text-anchor="start" font-weight="700" >α 2–6: iyi eğitilmiş aralık</text>
+<text x="146.0" y="46.0" font-family="Nunito Sans" font-size="22" fill="#2F5BD8" text-anchor="start" font-weight="700" >α 2–6: iyi eğitilmiş</text>
 <line x1="70" x2="1130" y1="490.0" y2="490.0" stroke="#E0D6C6" stroke-width="1.5"/>
 <text x="58.0" y="497.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0</text>
 <line x1="70" x2="1130" y1="394.4" y2="394.4" stroke="#E0D6C6" stroke-width="1.5"/>
@@ -427,22 +507,18 @@ table.t td{font-size:28px}
 <path d="M1057.3,490.0 V254.1 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
 <text x="1073.2" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">26</text>
 <path d="M1095.1,490.0 V233.7 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
-<text x="600.0" y="550.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >dil modeli katmanı (0 = giriş, 27 = çıkış)</text>
+<text x="600.0" y="550.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >layer (0 = giriş, 27 = çıkış)</text>
 <text x="58.0" y="81.8" font-family="Nunito Sans" font-size="26" fill="#121726" text-anchor="end" font-weight="800" >α</text>
 <path d="M716.6,66 H972.6" stroke="#8E3BB8" stroke-width="5"/>
-<text x="846.1" y="54.0" font-family="Nunito Sans" font-size="24" fill="#8E3BB8" text-anchor="middle" font-weight="800" >17–23: ort. α ≈ 7</text>
+<text x="846.1" y="54.0" font-family="Nunito Sans" font-size="24" fill="#8E3BB8" text-anchor="middle" font-weight="800" >layer 17–23: ort. α ≈ 7</text>
 </svg></div>
-    <div class="col" style="flex:1;gap:26px">
-      <p class="mid"><b style="color:#8E3BB8">17–23:</b> 49 matristen <b>26</b>'sı α &gt; 6.</p>
-      <p class="mid"><b>8–14</b> (karşılaştırma): 49'dan <b>13</b>'ü.</p>
-      <p class="mid">Kararın “hayır”a döndüğü katlarla <b>aynı bölge</b>.</p>
-      <p class="mid soft">İki bağımsız ölçüm aynı yeri gösteriyor.</p>
-    </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>8 / 15</span></div>
+    <div class="kw"><div><span class="pill">α > 6</span><span>zayıf eğitilmiş</span></div><div><span class="pill">17–23</span><span>49 matrisin 26'sı</span></div><div><span class="pill">8–14</span><span>kontrol: 13/49</span></div></div>
+  </div>
+  <p class="take">→ Kararın döndüğü yer ile zayıf weights aynı bölgede</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>10 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Fizik bağlantısı</div>
+  <div class="sec"><i></i>FİZİK BAĞLANTISI · RANDOM MATRIX THEORY</div>
   <h1>“Zayıf eğitilmiş” ne demek?</h1>
   <div class="row grow" style="gap:40px;align-items:center">
     <div style="flex:none"><svg width="1040" height="580" viewBox="0 0 1040 580">
@@ -464,36 +540,94 @@ table.t td{font-size:28px}
 <polyline points="80.0,333.7 80.9,336.6 81.8,337.6 82.7,339.1 83.6,339.7 84.5,340.3 85.4,341.4 86.3,342.0 87.2,342.7 88.1,342.9 89.0,343.3 89.9,343.7 90.8,344.2 91.7,344.2 92.6,344.7 93.5,345.0 94.4,345.7 95.3,346.2 96.2,346.8 97.1,347.1 98.0,347.3 98.9,347.8 99.8,347.9 100.7,348.0 101.6,348.5 102.5,348.8 103.4,349.3 104.3,349.6 105.2,349.9 106.1,350.1 107.0,350.2 107.9,350.4 108.8,350.7 109.7,350.9 110.6,351.5 111.5,351.7 112.4,352.0 113.3,352.3 114.2,352.7 115.1,352.9 117.8,353.8 121.4,354.8 125.9,355.8 130.4,356.9 134.0,357.9 138.5,358.9 143.0,360.1 146.5,361.1 151.0,362.5 155.5,363.4 159.1,364.4 163.6,365.3 168.1,366.6 171.7,367.4 176.2,368.4 180.7,369.4 184.3,370.2 188.8,371.4 193.3,372.1 196.9,372.5 201.4,373.6 205.9,374.5 209.5,375.1 214.0,376.1 218.5,377.0 222.1,377.7 226.6,378.4 231.1,379.3 234.7,379.9 239.2,381.0 243.7,381.6 247.3,382.6 251.8,383.2 256.3,384.1 259.9,384.8 264.4,385.9 268.9,386.3 272.5,387.1 277.0,387.8 281.4,388.6 285.0,389.2 289.5,390.1 294.0,390.7 297.6,391.3 302.1,392.0 306.6,393.0 310.2,393.5 314.7,394.3 319.2,394.9 322.8,395.6 327.3,396.3 331.8,397.0 335.4,397.4 339.9,398.3 344.4,398.9 348.0,399.4 352.5,400.2 357.0,401.0 360.6,401.4 365.1,402.3 369.6,402.8 373.2,403.4 377.7,404.2 382.2,404.9 385.8,405.3 390.3,406.1 394.8,406.8 399.3,407.4 402.9,407.9 407.4,408.6 411.8,409.4 415.4,409.9 419.9,410.6 424.4,411.4 428.0,412.0 432.5,412.5 437.0,413.1 440.6,413.6 445.1,414.3 449.6,414.8 453.2,415.3 457.7,415.8 462.2,416.6 465.8,417.1 470.3,417.8 474.8,418.3 478.4,418.9 482.9,419.6 487.4,420.1 491.0,420.6 495.5,421.3 500.0,422.0 503.6,422.4 508.1,422.9 512.6,423.6 516.2,424.3 520.7,424.7 525.2,425.3 528.8,425.7 533.3,426.3 537.8,427.0 541.3,427.4 545.8,428.1 550.3,428.6 553.9,429.0 558.4,429.7 562.9,430.3 566.5,430.8 571.0,431.2 575.5,432.0 579.1,432.5 583.6,433.0 588.1,433.5 591.7,434.0 596.2,434.8 600.7,435.2 604.3,435.7 608.8,436.3 613.3,436.8 616.9,437.3 621.4,437.9 625.9,438.4 629.5,439.0 634.0,439.4 638.5,440.0 642.1,440.5 646.6,441.0 651.1,441.5 654.7,442.0 659.2,442.6 663.7,443.2 667.3,443.6 671.7,444.1 676.2,444.8 679.8,445.2 684.3,446.0 688.8,446.3 692.4,446.8 696.9,447.3 701.4,447.8 705.9,448.3 709.5,448.8 714.0,449.5 718.5,449.9 722.1,450.4 726.6,450.8 731.1,451.5 734.7,451.8 739.2,452.4 743.7,453.0 747.3,453.4 751.8,453.9 756.3,454.4 759.9,454.9 764.4,455.4 768.9,455.8 772.5,456.4 777.0,456.8 781.5,457.5 785.1,457.9 789.6,458.3 794.1,459.0 797.7,459.3 802.2,459.9 806.6,460.3 810.2,460.7 814.7,461.4 819.2,461.8 822.8,462.3 827.3,462.8 831.8,463.4 835.4,463.8 839.9,464.2 844.4,464.9 848.0,465.3 852.5,465.8 857.0,466.3 860.6,466.8 865.1,467.3 869.6,467.8 873.2,468.3 877.7,468.8 882.2,469.3 885.8,469.8 890.3,470.4 894.8,470.7 898.4,471.1 902.9,471.7 907.4,472.3 911.0,472.7 915.5,473.3 920.0,473.8 923.6,474.2 928.1,474.7 932.6,475.3 936.1,475.9 940.6,476.3 945.1,476.8 948.7,477.4 953.2,477.9 957.7,478.3 961.3,478.9 965.8,479.5 970.3,480.2 973.9,480.7 978.4,481.4 982.9,482.3 986.5,482.8 991.0,484.0 995.5,485.3 1000.0,487.2" fill="none" stroke="#8E3BB8" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
 <polyline points="80.0,40.0 80.4,40.0 80.9,40.0 81.3,40.0 81.8,42.9 82.2,60.4 82.7,66.1 83.1,78.5 83.6,80.3 84.0,91.9 84.5,97.4 84.9,102.9 85.4,112.8 85.8,116.5 86.3,117.8 86.7,126.4 87.2,130.8 87.6,136.0 88.1,137.5 88.5,145.1 89.0,149.6 89.4,150.0 89.9,155.1 90.3,159.4 90.8,159.8 91.2,164.9 91.7,166.8 92.1,170.6 92.6,174.7 93.0,175.7 93.5,178.0 93.9,179.8 94.4,180.8 94.8,181.5 95.3,182.9 95.7,186.5 96.2,187.9 96.6,189.2 97.1,190.3 97.5,193.7 100.7,202.7 105.2,214.4 109.2,225.1 113.3,232.8 117.8,242.3 121.8,249.6 125.8,256.4 130.3,264.8 134.4,270.9 138.4,276.0 142.9,283.1 147.0,288.4 151.0,293.8 155.5,299.2 159.6,303.7 163.6,307.7 168.1,312.3 172.1,316.2 176.2,320.2 180.7,324.8 184.7,328.1 189.2,331.6 193.3,334.7 197.3,337.7 201.8,341.1 205.8,343.9 209.9,346.4 214.4,349.3 218.4,351.4 222.5,354.2 227.0,357.2 231.0,359.5 235.1,361.6 239.6,364.1 243.6,366.1 247.6,368.2 252.1,370.3 256.2,372.1 260.2,374.1 264.7,376.3 268.8,377.9 272.8,379.6 277.3,381.4 281.3,383.2 285.8,385.1 289.9,386.5 293.9,388.5 298.4,389.9 302.5,391.2 306.5,392.7 311.0,394.4 315.1,395.8 319.1,397.4 323.6,398.8 327.6,400.1 331.7,401.1 336.2,402.7 340.2,403.9 344.3,405.1 348.8,406.5 352.8,407.8 356.9,408.9 361.3,410.2 365.4,411.3 369.4,412.4 373.9,413.7 378.0,414.7 382.0,415.8 386.5,417.0 390.6,417.9 395.1,419.1 399.1,420.1 403.1,421.2 407.6,422.2 411.7,423.2 415.7,424.1 420.2,425.2 424.3,426.1 428.3,427.0 432.8,428.2 436.9,429.0 440.9,429.9 445.4,430.9 449.4,431.8 453.5,432.6 458.0,433.5 462.0,434.4 466.1,435.1 470.6,436.0 474.6,436.9 478.7,437.8 483.1,438.5 487.2,439.3 491.7,440.1 495.7,440.9 499.8,441.7 504.3,442.5 508.3,443.2 512.4,444.0 516.9,444.8 520.9,445.5 524.9,446.3 529.4,447.1 533.5,447.8 537.5,448.4 542.0,449.2 546.1,449.9 550.1,450.6 554.6,451.3 558.7,452.0 562.7,452.7 567.2,453.5 571.2,454.1 575.3,454.7 579.8,455.4 583.8,456.0 587.9,456.6 592.4,457.3 596.4,457.9 600.9,458.7 604.9,459.2 609.0,459.8 613.5,460.5 617.5,461.1 621.6,461.6 626.1,462.2 630.1,462.7 634.2,463.4 638.7,463.9 642.7,464.5 646.7,465.1 651.2,465.7 655.3,466.3 659.3,466.8 663.8,467.4 667.9,467.9 671.9,468.4 676.4,469.1 680.4,469.5 684.5,470.0 689.0,470.6 693.0,471.1 697.5,471.7 701.6,472.2 705.6,472.6 710.1,473.2 714.2,473.7 718.2,474.2 722.7,474.7 726.7,475.2 730.8,475.6 735.3,476.2 739.3,476.6 743.4,477.1 747.9,477.6 751.9,478.1 756.0,478.5 760.4,479.0 764.5,479.4 768.5,479.9 773.0,480.4 777.1,480.8 781.1,481.2 785.6,481.7 789.7,482.0 793.7,482.4 798.2,482.9 802.2,483.4 806.7,483.8 810.8,484.2 814.8,484.6 819.3,485.1 823.4,485.5 827.4,485.8 831.9,486.3 836.0,486.7 840.0,487.0 844.5,487.5 848.5,487.8 852.6,488.2 857.1,488.6 861.1,489.0 865.2,489.4 869.7,489.8 873.7,490.1 877.8,490.5 882.2,490.8 886.3,491.2 890.3,491.6 894.8,492.0 898.9,492.2 903.4,492.7 907.4,493.0 911.5,493.3 916.0,493.7 920.0,494.0 924.0,494.3 928.5,494.7 932.6,495.0 936.6,495.3 941.1,495.7 945.2,496.0 949.2,496.3 953.7,496.6 957.8,497.0 961.8,497.2 966.3,497.6 970.3,497.9 974.4,498.2 978.9,498.5 982.9,498.8 987.0,499.1 991.5,499.4 995.5,499.7 1000.0,500.0" fill="none" stroke="#2F5BD8" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
 <line x1="466.4" x2="516.4" y1="70.7" y2="70.7" stroke="#2F5BD8" stroke-width="4" stroke-dasharray=""/>
-<text x="530.4" y="78.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >iyi: 17. kat q (α = 3,5)</text>
+<text x="530.4" y="78.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >iyi: layer 17, q (α = 3,5)</text>
 <line x1="466.4" x2="516.4" y1="114.7" y2="114.7" stroke="#8E3BB8" stroke-width="4" stroke-dasharray=""/>
-<text x="530.4" y="122.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >zayıf: 17. kat v (α = 22)</text>
+<text x="530.4" y="122.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >zayıf: layer 17, v (α = 22)</text>
 <line x1="466.4" x2="516.4" y1="158.7" y2="158.7" stroke="#9AA0AE" stroke-width="4" stroke-dasharray="6 6"/>
-<text x="530.4" y="166.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >tamamen rastgele</text>
-<text x="540.0" y="556.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >parçalar, en güçlüden en zayıfa sıralı →</text>
+<text x="530.4" y="166.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >random matrix</text>
+<text x="540.0" y="556.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >bileşenler (singular values), güçlüden zayıfa →</text>
 <text x="68.0" y="20.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="end" font-weight="800" >güç</text>
 </svg></div>
-    <div class="col" style="flex:1;gap:24px">
-      <p class="mid">Her ağırlık matrisini <b>parçalarına</b> ayırabiliriz (SVD), sesi frekanslarına ayırmak gibi.</p>
-      <p class="mid"><b style="color:#2F5BD8">İyi matris:</b> birkaç parça çok güçlü. Öğrenilen bilgi orada.</p>
-      <p class="mid"><b style="color:#8E3BB8">Zayıf matris:</b> parçalar neredeyse eşit, rastgele gürültüye benziyor.</p>
-      <p class="mid soft">Rastgele matris teorisi bu gürültünün şeklini önceden söylüyor.</p>
-    </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>9 / 15</span></div>
+    <div class="kw"><div><span class="pill">İyi matris</span><span>birkaç güçlü bileşen: bilgi orada</span></div><div><span class="pill">Zayıf matris</span><span>random matrix'e yakın</span></div><div><span class="pill">α</span><span>farkı tek sayıyla ölçer</span></div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>11 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Düzelt</div>
-  <h1>Ağırlıkları değiştirmek neden işe yarayabilir?</h1>
-  <div class="row grow" style="gap:36px;align-items:stretch">
-    <div class="stp"><div class="no" style="background:var(--p)">1</div><h2>İki ölçüm aynı yeri gösteriyor</h2><p>Karar 17–23'te “hayır”a dönüyor <b style="color:var(--ink)">ve</b> ağırlıklar tam orada zayıf. Hedef belli.</p></div>
-    <div class="stp"><div class="no" style="background:var(--blue)">2</div><h2>Benzerleri işe yaradı</h2><p>Geç katmanlarda küçük parçaları atmak doğruluğu artırdı (LASER). Zayıf katmana öncelik vermek az veride kazandırdı (Model Balancing, AlphaLoRA).</p></div>
-    <div class="stp"><div class="no" style="background:var(--hot)">3</div><h2>Küçük bir ayar yetebilir</h2><p>Model drone'u zaten içeride ayırt ediyor. Baştan öğretmek değil, <b style="color:var(--ink)">teraziyi ayarlamak</b> gerekiyor.</p></div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>10 / 15</span></div>
+  <div class="sec"><i></i>HİPOTEZ</div>
+  <h1>Neden weight editing işe yarayabilir?</h1>
+  <div style="flex:none;margin:10px auto 0"><svg width="1680" height="430" viewBox="0 0 1680 430">
+<rect x="70.0" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<text x="95.1" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">0</text>
+<rect x="125.2" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="180.4" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="235.5" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="290.7" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="345.9" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<text x="371.0" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">5</text>
+<rect x="401.1" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="456.2" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="511.4" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<text x="536.5" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">8</text>
+<rect x="566.6" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<rect x="621.8" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<text x="646.9" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">10</text>
+<rect x="677.0" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<rect x="732.1" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<rect x="787.3" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<rect x="842.5" y="170" width="50.2" height="104" rx="7" fill="#C9D6FB"/>
+<text x="867.6" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">14</text>
+<rect x="897.7" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<text x="922.8" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">15</text>
+<rect x="952.9" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="1008.0" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<text x="1033.1" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">17</text>
+<rect x="1063.2" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<rect x="1118.4" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<rect x="1173.6" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<text x="1198.7" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">20</text>
+<rect x="1228.8" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<rect x="1283.9" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<rect x="1339.1" y="170" width="50.2" height="104" rx="7" fill="#8E3BB8"/>
+<text x="1364.2" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">23</text>
+<rect x="1394.3" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="1449.5" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<text x="1474.6" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">25</text>
+<rect x="1504.6" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<rect x="1559.8" y="170" width="50.2" height="104" rx="7" fill="#DCCFB9"/>
+<text x="1584.9" y="310.0" font-family="Nunito Sans" font-size="24" fill="#4B5163" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">27</text>
+<text x="70.0" y="352.0" font-family="Nunito Sans" font-size="26" fill="#4B5163" text-anchor="start" font-weight="700" >giriş</text>
+<text x="1610.0" y="352.0" font-family="Nunito Sans" font-size="26" fill="#4B5163" text-anchor="end" font-weight="700" >çıkış</text>
+<path d="M1063.2,140 V124 H1334.1 V140" fill="none" stroke="#B8410E" stroke-width="5"/>
+<text x="1198.7" y="108.0" font-family="Nunito Sans" font-size="30" fill="#B8410E" text-anchor="middle" font-weight="800" >logit lens: karar NO'ya dönüyor</text>
+<path d="M511.4,140 V124 H892.7 V140" fill="none" stroke="#2F5BD8" stroke-width="5"/>
+<text x="702.1" y="108.0" font-family="Nunito Sans" font-size="30" fill="#2F5BD8" text-anchor="middle" font-weight="800" >kontrol bölgesi</text>
+<text x="1198.7" y="232.0" font-family="Nunito Sans" font-size="34" fill="#fff" text-anchor="middle" font-weight="800" >17–23</text>
+<text x="1198.7" y="356.0" font-family="Nunito Sans" font-size="30" fill="#8E3BB8" text-anchor="middle" font-weight="800" >WeightWatcher: zayıf weights</text>
+</svg></div>
+  <div class="row" style="gap:24px;margin-top:auto;flex:none">
+    <div class="stat"><b>1 · YER BELLİ</b><span>iki ayrı ölçüm aynı bölgeyi gösteriyor</span></div>
+    <div class="stat"><b>2 · ÖRNEKLERİ VAR</b><span>LASER: zayıf bileşeni atmak doğruluğu artırdı</span></div>
+    <div class="stat"><b>3 · KÜÇÜK AYAR YETER</b><span>model zaten ayırt ediyor; kararı kaydırmak yeter</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>12 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Düzelt · deney 1 · veri kullanmadan kırpma (17–23, MLP)</div>
-  <h1>Zayıf parçaları atınca terazi “evet”e kayıyor</h1>
+  <div class="sec"><i></i>DENEY TASARIMI</div>
+  <h1>Üç düzeltme yolu</h1>
+  <div class="row grow" style="gap:30px;align-items:stretch">
+    <div class="ds"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1D2744"/><line x1="18" y1="78" x2="102" y2="78" stroke="#fff" stroke-width="4"/><line x1="70" y1="32" x2="70" y2="86" stroke="#9AA0AE" stroke-width="4" stroke-dasharray="6 5"/><line x1="46" y1="32" x2="46" y2="86" stroke="#FF6B35" stroke-width="6"/><path d="M66,46 L52,46 M58,40 L51,46 L58,52" fill="none" stroke="#FF6B35" stroke-width="4"/></svg><h2>Threshold ayarı</h2><p>Karar çizgisini kaydır</p>
+      <div class="tg"><span>weights: dokunulmaz</span><span>kıyas çizgisi</span></div></div>
+    <div class="ds"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1D2744"/><circle cx="40" cy="82" r="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="80" cy="82" r="12" fill="none" stroke="#fff" stroke-width="5"/><line x1="48" y1="73" x2="84" y2="26" stroke="#fff" stroke-width="5"/><line x1="72" y1="73" x2="36" y2="26" stroke="#fff" stroke-width="5"/><circle cx="60" cy="50" r="5" fill="#FF6B35"/></svg><h2>Pruning</h2><p>Zayıf bileşenleri at</p>
+      <div class="tg"><span>veri: yok</span><span>weights: azalır</span></div></div>
+    <div class="ds"><svg width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1D2744"/><rect x="22" y="30" width="54" height="60" rx="6" fill="#5C6787"/><rect x="84" y="30" width="12" height="60" rx="4" fill="#FF6B35"/><path d="M80,60 h-0" stroke="#fff"/><text x="80.0" y="68.0" font-family="Nunito Sans" font-size="26" fill="#fff" text-anchor="middle" font-weight="800" >+</text></svg><h2>LoRA</h2><p>Küçük ek parça eğit</p>
+      <div class="tg"><span>veri: 609 kırpma</span><span>weights: donuk + ek</span></div></div>
+  </div>
+  <p class="take">→ Hedef layer 17–23 · kontrol layer 8–14 · seçim validation'da, ölçüm test'te</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>13 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>DENEY 1 · PRUNING (VERİ YOK) · LAYER 17–23 MLP</div>
+  <h1>Zayıf bileşenleri atınca recall artıyor</h1>
   <div class="row grow" style="gap:36px;align-items:center">
     <div style="flex:none"><svg width="1060" height="540" viewBox="0 0 1060 540">
 <line x1="80" x2="790" y1="450.0" y2="450.0" stroke="#E0D6C6" stroke-width="1.5"/>
@@ -512,7 +646,7 @@ table.t td{font-size:28px}
 <text x="435.0" y="484.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >%70</text>
 <text x="612.5" y="484.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >%80</text>
 <text x="790.0" y="484.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >%90</text>
-<text x="435.0" y="524.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23 MLP matrislerinden atılan pay →</text>
+<text x="435.0" y="524.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23 MLP'den atılan bileşen payı →</text>
 <polyline points="80.0,321.5 435.0,248.1 612.5,52.2 790.0,40.0" fill="none" stroke="#2F5BD8" stroke-width="4"/>
 <circle cx="80.0" cy="321.5" r="8" fill="#2F5BD8" stroke="#fff" stroke-width="2"/>
 <circle cx="435.0" cy="248.1" r="8" fill="#2F5BD8" stroke="#fff" stroke-width="2"/>
@@ -529,24 +663,57 @@ table.t td{font-size:28px}
 <circle cx="612.5" cy="45.5" r="8" fill="#8E3BB8" stroke="#fff" stroke-width="2"/>
 <circle cx="790.0" cy="46.2" r="8" fill="#8E3BB8" stroke="#fff" stroke-width="2"/>
 <rect x="806.0" y="34.0" width="12" height="12" rx="2" fill="#2F5BD8"/>
-<text x="824.0" y="47.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >drone'u bulma</text>
+<text x="824.0" y="47.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >recall (drone → YES)</text>
 <rect x="806.0" y="64.0" width="12" height="12" rx="2" fill="#8E3BB8"/>
-<text x="824.0" y="77.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >ayırt etme (AUROC)</text>
+<text x="824.0" y="77.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >AUROC</text>
 <rect x="806.0" y="444.0" width="12" height="12" rx="2" fill="#E0661F"/>
-<text x="824.0" y="457.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >boşa alarm vermeme</text>
+<text x="824.0" y="457.0" font-family="Nunito Sans" font-size="21" fill="#121726" text-anchor="start" font-weight="700" >specificity (boş → NO)</text>
 </svg></div>
-    <div class="col" style="flex:1;gap:20px">
-      <p class="mid">Doğrulamada en iyisi: <b>%80</b> atmak.</p>
-      <p class="mid">Testte: drone'u bulma <b>%5 → %95</b>, boşa alarm vermeme %86, denge <b>0,90</b>.</p>
-      <p class="mid">Aynısı 8–14'te: her şeye “evet”, ayırt etme 0,38.</p>
-      <p class="mid" style="color:#B8410E"><b>Bedeli:</b> dil bozuldu (2,83 → 4,18); düşünce yazamıyor (0/8).</p>
-    </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>11 / 15</span></div>
+    <div class="kw"><div><span class="pill">Validation</span><span>en iyisi %80 atmak</span></div><div><span class="pill">Test</span><span>recall %5 → %95</span></div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>14 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Düzelt · kıyas çizgisi · test kümesi (178 kırpma)</div>
-  <h1>En basit düzeltme: çizgiyi biraz sola çekmek</h1>
+  <div class="sec"><i></i>DENEY 1 · KONTROL VE BEDEL (TEST)</div>
+  <h1>Yer önemli, ama dil bozuluyor</h1>
+  <div class="row grow" style="gap:60px;align-items:center">
+    <div style="flex:none"><svg width="980" height="500" viewBox="0 0 980 500">
+<text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >AUROC</text>
+<text x="0.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >ayırt etme · 1 = kusursuz</text>
+<line x1="0.0" x2="465.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M8.0,420.0 V158.2 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="77.5" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="77.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M163.0,420.0 V154.8 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="232.5" y="138.8" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,96</text>
+<text x="232.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="232.5" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%80 atıldı</text>
+<path d="M318.0,420.0 V316.3 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="387.5" y="300.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,38</text>
+<text x="387.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="387.5" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%80 atıldı</text>
+<text x="515.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Dil kaybı (NLL)</text>
+<text x="515.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >düşük = iyi</text>
+<line x1="515.0" x2="980.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M523.0,420.0 V265.9 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="592.5" y="249.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="592.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M678.0,420.0 V190.7 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="747.5" y="174.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >4,2</text>
+<text x="747.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="747.5" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%80 atıldı</text>
+<path d="M833.0,420.0 V236.8 q0,-4 4,-4 h131.0 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="902.5" y="220.8" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >3,4</text>
+<text x="902.5" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="902.5" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%80 atıldı</text>
+</svg></div>
+    <div class="kw"><div><span class="pill">Kontrol 8–14</span><span>her kareye YES: ayırt etme çöküyor</span></div><div><span class="pill">Bedel</span><span>dil kaybı 2,8 → 4,2</span></div><div><span class="pill">Reasoning</span><span>okunur metin yok, sadece boşluk</span></div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>15 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>KIYAS ÇİZGİSİ · TEST</div>
+  <h1>En basit düzeltme: threshold'u kaydırmak</h1>
   <div class="row grow" style="gap:40px;align-items:center">
     <div style="flex:none"><svg width="1060" height="520" viewBox="0 0 1060 520">
 <rect x="724.5" y="40" width="305.5" height="410" fill="#EEF2FD"/>
@@ -757,126 +924,230 @@ table.t td{font-size:28px}
 <circle cx="342.7" cy="331.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
 <line x1="724.5" x2="724.5" y1="40" y2="450" stroke="#121726" stroke-width="4"/>
 <line x1="536.0" x2="536.0" y1="40" y2="450" stroke="#8E3BB8" stroke-width="4" stroke-dasharray="12 8"/>
-<text x="524.0" y="278.0" font-family="Nunito Sans" font-size="22" fill="#8E3BB8" text-anchor="end" font-weight="800" >yeni eşik (−4,9)</text>
-<text x="736.5" y="278.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="800" >eski eşik (0)</text>
-<text x="738.5" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >EVET tarafı →</text>
-<text x="522.0" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← HAYIR tarafı</text>
-<text x="610.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin karar puanı: “EVET” ile “HAYIR” arasındaki fark (Δ)</text>
+<text x="524.0" y="278.0" font-family="Nunito Sans" font-size="22" fill="#8E3BB8" text-anchor="end" font-weight="800" >yeni threshold (−4,9)</text>
+<text x="736.5" y="278.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="800" >eski threshold (0)</text>
+<text x="738.5" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >YES →</text>
+<text x="522.0" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← NO</text>
+<text x="610.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin skoru: YES − NO</text>
 </svg></div>
-    <div class="col" style="flex:1;gap:20px">
-      <p class="mid">Eşiği doğrulama kümesinde seçtim (−4,9), testte <b>bir kez</b> ölçtüm.</p>
-      <p class="mid">Drone'u bulma: <b>%5 → %87</b></p>
-      <p class="mid">Boşa alarm vermeme: %100 → %94</p>
-      <p class="mid">Denge doğruluğu: 0,53 → <b>0,91</b> <span class="soft">[0,86–0,94]</span></p>
-      <p class="mid soft">Ağırlık yok, eğitim yok, dil sağlam. Her ağırlık düzeltmesi bu çizgiyi geçmeli.</p>
-    </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>12 / 15</span></div>
+    <div class="kw"><div><span class="pill">Recall</span><span>%5 → %87</span></div><div><span class="pill">Specificity</span><span>%100 → %94</span></div></div>
+  </div>
+  <p class="take">→ Her weight düzeltmesi bunu geçmeli · ama threshold modelin dışında</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>16 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Düzelt · deney 2 · test kümesi (178 kırpma)</div>
-  <h1>Sürpriz: ek eğitim 8–14'te çok daha iyi</h1>
-  <div class="grow" style="display:flex;align-items:center"><svg width="1680" height="500" viewBox="0 0 1680 500">
-<text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Drone'u bulma</text>
-<text x="0.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >drone olan karede EVET</text>
-<line x1="0.0" x2="382.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
-<path d="M8.0,420.0 V408.6 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
-<text x="47.8" y="392.6" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%5</text>
-<text x="47.8" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
-<path d="M103.6,420.0 V180.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
-<text x="143.4" y="164.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
-<text x="143.4" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
-<path d="M199.2,420.0 V270.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
-<text x="239.1" y="254.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%55</text>
-<text x="239.1" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="239.1" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
-<path d="M294.9,420.0 V180.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
-<text x="334.7" y="164.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
-<text x="334.7" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="334.7" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
-<text x="432.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Boşa alarm vermeme</text>
-<text x="432.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >boş karede HAYIR</text>
-<line x1="432.5" x2="815.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
-<path d="M440.5,420.0 V144.0 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+  <div class="sec"><i></i>DENEY 2 · LORA</div>
+  <h1>LoRA: model donuk, küçük ek parça eğitilir</h1>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div style="flex:none"><svg width="980" height="520" viewBox="0 0 980 520">
+<rect x="40" y="70" width="330" height="330" rx="18" fill="#B9B3A6"/>
+<line x1="81.2" y1="70" x2="81.2" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="111.2" x2="370" y2="111.2" stroke="#ADA697" stroke-width="2"/>
+<line x1="122.5" y1="70" x2="122.5" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="152.5" x2="370" y2="152.5" stroke="#ADA697" stroke-width="2"/>
+<line x1="163.8" y1="70" x2="163.8" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="193.8" x2="370" y2="193.8" stroke="#ADA697" stroke-width="2"/>
+<line x1="205.0" y1="70" x2="205.0" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="235.0" x2="370" y2="235.0" stroke="#ADA697" stroke-width="2"/>
+<line x1="246.2" y1="70" x2="246.2" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="276.2" x2="370" y2="276.2" stroke="#ADA697" stroke-width="2"/>
+<line x1="287.5" y1="70" x2="287.5" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="317.5" x2="370" y2="317.5" stroke="#ADA697" stroke-width="2"/>
+<line x1="328.8" y1="70" x2="328.8" y2="400" stroke="#ADA697" stroke-width="2"/>
+<line x1="40" y1="358.8" x2="370" y2="358.8" stroke="#ADA697" stroke-width="2"/>
+<rect x="170" y="215" width="70" height="56" rx="8" fill="#1D2744"/>
+<path d="M184,215 v-16 a21,21 0 0 1 42,0 v16" fill="none" stroke="#1D2744" stroke-width="9"/>
+<text x="205.0" y="452.0" font-family="Nunito Sans" font-size="26" fill="#121726" text-anchor="middle" font-weight="800" >orijinal weights · donuk</text>
+<text x="205.0" y="486.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="400" >2 milyar parametre</text>
+<text x="420.0" y="252.0" font-family="Nunito Sans" font-size="70" fill="#121726" text-anchor="middle" font-weight="700" >+</text>
+<rect x="490" y="70" width="38" height="330" rx="10" fill="#FF6B35"/>
+<text x="509.0" y="58.0" font-family="Nunito Sans" font-size="26" fill="#B8410E" text-anchor="middle" font-weight="800" >B</text>
+<text x="560.0" y="250.0" font-family="Nunito Sans" font-size="44" fill="#121726" text-anchor="middle" font-weight="700" >×</text>
+<rect x="595" y="216" width="330" height="38" rx="10" fill="#FF6B35"/>
+<text x="760.0" y="204.0" font-family="Nunito Sans" font-size="26" fill="#B8410E" text-anchor="middle" font-weight="800" >A</text>
+<text x="708.0" y="452.0" font-family="Nunito Sans" font-size="26" fill="#B8410E" text-anchor="middle" font-weight="800" >küçük ek parça · eğitilir</text>
+<text x="708.0" y="486.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="400" >2,2 milyon · modelin %0,1'i</text>
+</svg></div>
+    <div class="kw"><div><span class="pill">Eğitim</span><span>609 termal kırpma · 300 adım</span></div><div><span class="pill">Hedef</span><span>layer 17–23</span></div><div><span class="pill">Kontrol</span><span>layer 8–14</span></div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>17 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>DENEY 2 · SONUÇ (TEST)</div>
+  <h1>Sürpriz: LoRA layer 8–14'te daha iyi</h1>
+  <div style="display:flex;align-items:center;flex:1;min-height:0"><svg width="1680" height="480" viewBox="0 0 1680 480">
+<text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Recall</text>
+<text x="0.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >drone'lu karede YES</text>
+<line x1="0.0" x2="382.5" y1="400.0" y2="400.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M8.0,400.0 V389.7 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#9AA0AE"/>
+<text x="47.8" y="373.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%5</text>
+<text x="47.8" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M103.6,400.0 V178.3 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#5C6170"/>
+<text x="143.4" y="162.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
+<text x="143.4" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >threshold</text>
+<path d="M199.2,400.0 V261.1 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#8E3BB8"/>
+<text x="239.1" y="245.1" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%55</text>
+<text x="239.1" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="239.1" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M294.9,400.0 V178.3 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#2F5BD8"/>
+<text x="334.7" y="162.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
+<text x="334.7" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="334.7" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="432.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Specificity</text>
+<text x="432.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >boş karede NO</text>
+<line x1="432.5" x2="815.0" y1="400.0" y2="400.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M440.5,400.0 V144.0 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#9AA0AE"/>
 <text x="480.3" y="128.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%100</text>
-<text x="480.3" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
-<path d="M536.1,420.0 V160.1 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
-<text x="575.9" y="144.1" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%94</text>
-<text x="575.9" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
-<path d="M631.8,420.0 V147.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
-<text x="671.6" y="131.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
-<text x="671.6" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="671.6" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
-<path d="M727.4,420.0 V147.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
-<text x="767.2" y="131.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
-<text x="767.2" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="767.2" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
-<text x="865.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Ayırt etme</text>
-<text x="865.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >1 = kusursuz</text>
-<line x1="865.0" x2="1247.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
-<path d="M873.0,420.0 V158.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
-<text x="912.8" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
-<text x="912.8" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
-<path d="M968.6,420.0 V158.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
-<text x="1008.4" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
-<text x="1008.4" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
-<path d="M1064.2,420.0 V154.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
-<text x="1104.1" y="138.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,96</text>
-<text x="1104.1" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="1104.1" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
-<path d="M1159.9,420.0 V148.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
-<text x="1199.7" y="132.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,98</text>
-<text x="1199.7" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="1199.7" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
-<text x="1297.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Dil sağlığı</text>
-<text x="1297.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >metin kaybı · düşük = iyi</text>
-<line x1="1297.5" x2="1680.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
-<path d="M1305.5,420.0 V191.4 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
-<text x="1345.3" y="175.4" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
-<text x="1345.3" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
-<path d="M1401.1,420.0 V191.4 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
-<text x="1440.9" y="175.4" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
-<text x="1440.9" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
-<path d="M1496.8,420.0 V190.7 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
-<text x="1536.6" y="174.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
-<text x="1536.6" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="1536.6" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
-<path d="M1592.4,420.0 V191.0 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
-<text x="1632.2" y="175.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
-<text x="1632.2" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
-<text x="1632.2" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="480.3" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M536.1,400.0 V158.9 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#5C6170"/>
+<text x="575.9" y="142.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%94</text>
+<text x="575.9" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >threshold</text>
+<path d="M631.8,400.0 V147.0 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#8E3BB8"/>
+<text x="671.6" y="131.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
+<text x="671.6" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="671.6" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M727.4,400.0 V147.0 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#2F5BD8"/>
+<text x="767.2" y="131.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
+<text x="767.2" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="767.2" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="865.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >AUROC</text>
+<text x="865.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >ayırt etme · 1 = kusursuz</text>
+<line x1="865.0" x2="1247.5" y1="400.0" y2="400.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M873.0,400.0 V157.2 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#9AA0AE"/>
+<text x="912.8" y="141.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="912.8" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M968.6,400.0 V157.2 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#5C6170"/>
+<text x="1008.4" y="141.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="1008.4" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >threshold</text>
+<path d="M1064.2,400.0 V153.5 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#8E3BB8"/>
+<text x="1104.1" y="137.5" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,96</text>
+<text x="1104.1" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1104.1" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M1159.9,400.0 V148.6 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#2F5BD8"/>
+<text x="1199.7" y="132.6" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,98</text>
+<text x="1199.7" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1199.7" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="1297.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Dil kaybı (NLL)</text>
+<text x="1297.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >düşük = iyi</text>
+<line x1="1297.5" x2="1680.0" y1="400.0" y2="400.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M1305.5,400.0 V188.0 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#9AA0AE"/>
+<text x="1345.3" y="172.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1345.3" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >orijinal</text>
+<path d="M1401.1,400.0 V188.0 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#5C6170"/>
+<text x="1440.9" y="172.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1440.9" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >threshold</text>
+<path d="M1496.8,400.0 V187.3 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#8E3BB8"/>
+<text x="1536.6" y="171.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1536.6" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1536.6" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M1592.4,400.0 V187.7 q0,-4 4,-4 h71.6 q4,0 4,4 V400.0 Z" fill="#2F5BD8"/>
+<text x="1632.2" y="171.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1632.2" y="430.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1632.2" y="454.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
 </svg></div>
-  <p class="note">ham: hiç dokunulmamış · eşik: yalnız eşik ayarı · LoRA: 2,2 milyon ek ağırlık (%0,1), 300 adım, 609 eğitim kırpması; ana ağırlıklar donuk. LoRA çubukları eşik 0'da.</p>
-  <p class="mid" style="margin-top:6px">Modelin kendi cevabıyla denge doğruluğu: 8–14 <b>0,93</b>, 17–23 0,77 (fark 0,16 [0,11, 0,21]). 8–14, tek eşik ayarı (0,91) kadar iyi; ama düzeltme modelin içinde.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>13 / 15</span></div>
+  <p class="take">→ LoRA 8–14: recall %5 → %87 · dil kaybı değişmedi</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>18 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>İleride test edeceklerim</div>
-  <h1>Sıradaki deneyler ve ne öğreneceğim</h1>
-  <table class="t" style="font-size:28px">
-    <tr><th style="width:36%">Deney</th><th>Sonuç neyi söyleyecek?</th></tr>
-    <tr><td><b>Gözlük:</b> düşünürken resme 2–4 kat fazla baktırmak</td><td>Resimden kopmak gerçekten hatanın sebebi mi?</td></tr>
-    <tr><td><b>Yama:</b> drone'lu resmin iç bilgisini drone'suza taşımak</td><td>Drone bilgisi tam olarak hangi katta kayboluyor? (neden–sonuç)</td></tr>
-    <tr><td><b>Katman taraması:</b> LoRA her 7'li blokta, 3 tohum</td><td>Düzeltme en iyi hangi katlarda işe yarıyor? 8–14 sonucu tekrar ediyor mu?</td></tr>
-    <tr><td><b>Düzeltme + düşünme</b></td><td>Düzeltilmiş model uzun düşününce yine yanlışa kayıyor mu?</td></tr>
-    <tr><td><b>α'ya göre eğitim hızı</b> (TempBalance gibi)</td><td>Zayıf katlara daha çok öğrenme payı vermek, eşit vermekten iyi mi?</td></tr>
-    <tr><td><b>Renkli – termal karşılaştırma</b>, 4B model</td><td>Sorun termale mi özgü, model büyüyünce kayboluyor mu?</td></tr>
-  </table><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>14 / 15</span></div>
+  <div class="sec"><i></i>ÖN SONUÇ · REASONING AÇIK (128 TOKEN)</div>
+  <h1>Düşünürken de drone diyor mu?</h1>
+  <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg width="1660" height="440" viewBox="0 0 1660 440">
+<text x="310.0" y="34.0" font-family="Nunito Sans" font-size="26" fill="#4B5163" text-anchor="start" font-weight="800" >drone'lu 8 kare</text>
+<text x="1250.0" y="34.0" font-family="Nunito Sans" font-size="26" fill="#4B5163" text-anchor="start" font-weight="800" >boş kare</text>
+<text x="270.0" y="141.0" font-family="Nunito Sans" font-size="34" fill="#121726" text-anchor="end" font-weight="800" >orijinal</text>
+<circle cx="345" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="345.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="435" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="435.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="525" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="525.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="615" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="615.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="705" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="705.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="795" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="795.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="885" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="885.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<circle cx="975" cy="130" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="975.0" y="139.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<text x="1080.0" y="147.0" font-family="Nunito Sans" font-size="54" fill="#4B5163" text-anchor="start" font-weight="800" >0/8</text>
+<rect x="1244" y="80" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1280.0" y="110.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1336" y="80" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1372.0" y="110.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1428" y="80" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1464.0" y="110.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1520" y="80" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1556.0" y="110.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1244" y="136" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1280.0" y="166.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1336" y="136" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1372.0" y="166.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1428" y="136" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1464.0" y="166.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1520" y="136" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1556.0" y="166.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<text x="270.0" y="331.0" font-family="Nunito Sans" font-size="34" fill="#121726" text-anchor="end" font-weight="800" >LoRA 8–14</text>
+<circle cx="345" cy="320" r="38" fill="#2F5BD8"/>
+<text x="345.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="435" cy="320" r="38" fill="#2F5BD8"/>
+<text x="435.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="525" cy="320" r="38" fill="#2F5BD8"/>
+<text x="525.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="615" cy="320" r="38" fill="#2F5BD8"/>
+<text x="615.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="705" cy="320" r="38" fill="#2F5BD8"/>
+<text x="705.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="795" cy="320" r="38" fill="#2F5BD8"/>
+<text x="795.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="885" cy="320" r="38" fill="#2F5BD8"/>
+<text x="885.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#fff" text-anchor="middle" font-weight="800" >YES</text>
+<circle cx="975" cy="320" r="38" fill="#E3D9C8" stroke="#C9BCA6" stroke-width="3"/>
+<text x="975.0" y="329.0" font-family="Nunito Sans" font-size="23" fill="#4B5163" text-anchor="middle" font-weight="800" >NO</text>
+<text x="1080.0" y="337.0" font-family="Nunito Sans" font-size="54" fill="#2F5BD8" text-anchor="start" font-weight="800" >7/8</text>
+<rect x="1244" y="298" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1280.0" y="328.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1336" y="298" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1372.0" y="328.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1428" y="298" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1464.0" y="328.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<rect x="1520" y="298" width="72" height="44" rx="9" fill="#F6E3D6" stroke="#FF6B35" stroke-width="3"/>
+<text x="1556.0" y="328.0" font-family="Nunito Sans" font-size="21" fill="#B8410E" text-anchor="middle" font-weight="800" >NO</text>
+<line x1="1220" y1="60" x2="1220" y2="420" stroke="#D2C3AA" stroke-width="3" stroke-dasharray="8 8"/>
+</svg></div>
+  <p class="note">Dolu daire: düşündükten sonra karar YES tarafında (YES − NO &gt; 0) · az örnek, test yarıda durduruldu; tam test sırada</p>
+  <p class="take">→ Orijinal 0/8 → LoRA 8–14 ile 7/8 · boş karelerde yine NO</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>19 / 21</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>YOL HARİTASI</div>
+  <h1>Sıradaki adımlar</h1>
+  <div class="rm grow">
+    <div><div class="no">1</div><h3>Activation patching</h3><p>Drone bilgisi tam hangi layer'da kayboluyor? (neden–sonuç)</p></div>
+    <div><div class="no">2</div><h3>Attention steering</h3><p>Reasoning sırasında görüntüye daha çok baktırmak</p></div>
+    <div><div class="no">3</div><h3>LoRA layer sweep</h3><p>Her 7'li blok · 3 seed: 8–14 sonucu tekrar ediyor mu?</p></div>
+    <div><div class="no">4</div><h3>Reasoning-on test</h3><p>Düzeltme uzun reasoning'de korunuyor mu? (tam test)</p></div>
+    <div><div class="no">5</div><h3>RGB vs IR · 4B</h3><p>Sorun termale mi özgü? Büyük modelde kayboluyor mu?</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>20 / 21</span></div>
 </section>
 
 <section class="s dark">
-  <div class="sec"><i></i>Özetle</div>
-  <div class="col grow" style="justify-content:center;gap:34px">
-    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">1.</span> Model drone'u içeride ayırt ediyor ama “evet” demiyor; sorun karar eşiğinde.</p>
-    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">2.</span> Karar 17–23. katlarda “hayır”a dönüyor; ağırlıklar da orada zayıf.</p>
-    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">3.</span> Veri kullanmadan kırpmak 17–23'te kararı düzeltti ama dili bozdu; 8–14'te modeli yıktı.</p>
-    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">4.</span> Küçük hedefli eğitim dili bozmadan düzeltti: en iyisi 8–14'te, drone bulma %5 → %87.</p>
-    <p style="font:700 52px Rubik;color:var(--o);margin-top:26px">Teşekkürler</p>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>15 / 15</span></div>
+  <div class="sec"><i></i>ÖZET</div>
+  <h1>Dört cümlede</h1>
+  <div class="sum" style="flex:1;min-height:0;grid-auto-rows:1fr"><div><div class="no">1</div><p>Görüyor<small>içeride ayırt ediyor · AUROC 0,95</small></p></div><div><div class="no">2</div><p>Bozulma<small>karar layer 18–22'de NO'ya dönüyor · weights 17–23'te zayıf</small></p></div><div><div class="no">3</div><p>Pruning<small>recall arttı, ama dil bozuldu</small></p></div><div><div class="no">4</div><p>LoRA 8–14<small>recall %5 → %87 · dil sağlam</small></p></div></div>
+  <p style="font:700 60px Rubik;color:var(--o);margin-top:34px;text-align:center;flex:none">Teşekkürler</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>21 / 21</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Yedek · Düzelt · deney 1 · 129 doğrulama kırpması</div>
+  <div class="sec"><i></i>YEDEK · İSTATİSTİK (TEST, EŞLİ BOOTSTRAP %95)</div>
+  <h1>Farklar ve güven aralıkları</h1>
+  <div class="kw"><div><span class="pill">LoRA 8–14 − 17–23</span><span>doğruluk farkı 0,16 [0,11, 0,21] → anlamlı</span></div><div><span class="pill">LoRA 8–14 − threshold</span><span>0,02 [−0,02, 0,07] → fark yok</span></div><div><span class="pill">Threshold ayarı</span><span>doğruluk 0,91 [0,86, 0,94]</span></div><div><span class="pill">Pruning %80 (17–23)</span><span>doğruluk 0,90 · dil kaybı 2,83 → 4,18</span></div><div><span class="pill">Tek seed</span><span>LoRA 1 seed, 300 adım, 609 eğitim kırpması; replication gerekli</span></div></div>
+  <p class="note" style="margin-top:auto">Doğruluk: balanced accuracy = (recall + specificity) / 2</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 1</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>YEDEK · Düzelt · deney 1 · 129 doğrulama kırpması</div>
   <h1>Gürültüyü atmak ayırt etmeyi artırmadı</h1>
   <div class="row grow" style="gap:44px;align-items:center">
     <div style="flex:none"><svg width="1180" height="540" viewBox="0 0 1180 540">
@@ -930,11 +1201,11 @@ table.t td{font-size:28px}
       <p class="mid">Hepsi dil sağlığını bozdu: metin kaybı 2,83 → 2,94–4,59.</p><p class="mid">Tüm modele uygulayınca model <b>çöktü</b>: ayırt etme 0,13.</p>
       <p class="mid soft">Küçük parçalar boş gürültü değil. Kör kırpma tehlikeli; yer önemli.</p>
     </div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 1</span></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 2</span></div>
 </section>
 
 <section class="s">
-  <div class="sec"><i></i>Yedek · Düzelt · deney 1 · test kümesi (178 kırpma, daha önce hiç bakılmadı)</div>
+  <div class="sec"><i></i>YEDEK · Düzelt · deney 1 · test kümesi (178 kırpma, daha önce hiç bakılmadı)</div>
   <h1>Testte: yer önemli, ama kırpma dili bozuyor</h1>
   <div class="grow" style="display:flex;align-items:center"><svg width="1680" height="500" viewBox="0 0 1680 500">
 <text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Drone'u bulma</text>
@@ -1026,50 +1297,7 @@ table.t td{font-size:28px}
 <text x="1641.8" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
 <text x="1641.8" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
 </svg></div>
-  <p class="note">ham: hiç dokunulmamış · mor: 17–23 · mavi: 8–14 (kontrol) · yüzde: MLP matrislerinden atılan pay</p><p class="mid" style="margin-top:6px">Uyarı: %90 atılmış model düşünce yazamıyor; okunur metin 0/8 denemede, gerisi boşluk.</p><p class="note">%80 atılmış modelde okunur düşünce: 0/8 deneme.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 2</span></div>
-</section>
-
-<section class="s">
-  <div class="sec"><i></i>Yedek · Bulgu 1 · ilk deney</div>
-  <h1 style="font-size:64px">Cevap C: düşündükçe yanlışına daha çok inanıyor</h1>
-  <div class="row grow" style="gap:70px;align-items:center">
-    <div style="flex:none;width:1080px">
-      <div class="bars" style="height:470px">
-        <div><div class="v">45×</div><div class="b" style="height:7%"></div></div>
-        <div><div class="v">180×</div><div class="b" style="height:29%"></div></div>
-        <div><div class="v">380×</div><div class="b" style="height:62%"></div></div>
-        <div><div class="v">610×</div><div class="b" style="height:100%"></div></div>
-      </div>
-      <div class="bl"><div>0 kelime</div><div>32 kelime</div><div>64 kelime</div><div>128 kelime</div></div>
-    </div>
-    <div class="col" style="flex:1;gap:30px">
-      <p class="lead">“HAYIR”ı “EVET”ten <b class="hot">kaç kat</b> daha olası görüyor?</p>
-      <p class="lead">Önce 45 kat, sonunda <b>610 kat</b>.</p>
-      <p class="mid soft">Düşünmek düzeltmiyor, yanlışı pekiştiriyor.</p>
-    </div>
-  </div>
-  <p class="note">İlk deney: 4 drone'lu resmin ortalaması · bu hafta testte 8 resimle tekrar: 128 kelimeden sonra 8/8 yine HAYIR tarafında</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 3</span></div>
-</section>
-
-<section class="s">
-  <div class="sec"><i></i>Yedek · Bulgu 4 · ilk deney</div>
-  <h1>Düşündükçe resme bakmayı bırakıyor</h1>
-  <div class="col grow" style="gap:44px;justify-content:center">
-    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Düşüncenin başı</b><br><span class="soft">resmi anlatırken</span></div><div class="gauge" style="flex:1"><i style="width:12%"></i></div><div class="big" style="width:300px;flex:none;font-size:80px;color:var(--blue)">%10–13</div></div>
-    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Sonrası</b><br><span class="soft">70. kelimeden sonra</span></div><div class="gauge" style="flex:1"><i style="width:3%"></i></div><div class="big hot" style="width:300px;flex:none;font-size:80px">%2–4</div></div>
-    <p class="lead">Dikkatinin çok azı resimde kalıyor; gerisi <b>kendi yazdığı metinde</b>. Literatürdeki bulguyla aynı.</p>
-  </div>
-  <p class="note">Çubuk: dikkatin resme giden payı · 4 resmin ortak deseni</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 4</span></div>
-</section>
-
-<section class="s">
-  <div class="sec"><i></i>Yedek · Ne öğrendim?</div>
-  <h1>Bu sonuçlar bana ne söylüyor?</h1>
-  <div class="col grow" style="gap:24px;justify-content:center">
-    <div class="card"><h3>1 · Sorun görmekte değil, karar vermekte</h3><p class="mid soft" style="margin-top:10px;font-size:30px">Model drone'lu ve boş kareyi içeride ayırt ediyor (testte 0,949) ama eşik “hayır”a kaymış: drone'ların yalnız %5'ine evet. Tek bir eşik ayarı bunu %87'ye çıkarıyor: “görmeyi öğretmek” değil “kararı düzeltmek” gerekiyor.</p></div>
-    <div class="card"><h3>2 · Yer önemli: “hayır” itmesi 17–23'te</h3><p class="mid soft" style="margin-top:10px;font-size:30px">%80 kırpma 17–23'te kararı düzeltti (test denge 0,90), 8–14'te yıktı (ayırt etme 0,38). Logit lensle uyumlu: kanıt 8–17'de oluşuyor, “hayır” itmesi 17–23'te. Ama veri kullanmayan kırpma kör: dili bozuyor.</p></div>
-    <div class="card"><h3>3 · Düzeltmenin yeri: kanıtın oluştuğu katlar</h3><p class="mid soft" style="margin-top:10px;font-size:30px">Hedefli eğitim dili bozmadan kararı düzeltti; ama 8–14'te (denge 0,93) 17–23'ten (0,77) çok daha iyi. Karar 17–23'te dönüyor, ama düzeltme kanıtın oluştuğu katlarda daha etkili olabilir. Tek tohum: tekrar edilecek.</p></div>
-  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 5</span></div>
+  <p class="note">ham: hiç dokunulmamış · mor: 17–23 · mavi: 8–14 (kontrol) · yüzde: MLP matrislerinden atılan pay</p><p class="mid" style="margin-top:6px">Uyarı: %90 atılmış model düşünce yazamıyor; okunur metin 0/8 denemede, gerisi boşluk.</p><p class="note">%80 atılmış modelde okunur düşünce: 0/8 deneme.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>Yedek 3</span></div>
 </section>
 <script>
 {
@@ -1082,8 +1310,8 @@ function bina(id,color,marks){
   el('path',{d:`M${x0-10},${top} L${x0+w/2},${top-46} L${x0+w+10},${top} Z`,fill:'#121726'},g);
   for(let k=0;k<28;k++){const y=top+(27-k)*fh;el('rect',{x:x0,y,width:w,height:fh-3,rx:3,fill:color(k)},g);
     if(k%5===0||k===27)txt(g,x0-14,y+fh-6,String(k),{'text-anchor':'end','font-family':'JetBrains Mono','font-size':18})}
-  txt(g,x0+w/2,top+28*fh+34,'zemin: resim + soru girer',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
-  txt(g,x0+w/2,top-56,'cevap: EVET / HAYIR',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  txt(g,x0+w/2,top+28*fh+34,'giriş: görüntü + soru',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  txt(g,x0+w/2,top-56,'çıkış: YES / NO',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
   (marks||[]).forEach(([a,b,c,l1,l2])=>{const y1=top+(27-b)*fh,y2=top+(28-a)*fh-3;const X=x0+w+24;
     el('path',{d:`M${X},${y1} h14 V${y2} h-14`,fill:'none',stroke:c,'stroke-width':5},g);
     txt(g,X+30,(y1+y2)/2-4,l1,{'font-weight':800,fill:c,'font-size':26});
@@ -1092,10 +1320,10 @@ function bina(id,color,marks){
 bina('bina1',k=>k%2?'#E7DFD2':'#DDD3C3',[]);
 {const g=document.getElementById('bina1');const H=660,top=110,fh=(H-top-70)/28;
  [0,9,20].forEach((k,i)=>{const y=top+(27-k)*fh+fh/2;el('circle',{cx:430,cy:y,r:16,fill:'#FF6B35'},g);el('path',{d:`M372,${y} H412`,stroke:'#FF6B35','stroke-width':4},g);txt(g,454,y+9,i===2?'?':'?',{'font-weight':800,fill:'#B8410E','font-size':30})});
- txt(g,420,top+(27-20)*fh-30,'bakıyorum',{'font-weight':700,fill:'#B8410E','font-size':22});}
+ txt(g,420,top+(27-20)*fh-30,'probe',{'font-weight':700,fill:'#B8410E','font-size':22});}
 const C2=k=>k<8?'#D9D4CC':k<=17?'#4C7DFF':k<=22?'#FF6B35':'#C2410C';
-bina('bina2',C2,[[8,17,'#2F5BD8','“drone var”a yakın',''],[18,22,'#B8410E','“hayır”a dönüyor','karar burada'],[0,7,'#8A8F9E','ilk katlar','okuma henüz anlamsız']]);
-//bina('bina3',C2,[[17,23,'#8E3BB8','zayıf eğitilmiş','(WeightWatcher)'],[8,16,'#2F5BD8','“drone var”a yakın','']]);
+bina('bina2',C2,[[8,17,'#2F5BD8','YES tarafında',''],[18,22,'#B8410E','NO’ya flip','karar burada'],[0,7,'#8A8F9E','ilk layer’lar','henüz okunmuyor']]);
+//bina('bina3',C2,[[17,23,'#8E3BB8','zayıf eğitilmiş','(WeightWatcher)'],[8,16,'#2F5BD8','YES tarafında','']]);
 }
 </script>
 </body>

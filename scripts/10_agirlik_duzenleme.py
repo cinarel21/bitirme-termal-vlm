@@ -91,11 +91,11 @@ print(f"{args.split}: {len(rows)} kırpma ({n_pos} drone'lu, {len(rows) - n_pos}
 # ----------------------------------------------------------------------------- model
 dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[args.dtype]
 vlm = V.load_vlm(args.model, dtype=dtype, device=args.device, attn_implementation="sdpa")
+layers = V.decoder_layers(vlm)  # adaptörden önce: PeftModel sarmalayıcısında yol farklı
 if args.adapter:
     from peft import PeftModel
     vlm.model = PeftModel.from_pretrained(vlm.model, args.adapter).eval()  # adaptör fp32, gövde bf16
     print(f"adaptör yüklendi: {args.adapter}", flush=True)
-layers = V.decoder_layers(vlm)
 details = None
 if args.ww_csv:
     import pandas as pd
