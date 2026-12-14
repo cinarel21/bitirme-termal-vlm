@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Termal VLM · Ara sunum</title>
+<title>Termal VLM · 10 dakikalık sunum</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 @page{size:1920px 1080px;margin:0}
@@ -84,546 +84,258 @@ table.t tr.grp td{font:700 24px Rubik;color:var(--hot);padding-top:22px;border-b
 .step .w{font:700 30px Rubik;color:var(--hot)}
 </style>
 </head>
+<style>
+h1{font-size:72px;margin-bottom:44px}
+.lead{font-size:40px;line-height:1.38}
+.mid{font-size:34px;line-height:1.38}
+.stp{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:34px 36px}
+.stp .no{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px Rubik;background:var(--o);color:#fff}
+.stp h2{font-size:42px}
+.stp p{font-size:32px;line-height:1.35;color:var(--soft)}
+.dark .opt{font-size:40px}
+.bars{display:flex;align-items:flex-end;gap:60px;height:560px;padding:0 20px;border-bottom:4px solid var(--ink)}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .v{font:700 54px Rubik;color:var(--hot);margin-bottom:12px}
+.bars .b{width:100%;background:var(--o);border-radius:14px 14px 0 0}
+.bl{display:flex;gap:60px;padding:16px 20px 0}
+.bl div{flex:1;text-align:center;font-size:30px;color:var(--soft)}
+.gauge{height:110px;border-radius:20px;background:#E7DFD2;overflow:hidden;position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--b);border-radius:20px 0 0 20px}
+.note{font-size:26px;color:var(--soft)}
+</style>
 <body>
 
 <!-- 1 KAPAK -->
 <section class="s dark">
   <div class="row grow" style="align-items:center;gap:80px">
     <div class="col" style="flex:1.25;gap:0">
-      <div class="sec"><i></i>FIZ4901E Bitirme 1 · ara sunum · 15 Aralık 2026</div>
-      <h1 style="font-size:84px;margin-bottom:36px">Termal görüntüde düşünen bir model: içine baktım, ne gördüm?</h1>
-      <p class="soft" style="font-size:30px;max-width:1050px;margin-bottom:56px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</p>
-      <p style="font:700 38px Rubik">Elif Beyza Çınar</p>
+      <div class="sec"><i></i>FIZ4901E Bitirme 1 · 15 Aralık 2026</div>
+      <h1 style="font-size:90px;margin-bottom:40px">Düşünen yapay zekâ termal görüntüde drone'u neden kaçırıyor?</h1>
+      <p class="soft" style="font-size:28px;max-width:1050px;margin-bottom:56px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</p>
+      <p style="font:700 40px Rubik">Elif Beyza Çınar</p>
       <p class="soft" style="font-size:28px">Danışman: Prof. Dr. Emre Onur Kahya · İTÜ Fizik Mühendisliği</p>
     </div>
-    <div style="flex:.75;position:relative">
+    <div style="flex:.75">
       <div class="tile" style="width:600px;height:600px;margin-left:auto;box-shadow:0 0 0 6px #1A2036"><img src="img/r1_poz_kutusuz.png" alt=""></div>
-      <p class="xs soft" style="text-align:right;margin-top:16px">Anti-UAV300 · termal kamera · 448 × 448 kırpma</p>
     </div>
   </div>
 </section>
 
-<!-- 2 YOL -->
-<section class="s">
-  <div class="sec"><i></i>Bugünün planı</div>
-  <h1>Bugün üç soruya cevap vereceğim</h1>
-  <div class="row grow lg" style="gap:36px;align-items:stretch">
-    <div class="card col" style="flex:1;gap:18px"><div class="big hot">1</div><h2>Ne öğrendim?</h2><p class="small soft">Düşünme adımı, token, katman, dikkat. Modelin içine bakmanın altı yolu, her birinin ne olduğu ve ne olmadığı.</p></div>
-    <div class="card col" style="flex:1;gap:18px"><div class="big hot">2</div><h2>Ne yaptım?</h2><p class="small soft">Veri seti ve kırpmalar, 4 termal görüntüyle ilk deney, katman katman okuma, ağırlık analizi (WeightWatcher).</p></div>
-    <div class="card col" style="flex:1;gap:18px"><div class="big hot">3</div><h2>Ne yapacağım?</h2><p class="small soft">Düşünceye müdahale: düşünürken modele “gözlük” takmak. Sonra hedefli ince ayar.</p></div>
-  </div>
-  <p style="margin-top:40px;font-size:32px">Arada üç kez <b>sizin tahmininizi</b> soracağım. Sarı etiketi görünce: <span class="chip" style="margin:0 0 0 8px;padding:10px 22px;font-size:26px">SİZCE?</span></p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>2 / 27</span></div>
-</section>
-
-<!-- 3 OYUN -->
+<!-- 2 OYUN -->
 <section class="s dark">
   <span class="chip">SİZCE?</span>
   <h1 style="margin-bottom:46px">Bu üç termal kareden hangisinde drone var?</h1>
   <div class="row grow" style="gap:48px;justify-content:center">
-    <div class="tile" style="width:520px;height:520px"><img src="img/r1_neg.png" alt=""><div class="lab">A</div></div>
-    <div class="tile" style="width:520px;height:520px"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div></div>
-    <div class="tile" style="width:520px;height:520px"><img src="img/r1_sil.png" alt=""><div class="lab">C</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_neg.png" alt=""><div class="lab">A</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_sil.png" alt=""><div class="lab">C</div></div>
   </div>
-  <p class="soft" style="font-size:28px;text-align:center">Beş saniye bakın. Modele de tam olarak bu kırpmaları, bu soruyla veriyorum.</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>3 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>2 / 13</span></div>
 </section>
 
-<!-- 4 CEVAP -->
+<!-- 3 CEVAP -->
 <section class="s dark">
-  <div class="sec"><i></i>Cevap</div>
-  <h1>Cevap B. Biz hemen gördük; model görmedi.</h1>
+  <h1>Cevap B. Biz hemen gördük, yapay zekâ görmedi.</h1>
   <div class="row grow" style="gap:70px;align-items:center">
-    <div class="tile" style="width:560px;height:560px;flex:none"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div>
-      <div style="position:absolute;left:50%;top:50%;width:190px;height:150px;transform:translate(-50%,-58%);border:6px solid var(--y);border-radius:50%"></div></div>
-    <div class="col" style="flex:1;gap:30px">
-      <div class="row" style="gap:50px;align-items:flex-end">
-        <div><div class="soft small">Modelin kararı</div><div class="big" style="color:var(--o)">HAYIR</div></div>
-        <div><div class="soft small">Drone'lu görüntüde</div><div class="big">4 / 4</div><div class="soft small">yanlış</div></div>
+    <div class="tile" style="width:580px;height:580px;flex:none"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div>
+      <div style="position:absolute;left:50%;top:50%;width:200px;height:156px;transform:translate(-50%,-58%);border:6px solid var(--y);border-radius:50%"></div></div>
+    <div class="col" style="flex:1;gap:36px">
+      <div class="row" style="gap:60px;align-items:flex-end">
+        <div><div class="soft mid">Cevabı</div><div class="big" style="color:var(--o);font-size:120px">HAYIR</div></div>
+        <div><div class="soft mid">4 resimde</div><div class="big" style="font-size:120px">4 / 4</div></div>
       </div>
-      <div class="quote" style="font-size:32px">“Asıl dikkat çeken, ortadaki parlak, bulanık şekil… Drone'ların belirgin bir şekli olur ama bu çok bulanık.”</div>
-      <p class="soft xs">Modelin bu görüntü için kendi yazdığı düşünceden (İngilizceden çeviri) · Qwen3-VL-2B-Thinking</p>
-      <p style="font-size:34px"><b>Parlak noktayı gördü ama “drone” diyemedi.</b> Neden? Bunu modelin içine bakarak anlamaya çalışıyorum.</p>
+      <div class="quote" style="font-size:36px">“Ortada parlak, bulanık bir şekil var… ama drone'lar böyle görünmez.”</div>
+      <p class="lead"><b>Parlak noktayı gördü ama “drone” demedi.</b> Neden?</p>
     </div>
   </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>4 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>3 / 13</span></div>
 </section>
 
-<!-- 5 VLM -->
+<!-- 4 NASIL DÜŞÜNÜYOR -->
 <section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Görsel dil modeli: görüntüyü “kelimelere” çevirip okuyan bir dil modeli</h1>
-  <div class="flow" style="margin-bottom:36px">
-    <div class="st" style="flex:.8"><h3>Termal kırpma</h3>448 × 448 piksel</div><div class="ar">→</div>
-    <div class="st"><h3>Görüntü kodlayıcı</h3>16 px yamalar, 2×2 birleştirme → her token 32 × 32 px</div><div class="ar">→</div>
-    <div class="st"><h3>196 görüntü token'ı</h3>14 × 14 ızgara + soru: “Bu görüntüde drone var mı?”</div><div class="ar">→</div>
-    <div class="st"><h3>Dil modeli</h3>28 katman, 2 milyar parametre</div><div class="ar">→</div>
-    <div class="st" style="background:#FFF3D6;border-color:#F2D58A"><h3>Düşünce → karar</h3>&lt;think&gt; … &lt;/think&gt; DECISION: YES / NO</div>
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Model cevap vermeden önce kendi kendine yazıyor</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>Resmi parçalara böler</h2>
+      <div class="tile" style="height:300px;position:relative"><img src="img/r1_poz_kutusuz.png" alt=""><svg viewBox="0 0 14 14" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M1 0V14M2 0V14M3 0V14M4 0V14M5 0V14M6 0V14M7 0V14M8 0V14M9 0V14M10 0V14M11 0V14M12 0V14M13 0V14M0 1H14M0 2H14M0 3H14M0 4H14M0 5H14M0 6H14M0 7H14M0 8H14M0 9H14M0 10H14M0 11H14M0 12H14M0 13H14" stroke="#FFD23F" stroke-width=".05" opacity=".7"/></svg></div>
+      <p>196 küçük kare. Her kare onun için bir “kelime”.</p></div>
+    <div class="stp"><div class="no">2</div><h2>Düşünür</h2>
+      <p class="mono" style="font-size:25px;line-height:1.5;color:var(--ink);background:#FFF3D6;border-radius:16px;padding:20px">So, let's look at the image. The main thing is the bright, blurry shape in the center. Wait…</p>
+      <p>Yazdığı her kelime bir <b style="color:var(--ink)">düşünme adımı</b>.</p></div>
+    <div class="stp"><div class="no">3</div><h2>Karar verir</h2>
+      <div class="col" style="gap:16px;margin:10px 0"><div class="opt" style="background:#DCE6FF;border-color:#B9CCF7;color:#1E3F9E;font-size:36px">EVET: drone var</div><div class="opt" style="background:#FBE3D6;border-color:#F2C2A8;color:#8A2F08;font-size:36px">HAYIR: drone yok</div></div>
+      <p>Ben hem ne yazdığına hem de içinde ne olduğuna bakıyorum.</p></div>
   </div>
-  <div class="nn">
-    <div class="ok"><h3>Nedir?</h3>Qwen3-VL-2B-Thinking: açık lisanslı (Apache-2.0), görüntüyü ve metni <b>aynı token dizisinde</b> işleyen bir model. Cevaptan önce düşüncesini yazar.</div>
-    <div class="no"><h3>Ne değildir?</h3>YOLO gibi kutu çizen bir dedektör değil; çıktısı metin. Termal görüntü için özel eğitilmedi; ağırlıklı olarak renkli fotoğraflarla eğitildi.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>5 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>4 / 13</span></div>
 </section>
 
-<!-- 6 TOKEN / DÜŞÜNME -->
+<!-- 5 KATMAN -->
 <section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Düşünme adımı: modelin cevaptan önce yazdığı her token</h1>
-  <div class="tok" style="margin-bottom:18px">
-    <span class="im">görüntü ×196</span><span>Bu görüntüde drone var mı?</span><span class="ctl">&lt;think&gt;</span><span class="th">So</span><span class="th">,</span><span class="th">let's</span><span class="th">look</span><span class="th">at</span><span class="th">the</span><span class="th">image</span><span class="th">…</span><span class="th">bright</span><span class="th">spot</span><span class="th">…</span><span class="ctl">&lt;/think&gt;</span><span class="ctl">DECISION:</span><span class="ans">YES / NO</span>
-  </div>
-  <div class="row" style="gap:40px;margin:26px 0 0">
-    <div class="card" style="flex:1"><h3 style="margin-bottom:10px">Bütçe zorlama</h3><p class="small">Düşünceyi bir kez üretiyorum, sonra <b>B = 0 · 32 · 64 · 128</b> token'da kesip “&lt;/think&gt; DECISION:” ekliyorum. Böylece aynı düşüncenin farklı uzunluklarını karşılaştırıyorum.</p></div>
-    <div class="card" style="flex:1"><h3 style="margin-bottom:10px">Karar ölçüsü</h3><p class="small"><span class="mono">Δ = logit(YES) − logit(NO)</span><br>Δ &gt; 0 → “drone var”. |Δ| büyüdükçe model daha emin. <b>B*</b>: doğruya ulaşıp bir daha bozmadığı en kısa bütçe.</p></div>
-  </div>
-  <div class="nn">
-    <div class="ok"><h3>Nedir?</h3>Modelin “karalama kâğıdı”. Thinking sürümü bunu yazmak için eğitildi; Instruct sürümü düşünmeden cevaplar (kıyas için).</div>
-    <div class="no"><h3>Ne değildir?</h3>İçerideki hesabın birebir kaydı değil: yazdığı gerekçe ile kararı farklı yerden gelebilir (sadakat sorunu). Bu yüzden yazıya değil, içeriye bakıyorum.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>6 / 27</span></div>
-</section>
-
-<!-- 7 KATMAN -->
-<section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Katman: her token'ın 28 kez güncellendiği ortak bir “not defteri”</h1>
-  <div class="row grow" style="gap:60px">
-    <div style="flex:none;width:820px;position:relative">
-      <svg id="grid" width="820" height="420" viewBox="0 0 820 420"></svg>
-    </div>
-    <div class="col" style="flex:1;gap:26px">
-      <div class="eq">h<sub>ℓ+1</sub> = h<sub>ℓ</sub> + Dikkat<sub>ℓ</sub>(h) + MLP<sub>ℓ</sub>(h)</div>
-      <ul class="b small">
-        <li><b>Dikkat:</b> token'lar birbirinden bilgi toplar.</li>
-        <li><b>MLP:</b> her token kendi içinde işlenir.</li>
-        <li><b>Toplama (residual):</b> her katman deftere ekler, silmez.</li>
-        <li>Her hücre 2048 sayılık bir vektör. Ölçtüğüm her şey bu ızgarada.</li>
-      </ul>
-      <p class="xs"><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#4C7DFF;vertical-align:-2px"></span> bir token, 28 katman boyunca: logit lens bunu okur<br><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#FF6B35;vertical-align:-2px"></span> bir katman: tüm token'lar aynı ağırlıklardan geçer (WeightWatcher bu ağırlıklara bakar)</p>
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Katman: modelin içi 28 katlı bir bina gibi</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina1" width="560" height="660" viewBox="0 0 560 660" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:34px">
+      <p class="lead">Her kelime binaya <b>zemin kattan</b> girer, <b>28 kat</b> çıkar, cevap <b>en üstten</b> çıkar.</p>
+      <p class="lead">Her katta biraz daha işlenir.</p>
+      <p class="lead">Ben her katta duruyorum ve soruyorum: <b class="hot">“Şu an ne düşünüyorsun?”</b></p>
+      <p class="mid soft">Hastaya “neren ağrıyor?” diye sormak yerine MR çekmek gibi.</p>
     </div>
   </div>
-  <div class="nn" style="margin-top:24px">
-    <div class="ok"><h3>Nedir?</h3>Aynı yapıda 28 blok; her token hepsinden sırayla geçer. Yatay eksen <b>düşünme adımı</b>, dikey eksen <b>katman</b>.</div>
-    <div class="no"><h3>Ne değildir?</h3>Zaman adımı değil. “Katman 5 kenar, katman 20 nesne” gibi kesin bir iş bölümü de yok; bu kaba bir sezgi.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>7 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>5 / 13</span></div>
 </section>
 
-<!-- 8 DİKKAT -->
+<!-- 6 ÜÇ SORU -->
 <section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Dikkat: her token geriye bakıp kimden bilgi alacağını seçer</h1>
-  <div class="row grow" style="gap:60px;align-items:center">
-    <svg id="att" width="900" height="340" viewBox="0 0 900 340" style="flex:none"></svg>
-    <div class="col" style="flex:1;gap:26px">
-      <div class="eq" style="font-size:32px">pay<sub>t</sub> = Σ<sub>j ∈ görüntü</sub> a<sub>t,j</sub><br><span class="soft" style="font-size:24px">Σ<sub>j</sub> a<sub>t,j</sub> = 1 · başlar ve katmanlar üzerinden ortalama</span></div>
-      <p class="small">Soru: <b>“Düşünürken görüntüye ne kadar bakıyor?”</b> Her düşünce token'ı için, dikkatin 196 görüntü token'ına giden payını topluyorum.</p>
-    </div>
+  <div class="sec"><i></i>Ne yaptım?</div>
+  <h1>Modelin içine üç soru sordum</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>Kararı hangi katta veriyor?</h2><p>Her katta “şimdi dursan EVET mi derdin, HAYIR mı?” diye okuyorum.</p><p class="note" style="margin-top:auto">Araç: logit lens</p></div>
+    <div class="stp"><div class="no">2</div><h2>Düşünürken resme bakıyor mu?</h2><p>Her kelimeyi yazarken dikkatinin ne kadarı resimde, ne kadarı kendi yazısında?</p><p class="note" style="margin-top:auto">Araç: dikkat ölçümü</p></div>
+    <div class="stp"><div class="no">3</div><h2>Hangi katlar zayıf?</h2><p>Hiç resim göstermeden, sadece ağırlıklara bakarak her katın ne kadar iyi eğitildiğini ölçüyorum.</p><p class="note" style="margin-top:auto">Araç: WeightWatcher</p></div>
   </div>
-  <div class="nn">
-    <div class="ok"><h3>Nedir?</h3>Her başta toplamı 1 olan bir ağırlık dağılımı. Bilginin token'lar arasında nereden nereye aktığını gösterir.</div>
-    <div class="no"><h3>Ne değildir?</h3>Açıklama değil. Düşük pay “görmüyor” demek değil; bilgi önceki katmanlarda zaten taşınmış olabilir. Bu yüzden müdahaleyle test edeceğim.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>8 / 27</span></div>
+  <p class="note" style="margin-top:24px">Model: Qwen3-VL-2B-Thinking · Veri: Anti-UAV300 termal drone videoları · İlk deney: 4 termal resim</p>
+  <div class="foot"><span>Termal VLM</span><span>6 / 13</span></div>
 </section>
 
-<!-- 9 ARAÇ KUTUSU -->
-<section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Modelin içine bakmanın altı yolu: dördü gözlem, ikisi müdahale</h1>
-  <table class="t">
-    <tr><th style="width:24%">Araç</th><th style="width:38%">Sorduğu soru</th><th style="width:20%">Çıktı</th><th>Durum</th></tr>
-    <tr class="grp"><td colspan="4">Gözlem: ne oluyor?</td></tr>
-    <tr><td><b>Logit lens</b></td><td>Bu katmanda dursa ne derdi?</td><td>katman başına Δ</td><td><span class="tag done">kullandım</span></td></tr>
-    <tr><td><b>Dikkat payı</b></td><td>Düşünürken görüntüye bakıyor mu?</td><td>token başına pay</td><td><span class="tag done">kullandım</span></td></tr>
-    <tr><td><b>WeightWatcher</b></td><td>Hangi katman zayıf eğitilmiş?</td><td>katman başına α</td><td><span class="tag done">kullandım</span></td></tr>
-    <tr><td><b>Doğrusal prob</b></td><td>Bilgi içeride var mı?</td><td>AUROC</td><td><span class="tag">kod hazır</span></td></tr>
-    <tr class="grp"><td colspan="4">Müdahale: neden oluyor?</td></tr>
-    <tr><td><b>Aktivasyon yaması</b></td><td>Bu katman kararın sebebi mi?</td><td>geri kazanım R</td><td><span class="tag">kod hazır</span></td></tr>
-    <tr><td><b>Yönlendirme, gözlük</b></td><td>Değiştirirsem karar değişir mi?</td><td>Δ, doğruluk</td><td><span class="tag todo">bu hafta</span></td></tr>
-  </table>
-  <p style="margin-top:auto;font-size:32px"><b>Gözlem korelasyon verir. “Sebebi bu” demek için müdahale gerekir.</b></p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>9 / 27</span></div>
-</section>
-
-<!-- 10 LOGIT LENS -->
-<section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Logit lens: model ara katmanda karar verse ne derdi?</h1>
-  <div class="flow" style="margin-bottom:34px">
-    <div class="st"><h3>h<sub>ℓ</sub></h3>ℓ. katmanın çıkışı (son düşünce token'ında)</div><div class="ar">→</div>
-    <div class="st"><h3>Son normalizasyon</h3>modelin kendi son katman normu</div><div class="ar">→</div>
-    <div class="st"><h3>lm_head</h3>yalnızca YES ve NO satırları</div><div class="ar">→</div>
-    <div class="st" style="background:#FFF3D6;border-color:#F2D58A"><h3>Δ<sub>ℓ</sub></h3>logit<sub>ℓ</sub>(YES) − logit<sub>ℓ</sub>(NO)</div>
-  </div>
-  <div class="card" style="font-size:32px"><b>Karar katmanı:</b> Δ'nın işaretinin bir daha değişmediği ilk katman. “Model kararını kaçıncı katmanda kesinleştiriyor?” sorusunun cevabı.</div>
-  <div class="nn">
-    <div class="ok"><h3>Nedir?</h3>Eğitim gerektirmeyen, ucuz bir okuma: son katmanın “sözlüğünü” her katmana uyguluyorum (nostalgebraist, 2020).</div>
-    <div class="no"><h3>Ne değildir?</h3>Kalibre bir ölçüm değil: orta katmanların “dili” son katmanınkiyle aynı değil. Daha sağlamı: tuned lens ve doğrusal prob.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>10 / 27</span></div>
-</section>
-
-<!-- 11 PROB / YAMA / YÖNLENDİRME -->
-<section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>Üç araç daha: bilgi var mı, sebep mi, değiştirebilir miyim?</h1>
-  <div class="row grow lg" style="gap:32px;align-items:stretch">
-    <div class="card col" style="flex:1;gap:16px">
-      <h2>Doğrusal prob</h2>
-      <p class="small">Her (bütçe, katman) için gizli durumdan <b>gerçek etikete</b> lojistik regresyon.</p>
-      <p class="small soft">StandardScaler + C = 0,1 · ölçü AUROC (0,5 yazı-tura, 1 mükemmel)</p>
-      <p class="small" style="margin-top:auto"><b>Soru:</b> Model içeride biliyor ama söylemiyor mu?</p>
-    </div>
-    <div class="card col" style="flex:1;gap:16px">
-      <h2>Aktivasyon yaması</h2>
-      <p class="small"><b>Temiz:</b> drone'lu kırpma. <b>Bozuk:</b> drone silinmiş. Bir katmanda görüntü token'larını temizden bozuğa kopyala.</p>
-      <p class="mono" style="font-size:25px">R = (Δ<sub>yama</sub> − Δ<sub>bozuk</sub>) / (Δ<sub>temiz</sub> − Δ<sub>bozuk</sub>)</p>
-      <p class="small" style="margin-top:auto"><b>Soru:</b> R ≈ 1 ise kararı o katman taşıyor.</p>
-    </div>
-    <div class="card col" style="flex:1;gap:16px">
-      <h2>Yönlendirme</h2>
-      <p class="mono" style="font-size:25px">h ← h + α · ‖h̄‖ · v</p>
-      <p class="small"><b>Fren:</b> v = ort(h<sub>son</sub>) − ort(h<sub>orta</sub>)<br><b>Gözlük:</b> görüntüye dikkat skoruna + log α<br><b>Tercüman:</b> termal → renkli temsil farkı</p>
-      <p class="small" style="margin-top:auto"><b>Ağırlık değişmez</b>, sadece çalışırken dokunuş.</p>
-    </div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>11 / 27</span></div>
-</section>
-
-<!-- 12 WEIGHTWATCHER -->
-<section class="s">
-  <div class="sec"><i></i>1 · Ne öğrendim</div>
-  <h1>WeightWatcher: veri kullanmadan, ağırlıklara bakarak katman kalitesi</h1>
-  <div class="row grow" style="gap:56px;align-items:center">
-    <div style="flex:none;width:760px">
-      <svg id="ww" width="760" height="440" viewBox="0 0 760 440"></svg>
-      <p class="xs soft" style="margin-top:6px">Şematik: gerçek bir katmanın verisi değil.</p>
-    </div>
-    <div class="col" style="flex:1;gap:22px">
-      <div class="eq" style="font-size:30px">W → WᵀW'nin özdeğerleri λ<br>ρ(λ) ∝ λ<sup>−α</sup> (kuyruk)</div>
-      <p class="small"><b>Fizik bağlantısı:</b> rastgele bir matrisin özdeğerleri Marchenko–Pastur dağılımına uyar. Eğitim, ağırlıklara korelasyon ekledikçe dağılımın kuyruğu ağırlaşır.</p>
-      <div class="row" style="gap:14px;flex-wrap:wrap"><span class="tag">α &lt; 2: aşırı uyum riski</span><span class="tag done">2–6: iyi eğitilmiş</span><span class="tag todo">α &gt; 6: az eğitilmiş</span></div>
-    </div>
-  </div>
-  <div class="nn" style="margin-top:20px">
-    <div class="ok"><h3>Nedir?</h3>Katman başına 7 matris (q, k, v, o, gate, up, down), her birinin α'sı, sonra ortalama. Martin ve Mahoney, 2021.</div>
-    <div class="no"><h3>Ne değildir?</h3>Doğruluk ölçmez ve termal görüntüden habersizdir. Büyük dil modellerinde yorumu tartışmalı: ipucu verir, kanıt değil.</div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>12 / 27</span></div>
-</section>
-
-<!-- 13 NE KULLANDIM -->
-<section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım</div>
-  <h1>Kurulum: açık model, açık veri, ücretsiz GPU</h1>
-  <div class="row" style="gap:30px;margin-bottom:44px">
-    <div style="flex:1"><div class="big hot">318</div><div class="small soft">video, termal + renkli</div></div>
-    <div style="flex:1.3"><div class="big hot">292.907</div><div class="small soft">etiketli termal drone kutusu</div></div>
-    <div style="flex:1"><div class="big hot">37 px</div><div class="small soft">ortanca drone (640 × 512 karede)</div></div>
-    <div style="flex:1"><div class="big hot">%98,6</div><div class="small soft">drone'un göründüğü kare</div></div>
-  </div>
-  <div class="row grow lg" style="gap:30px;align-items:stretch">
-    <div class="card" style="flex:1"><h3>Model</h3><p class="small">Qwen3-VL-2B-Thinking (Apache-2.0), 28 katman. Kıyas: Qwen3-VL-2B-Instruct.</p></div>
-    <div class="card" style="flex:1"><h3>Veri</h3><p class="small">Anti-UAV300 (MIT). Bölme video bazında 160 / 67 / 91: aynı video iki tarafta yok.</p></div>
-    <div class="card" style="flex:1"><h3>Ortam</h3><p class="small">Kaggle T4 GPU, PyTorch + transformers. WeightWatcher: CPU, fp32.</p></div>
-    <div class="card" style="flex:1"><h3>Kod</h3><p class="small">Kendi paketim <span class="mono">tvlm</span> + 10 betik. 14 birim testi geçiyor.</p></div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>13 / 27</span></div>
-</section>
-
-<!-- 14 KIRPMALAR -->
-<section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım</div>
-  <h1>Her kare üç soruya dönüşüyor</h1>
-  <div class="row grow" style="gap:44px;align-items:stretch">
-    <div class="col" style="flex:1;gap:18px"><div class="tile" style="height:440px"><img src="img/r0_poz.png" alt=""></div><h3>Drone'lu <span class="soft small">· doğru: EVET</span></h3><p class="small soft">Drone kutusunun ~4 katı bağlam (en az 112 px), 448 px'e büyütülür.</p></div>
-    <div class="col" style="flex:1;gap:18px"><div class="tile" style="height:440px"><img src="img/r0_sil.png" alt=""></div><h3>Drone silinmiş <span class="soft small">· doğru: HAYIR</span></h3><p class="small soft">Aynı kırpma, drone OpenCV inpainting (TELEA) ile silinmiş. Yama için temiz/bozuk çifti.</p></div>
-    <div class="col" style="flex:1;gap:18px"><div class="tile" style="height:440px"><img src="img/r0_neg.png" alt=""></div><h3>Drone'suz <span class="soft small">· doğru: HAYIR</span></h3><p class="small soft">Aynı kareden, drone ile hiç örtüşmeyen (IoU = 0) bölge. “Hep HAYIR mı diyor?” kontrolü.</p></div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>14 / 27</span></div>
-</section>
-
-<!-- 15 TAHMİN 1 -->
+<!-- 7 TAHMİN -->
 <section class="s dark">
   <span class="chip">SİZCE?</span>
   <h1>Model daha uzun düşünürse ne olur?</h1>
-  <div class="col grow" style="gap:26px;max-width:1350px">
+  <div class="col grow" style="gap:28px;max-width:1350px">
     <div class="opt"><span>A</span>Daha doğru olur. Düşünmek iyidir.</div>
-    <div class="opt"><span>B</span>Değişmez. Karar baştan bellidir.</div>
-    <div class="opt"><span>C</span>Yanlışında daha da emin olur.</div>
+    <div class="opt"><span>B</span>Hiçbir şey değişmez.</div>
+    <div class="opt"><span>C</span>Yanlışına daha çok inanır.</div>
   </div>
-  <p class="soft" style="font-size:28px">Deney: 4 drone'lu termal görüntü. Düşünce 0, 32, 64 ve 128 token'da kesildi.</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>15 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>7 / 13</span></div>
 </section>
 
-<!-- 16 CEVAP 1 -->
+<!-- 8 CEVAP C -->
 <section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım · ilk deney</div>
-  <h1>Cevap C: düşündükçe yanlışına daha çok güveniyor</h1>
-  <div class="row grow" style="gap:56px;align-items:center">
-    <svg id="butce" width="1040" height="600" viewBox="0 0 1040 600" style="flex:none"></svg>
-    <div class="col" style="flex:1;gap:34px">
-      <div><div class="big">4 / 4</div><div class="small soft">her bütçede yanlış (“drone yok”)</div></div>
-      <div><div class="big hot" style="font-size:80px">−3,81 → −6,42</div><div class="small soft">ortalama Δ, B = 0'dan B = 128'e</div></div>
-      <div class="small">128 token'da bile düşünce bitmedi.</div>
+  <div class="sec"><i></i>Bulgu 1</div>
+  <h1>Cevap C: düşündükçe yanlışına daha çok inanıyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div style="flex:none;width:1080px">
+      <div class="bars">
+        <div><div class="v">45×</div><div class="b" style="height:7%"></div></div>
+        <div><div class="v">180×</div><div class="b" style="height:29%"></div></div>
+        <div><div class="v">380×</div><div class="b" style="height:62%"></div></div>
+        <div><div class="v">610×</div><div class="b" style="height:100%"></div></div>
+      </div>
+      <div class="bl"><div>düşünmeden</div><div>32 kelime</div><div>64 kelime</div><div>128 kelime</div></div>
+    </div>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">“HAYIR” cevabını “EVET”ten <b class="hot">kaç kat</b> daha olası görüyor?</p>
+      <p class="lead">Önce 45 kat, sonunda <b>610 kat</b>.</p>
+      <p class="mid soft">Yani düşünmek düzeltmiyor, yanlışı pekiştiriyor.</p>
     </div>
   </div>
-  <p class="xs soft">n = 4 · aynı kayıt (20190925_111757), ilk drone'lu kare · serbest istem · greedy · test bölmesi</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>16 / 27</span></div>
+  <p class="note" style="margin-top:18px">4 resmin ortalaması · şimdilik ilk ipucu, kesin sonuç değil</p>
+  <div class="foot"><span>Termal VLM</span><span>8 / 13</span></div>
 </section>
 
-<!-- 17 LOGIT LENS SONUÇ -->
+<!-- 9 HANGİ KAT -->
 <section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım · logit lens</div>
-  <h1>Orta katmanlar “evet”e yakın; karar 19–22. katmanlarda “hayır”a dönüyor</h1>
-  <div class="row grow" style="gap:48px;align-items:center">
-    <div class="fig" style="flex:none;width:1010px;height:640px"><img src="img/05_logit_lens.png" alt="Logit lens"></div>
-    <div class="col" style="flex:1;gap:24px">
-      <ul class="b small">
-        <li><b>Katman 8–17:</b> Δ pozitif (+3 ile +5,5): okuma “drone var” tarafında.</li>
-        <li><b>Katman 18–22:</b> hızlı düşüş; 22'de en dip.</li>
-        <li><b>Karar katmanı</b> (B = 128): 20, 22, 19, 22.</li>
-      </ul>
-      <div class="card small" style="background:#FBE3D6;border-color:#F2C2A8"><b>Dikkat:</b> logit lens orta katmanlarda kalibre değil. “Orta katman biliyordu” demek için prob ile doğrulamam gerek.</div>
+  <div class="sec"><i></i>Bulgu 2</div>
+  <h1>Orta katlar “drone var”a yakın, üst katlar “hayır”a çeviriyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina2" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead"><b style="color:var(--blue)">8–17. katlar:</b> okuma “drone var” tarafında.</p>
+      <p class="lead"><b class="hot">18–22. katlar:</b> fikrini değiştiriyor, karar “hayır”a dönüyor.</p>
+      <p class="mid soft">Yani içeride bir yerde drone'u fark ediyor olabilir; üst katlar bunu bastırıyor.</p>
     </div>
   </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>17 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>9 / 13</span></div>
 </section>
 
-<!-- 18 DİKKAT SONUÇ -->
+<!-- 10 DİKKAT -->
 <section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım · dikkat</div>
-  <h1>Düşündükçe görüntüden kopuyor: dikkatin %10–13'ü → %2–4'ü</h1>
-  <div class="row grow" style="gap:48px;align-items:center">
-    <div class="fig" style="flex:none;width:1010px;height:640px"><img src="img/06_dikkat.png" alt="Dikkat payı"></div>
-    <div class="col" style="flex:1;gap:24px">
-      <ul class="b small">
-        <li><b>Token 20–60:</b> görüntüyü anlatırken dikkatin %10–13'ü görüntüde.</li>
-        <li><b>Token 70 sonrası:</b> %2–4. Artık kendi yazdığı metne bakıyor.</li>
-      </ul>
-      <div class="quote small">“…the bright area might be the drone's light or maybe…”</div>
-      <p class="xs soft">8 token kayan ortalama. Literatürle uyumlu: More Thinking, Less Seeing (NeurIPS 2025).</p>
+  <div class="sec"><i></i>Bulgu 3</div>
+  <h1>Düşündükçe resme bakmayı bırakıyor</h1>
+  <div class="col grow" style="gap:44px;justify-content:center">
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Düşüncenin başı</b><br><span class="soft">resmi anlatırken</span></div><div class="gauge" style="flex:1"><i style="width:12%"></i></div><div class="big" style="width:300px;flex:none;font-size:80px;color:var(--blue)">%10–13</div></div>
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Sonrası</b><br><span class="soft">70. kelimeden sonra</span></div><div class="gauge" style="flex:1"><i style="width:3%"></i></div><div class="big hot" style="width:300px;flex:none;font-size:80px">%2–4</div></div>
+    <p class="lead">Dikkatinin çok azı resimde kalıyor; gerisi <b>kendi yazdığı metinde</b>: “drone'lar genelde neye benzer?”</p>
+  </div>
+  <p class="note">Çubuk: dikkatin resme giden payı · 4 resmin ortak deseni</p>
+  <div class="foot"><span>Termal VLM</span><span>10 / 13</span></div>
+</section>
+
+<!-- 11 AĞIRLIK -->
+<section class="s">
+  <div class="sec"><i></i>Bulgu 4</div>
+  <h1>Zayıf eğitilmiş katlar da tam aynı yerde</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina3" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">Hiç resim göstermeden, sadece ağırlıklara baktım.</p>
+      <p class="lead"><b style="color:var(--p)">17–23. katlar</b> diğerlerinden daha zayıf eğitilmiş çıktı.</p>
+      <p class="lead">Kararın “hayır”a döndüğü katlarla <b>aynı bölge</b>.</p>
+      <p class="mid soft">Fizik bağlantısı: rastgele matris teorisi.</p>
     </div>
   </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>18 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>11 / 13</span></div>
 </section>
 
-<!-- 19 WW SONUÇ -->
+<!-- 12 GÖZLÜK -->
 <section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım · WeightWatcher</div>
-  <h1>Ağırlıklar: 17–23. katmanlar “iyi eğitilmiş” bandın üstünde</h1>
-  <div class="row grow" style="gap:48px;align-items:center">
-    <div class="fig" style="flex:none;width:1060px;height:620px"><img src="img/07_weightwatcher_alpha.png" alt="WeightWatcher alfa"></div>
-    <div class="col" style="flex:1;gap:20px">
-      <div><div class="soft xs">katman 0–16</div><div class="big" style="font-size:72px">α 5,19</div></div>
-      <div><div class="soft xs">katman 17–23</div><div class="big hot" style="font-size:72px">α 6,99</div></div>
-      <div><div class="soft xs">katman 24–27</div><div class="big" style="font-size:72px">α 5,54</div></div>
-      <p class="small">En yüksek tek matrisler: katman 17 (22,3) ve 20 (17,1).</p>
+  <div class="sec"><i></i>Sıradaki adım</div>
+  <h1>Şimdi düşünceye dokunacağım: modele “gözlük” takmak</h1>
+  <div class="row grow" style="gap:60px;align-items:stretch">
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">Model düşünürken, 17–23. katlarda resme <b>2–4 kat daha fazla</b> baktıracağım.</p>
+      <p class="lead">Modeli yeniden eğitmiyorum; sadece düşünme sırasında dokunuyorum.</p>
+      <p class="mid soft">Kod hazır, bu hafta çalıştırıyorum.</p>
+    </div>
+    <div class="card col" style="flex:1;gap:20px;background:#121726;border-color:#121726;color:#F1ECE4">
+      <span class="chip" style="margin:0">SİZCE?</span>
+      <p class="mid" style="color:#F1ECE4">Gözlük takınca ne olacak?</p>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">A</span>Drone'u bulur</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">B</span>Hiçbir şey değişmez</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">C</span>Her şeye “drone” der</div>
     </div>
   </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>19 / 27</span></div>
+  <div class="foot"><span>Termal VLM</span><span>12 / 13</span></div>
 </section>
 
-<!-- 20 SENTEZ -->
-<section class="s">
-  <div class="sec"><i></i>2 · Ne yaptım · birleştirince</div>
-  <h1>İki farklı ölçüm aynı katmanları gösteriyor</h1>
-  <div id="lay" class="lay" style="margin:20px 0 60px"></div>
-  <div class="row lg" style="gap:36px;align-items:stretch">
-    <div class="card" style="flex:1.4;background:#FFF3D6;border-color:#F2D58A"><h3 style="margin-bottom:10px">Hipotez</h3><p class="small">Görüntüdeki kanıt orta katmanlarda var; geç katmanlar (17–23) ve uzayan düşünce onu bastırıyor. Model “görmüyor” değil, gördüğünü <b>tartarken</b> yanılıyor.</p></div>
-    <div class="card" style="flex:1"><h3 style="margin-bottom:10px">Ne değildir?</h3><p class="small">Kanıt değil: n = 4 ve ölçümler korelasyon. Bu yüzden sıradaki adım müdahale.</p></div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>20 / 27</span></div>
-</section>
-
-<!-- 21 GÖZLÜK -->
-<section class="s">
-  <div class="sec"><i></i>3 · Ne yapacağım</div>
-  <h1>Sıradaki deney: düşünürken modele “gözlük” takmak</h1>
-  <div class="row grow" style="gap:50px;align-items:stretch">
-    <div class="col" style="flex:1.05;gap:22px">
-      <div class="eq" style="font-size:30px">skor(t → görüntü) += log α<br><span class="soft" style="font-size:24px">katman 17–23 · çarpan α = 2, 4 (WeightWatcher’ın α’sı değil) · sadece düşünce üretilirken</span></div>
-      <ul class="b small">
-        <li>Ağırlık ve istem aynı. Sadece <b>düşünce</b> değişiyor.</li>
-        <li>Karar müdahalesiz okunuyor: fark tamamen değişen düşünceden geliyor.</li>
-        <li>Neden 17–23? Karar orada dönüyor ve α orada yüksek.</li>
-      </ul>
-    </div>
-    <div class="card col" style="flex:1;gap:16px">
-      <h3>Deney düzeni</h3>
-      <table class="t" style="font-size:25px">
-        <tr><td><b>Koşul</b></td><td>müdahalesiz · α = 2 · α = 4</td></tr>
-        <tr><td><b>Veri</b></td><td>val bölmesi: drone'lu + aynı kareden drone'suz</td></tr>
-        <tr><td><b>Ölçü</b></td><td>doğruluk, ort. Δ, düşünce uzunluğu, görüntüye dikkat</td></tr>
-        <tr><td><b>Durum</b></td><td><span class="tag todo">kod hazır, ilk koşu bu hafta</span></td></tr>
-      </table>
-    </div>
-  </div>
-  <p style="font-size:30px;margin-top:26px"><b>Beklenti:</b> hipotez doğruysa Δ yukarı kayar, drone'lu doğruluk artar, drone'suzlarda yanlış alarm artmaz.</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>21 / 27</span></div>
-</section>
-
-<!-- 22 TAHMİN 2 -->
+<!-- 13 ÖZET -->
 <section class="s dark">
-  <span class="chip">SİZCE?</span>
-  <h1>Gözlük takınca ne olacak?</h1>
-  <div class="col grow" style="gap:26px;max-width:1450px">
-    <div class="opt"><span>A</span>Drone'u bulur: dikkat gerçekten sorunun sebebi.</div>
-    <div class="opt"><span>B</span>Değişmez: bilgi zaten içeride, sorun kararda.</div>
-    <div class="opt"><span>C</span>Her şeye “drone” demeye başlar: yanlış alarm.</div>
+  <div class="sec"><i></i>Özetle</div>
+  <div class="col grow" style="justify-content:center;gap:40px">
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">1.</span> Model drone'u gördü ama tanımadı.</p>
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">2.</span> Düşündükçe resimden koptu, yanlışına daha çok inandı.</p>
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">3.</span> Sorun 17–23. katlarda olabilir; şimdi orayı düzeltmeyi deneyeceğim.</p>
+    <p style="font:700 52px Rubik;color:var(--o);margin-top:30px">Teşekkürler</p>
   </div>
-  <p class="soft" style="font-size:28px">Tahmininizi aklınızda tutun: cevabı bir sonraki görüşmede birlikte göreceğiz. Üç cevabın her biri bana farklı bir şey öğretir.</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>22 / 27</span></div>
-</section>
-
-<!-- 23 DİĞER DÜĞMELER -->
-<section class="s">
-  <div class="sec"><i></i>3 · Ne yapacağım</div>
-  <h1>Gözlükten sonra: iki düğme daha ve hedefli ince ayar</h1>
-  <div class="row grow lg" style="gap:30px;align-items:stretch">
-    <div class="card col" style="flex:1;gap:14px"><h2>Fren</h2><p class="small">Durma yönü: karar belliyken düşünmeyi bitirmeye iten iç yön. Kazanç: daha az token, daha az “fazla düşünüp bozma”.</p></div>
-    <div class="card col" style="flex:1;gap:14px"><h2>Tercüman</h2><p class="small">Termal temsili, modelin iyi tanıdığı renkli fotoğraf temsiline kaydıran yön. Aynı sahnenin termal ve renkli çiftlerinden.</p></div>
-    <div class="card col" style="flex:1;gap:14px"><h2>LoRA ince ayar</h2><p class="small">Sadece 17–23. katmanlarda, küçük termal veriyle. Önce/sonra: α ve doğruluk. WeightWatcher burada yol gösteriyor.</p></div>
-  </div>
-  <p class="small soft" style="margin-top:30px">Her müdahalede kontrol: drone'suz kırpmalar (yanlış alarm) ve düşünmeyen Instruct modeli.</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>23 / 27</span></div>
-</section>
-
-<!-- 24 SINIRLILIKLAR -->
-<section class="s">
-  <div class="sec"><i></i>3 · Ne yapacağım</div>
-  <h1>Neyi henüz bilmiyorum ve nasıl çözeceğim</h1>
-  <table class="t" style="font-size:28px">
-    <tr><th style="width:48%">Sınır</th><th>Çözüm</th></tr>
-    <tr><td>n = 4, tek kayıt, ilk kare</td><td>val bölmesinden rastgele ~200 kırpma, farklı videolar</td></tr>
-    <tr><td>Sadece drone'lu örnek: “hep HAYIR” ayrılamıyor</td><td>drone'suz ve drone silinmiş kırpmalar</td></tr>
-    <tr><td>Serbest istem, termal ipucu yok</td><td>“Bu bir termal görüntüdür” istemiyle kıyas</td></tr>
-    <tr><td>Düşünce 128 token'da kesildi, bitmedi</td><td>512 token'a kadar bütçe</td></tr>
-    <tr><td>Logit lens orta katmanda kalibre değil</td><td>doğrusal prob (AUROC)</td></tr>
-    <tr><td>Katman örtüşmesi bir korelasyon</td><td>gözlük + aktivasyon yaması ile nedensellik</td></tr>
-  </table>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>24 / 27</span></div>
-</section>
-
-<!-- 25 PLAN -->
-<section class="s">
-  <div class="sec"><i></i>3 · Ne yapacağım</div>
-  <h1>Önümüzdeki dört hafta</h1>
-  <div class="col grow" style="gap:0">
-    <div class="step"><div class="w">Bu hafta</div><div>Gözlük deneyi (drone'lu + drone'suz) · ilk deneyin termal istemle ve drone'suz kırpmalarla tekrarı</div></div>
-    <div class="step"><div class="w">2. hafta</div><div>~200 val kırpması · B = 0 … 512 · B* ve kararsızlık oranı</div></div>
-    <div class="step"><div class="w">3. hafta</div><div>Doğrusal prob (AUROC) + aktivasyon yaması (R)</div></div>
-    <div class="step"><div class="w">4. hafta</div><div>Fren ve tercüman müdahaleleri · rapor bölüm 5–7</div></div>
-    <div class="step"><div class="w soft">2. aşama</div><div class="soft">17–23'te LoRA · termal–renkli karşılaştırma · büyük deneyler (İTÜ UHeM) · makale</div></div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>25 / 27</span></div>
-</section>
-
-<!-- 26 HOCAYA SORULAR -->
-<section class="s">
-  <span class="chip">SİZCE?</span>
-  <h1>Görüşünüzü almak istediğim üç konu</h1>
-  <div class="col grow" style="gap:28px">
-    <div class="card row" style="gap:30px;align-items:center"><div class="big hot" style="font-size:72px">1</div><p><b>Örneklem:</b> Bitirme 1 için ~200 kırpma yeterli mi, yoksa az örnekte derin analiz mi?</p></div>
-    <div class="card row" style="gap:30px;align-items:center"><div class="big hot" style="font-size:72px">2</div><p><b>Sıra:</b> önce müdahale (gözlük) mi, önce prob ve aktivasyon yaması mı?</p></div>
-    <div class="card row" style="gap:30px;align-items:center"><div class="big hot" style="font-size:72px">3</div><p><b>Kapsam:</b> LoRA ince ayarı Bitirme 1'de mi, 2. aşamada mı?</p></div>
-  </div>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>26 / 27</span></div>
-</section>
-
-<!-- 27 KAPANIŞ -->
-<section class="s dark">
-  <div class="sec"><i></i>Tek cümleyle</div>
-  <div class="col grow" style="justify-content:center;gap:50px">
-    <p style="font:600 68px/1.18 Rubik;max-width:1600px">Model drone'u görüyor ama düşündükçe ondan uzaklaşıyor. Bunu katman katman ölçtüm; şimdi düşünceye dokunup düzeltmeyi deneyeceğim.</p>
-    <p style="font:700 48px Rubik;color:var(--y)">Teşekkürler · Sorular?</p>
-  </div>
-  <p class="soft small">Elif Beyza Çınar · FIZ4901E Bitirme 1 · İTÜ Fizik Mühendisliği</p>
-  <div class="foot"><span>Termal VLM · ara sunum</span><span>27 / 27</span></div>
+  <div class="foot"><span>Elif Beyza Çınar · İTÜ Fizik Mühendisliği</span><span>13 / 13</span></div>
 </section>
 
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y,'font-family':'Nunito Sans','font-size':24,fill:'#4B5163'},a||{}),p);e.textContent=s;return e};
-
-/* 7: katman × token ızgarası */
-{const g=document.getElementById('grid');const L=28,T=34,x0=80,y0=6,cw=21,ch=12.5;
- for(let l=0;l<L;l++)for(let t=0;t<T;t++){
-   const col=t===27, row=l===20;
-   el('rect',{x:x0+t*cw,y:y0+(L-1-l)*ch,width:cw-3,height:ch-3,rx:2,fill:col&&row?'#E0457B':col?'#4C7DFF':row?'#FF6B35':(t<8?'#C9C2D6':'#E7DFD2')},g)}
- const yb=y0+L*ch;
- txt(g,x0,yb+30,'görüntü + soru',{'font-size':20});
- txt(g,x0+8*cw,yb+30,'düşünme adımı (token) →',{'font-weight':700,fill:'#121726','font-size':22});
- const yl=txt(g,0,0,'katman 0 → 27',{'font-weight':700,fill:'#121726','font-size':22});yl.setAttribute('transform',`translate(44,${yb-8}) rotate(-90)`);
- g.setAttribute('height',yb+44);g.setAttribute('viewBox',`0 0 820 ${yb+44}`);
+const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y,'font-family':'Nunito Sans','font-size':26,fill:'#4B5163'},a||{}),p);e.textContent=s;return e};
+/* bina: 28 kat; renk fonksiyonu kat numarasına göre */
+function bina(id,color,marks){
+  const g=document.getElementById(id);const H=+g.getAttribute('height');const x0=60,w=300,top=110,fh=(H-top-70)/28;
+  el('path',{d:`M${x0-10},${top} L${x0+w/2},${top-46} L${x0+w+10},${top} Z`,fill:'#121726'},g);
+  for(let k=0;k<28;k++){const y=top+(27-k)*fh;el('rect',{x:x0,y,width:w,height:fh-3,rx:3,fill:color(k)},g);
+    if(k%5===0||k===27)txt(g,x0-14,y+fh-6,String(k),{'text-anchor':'end','font-family':'JetBrains Mono','font-size':18})}
+  txt(g,x0+w/2,top+28*fh+34,'zemin: resim + soru girer',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  txt(g,x0+w/2,top-56,'cevap: EVET / HAYIR',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  (marks||[]).forEach(([a,b,c,l1,l2])=>{const y1=top+(27-b)*fh,y2=top+(28-a)*fh-3;const X=x0+w+24;
+    el('path',{d:`M${X},${y1} h14 V${y2} h-14`,fill:'none',stroke:c,'stroke-width':5},g);
+    txt(g,X+30,(y1+y2)/2-4,l1,{'font-weight':800,fill:c,'font-size':26});
+    if(l2)txt(g,X+30,(y1+y2)/2+26,l2,{fill:c,'font-size':22});});
 }
-
-/* 8: dikkat şeması */
-{const g=document.getElementById('att');
- el('rect',{x:20,y:44,width:330,height:150,rx:16,fill:'#1D2440'},g);
- for(let i=0;i<7;i++)for(let j=0;j<3;j++)el('rect',{x:40+i*44,y:62+j*42,width:36,height:34,rx:5,fill:'#3A4470'},g);
- txt(g,24,28,'196 görüntü token\'ı',{'font-weight':700,fill:'#121726'});
- const words=['soru','<think>','So',',','let\'s','look','…'];
- words.forEach((w,i)=>{const x=390+i*68;el('rect',{x,y:84,width:58,height:64,rx:10,fill:i<2?'#EDE3FA':'#FFF3D6',stroke:i<2?'#CDB6F0':'#F2D58A','stroke-width':2},g)});
- txt(g,390,28,'metin ve düşünce token\'ları',{'font-weight':700,fill:'#121726'});
- const tx0=790,ty=262;el('rect',{x:tx0,y:ty,width:84,height:70,rx:12,fill:'#FF6B35'},g);
- txt(g,tx0-16,ty+44,'şimdiki token t',{'font-weight':700,fill:'#121726','font-size':22,'text-anchor':'end'});
- const arcs=[[185,194,10,'#4C7DFF'],[419,148,4,'#B9A3E0'],[555,148,3,'#E0B860'],[691,148,6,'#E0B860'],[759,148,3,'#E0B860']];
- arcs.forEach(([x,y,w,c])=>{el('path',{d:`M${tx0+42},${ty} C ${tx0+42},${ty-50} ${x},${y+80} ${x},${y+6}`,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round',opacity:.9},g)});
- txt(g,40,262+14,'görüntü payı',{'font-weight':800,fill:'#2F5BD8','font-size':26});
- txt(g,40,306,'= mavi okun kalınlığı',{fill:'#2F5BD8','font-size':22});
-}
-
-/* 12: WeightWatcher şeması (log-log) */
-{const g=document.getElementById('ww');const X0=80,Y0=380,W=640,H=330;
- el('line',{x1:X0,y1:Y0,x2:X0+W,y2:Y0,stroke:'#121726','stroke-width':2},g);el('line',{x1:X0,y1:Y0,x2:X0,y2:Y0-H,stroke:'#121726','stroke-width':2},g);
- txt(g,X0+W-160,Y0+40,'log λ (özdeğer)',{'font-weight':700,fill:'#121726'});
- const yl=txt(g,0,0,'log yoğunluk',{'font-weight':700,fill:'#121726'});yl.setAttribute('transform',`translate(${X0-24},${Y0-60}) rotate(-90)`);
- el('path',{d:`M${X0+20},${Y0-40} C ${X0+70},${Y0-300} ${X0+170},${Y0-310} ${X0+230},${Y0-250}`,fill:'none',stroke:'#8E3BB8','stroke-width':6,'stroke-linecap':'round'},g);
- el('path',{d:`M${X0+230},${Y0-250} L ${X0+600},${Y0-40}`,fill:'none',stroke:'#FF6B35','stroke-width':6,'stroke-linecap':'round'},g);
- el('path',{d:`M${X0+230},${Y0-250} C ${X0+280},${Y0-200} ${X0+300},${Y0-60} ${X0+330},${Y0-10}`,fill:'none',stroke:'#4C7DFF','stroke-width':4,'stroke-dasharray':'10 10'},g);
- txt(g,X0+40,Y0-310,'gövde',{'font-weight':700,fill:'#8E3BB8'});
- txt(g,X0+420,Y0-190,'kuyruk: eğim = −α',{'font-weight':800,fill:'#B8410E'});
- [['kesik çizgi:',0],['rastgele matris',26],['(Marchenko–Pastur)',52]].forEach(([t,d])=>txt(g,X0+400,Y0-290+d,t,{fill:'#2F5BD8','font-size':22}));
-}
-
-/* 16: bütçe grafiği (gerçek değerler, sonuclar.md) */
-{const g=document.getElementById('butce');
- const B=[0,32,64,128];
- const D={'1_1':[-4.48,-5.45,-8.41,-7.23],'1_10':[-3.33,-4.70,-4.08,-5.45],'1_2':[-4.69,-6.42,-6.98,-7.80],'1_3':[-2.73,-4.19,-4.31,-5.19]};
- const M=[-3.81,-5.19,-5.95,-6.42];
- const X0=110,X1=1000,Y0=40,Y1=520,ymin=-9,ymax=1;
- const sx=b=>X0+(b/128)*(X1-X0), sy=v=>Y0+(ymax-v)/(ymax-ymin)*(Y1-Y0);
- for(let v=-8;v<=0;v+=2){el('line',{x1:X0,x2:X1,y1:sy(v),y2:sy(v),stroke:v===0?'#121726':'#E0D6C6','stroke-width':v===0?3:2},g);txt(g,X0-16,sy(v)+8,(v===0?'0':'−'+Math.abs(v)),{'text-anchor':'end','font-family':'JetBrains Mono','font-size':22})}
- B.forEach(b=>txt(g,sx(b),Y1+40,String(b),{'text-anchor':'middle','font-family':'JetBrains Mono','font-size':24,fill:'#121726'}));
- txt(g,(X0+X1)/2,Y1+78,'düşünme bütçesi B (token)',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
- txt(g,X0+14,sy(0)-14,'↑ drone var',{fill:'#2F5BD8','font-weight':700});
- txt(g,X0+14,sy(0)+34,'↓ drone yok',{fill:'#B8410E','font-weight':700});
- const line=(vals,attrs)=>el('polyline',Object.assign({points:vals.map((v,i)=>sx(B[i])+','+sy(v)).join(' '),fill:'none'},attrs),g);
- Object.values(D).forEach(v=>line(v,{stroke:'#C9BFB0','stroke-width':4,'stroke-linejoin':'round'}));
- line(M,{stroke:'#FF6B35','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round'});
- M.forEach((v,i)=>{el('circle',{cx:sx(B[i]),cy:sy(v),r:11,fill:'#FF6B35',stroke:'#fff','stroke-width':4},g)});
- txt(g,sx(0)+18,sy(M[0])-18,'−3,81',{'font-family':'JetBrains Mono','font-weight':700,fill:'#B8410E','font-size':26});
- txt(g,sx(128)-10,sy(M[3])-22,'−6,42',{'font-family':'JetBrains Mono','font-weight':700,fill:'#B8410E','font-size':26,'text-anchor':'end'});
- txt(g,X1-10,sy(-8.8),'gri: tek tek görüntüler · turuncu: ortalama',{'text-anchor':'end','font-size':21});
- const ax=txt(g,0,0,'Δ = YES − NO',{'font-weight':700,fill:'#121726'});ax.setAttribute('transform',`translate(28,${(Y0+Y1)/2+70}) rotate(-90)`);
-}
-
-/* 20: katman şeridi */
-{const d=document.getElementById('lay');let h='';
- const row=(lbl,cls)=>{h+=`<div class="lbl">${lbl}</div>`;for(let i=0;i<28;i++)h+=`<div class="c ${cls(i)||''}"></div>`};
- row('Logit lens: “hayır”a dönüş',i=>i>=18&&i<=22?'h':'');
- row('Karar katmanı (B = 128)',i=>(i===19||i===20||i===22)?'h2':(i===21?'l':''));
- row('WeightWatcher: α &gt; 6',i=>[17,18,19,20,22,23].includes(i)?'h3':'');
- h+='<div></div>';for(let i=0;i<28;i++)h+=`<div class="n">${i%5===0||i===27||(i>=17&&i<=23)?i:''}</div>`;
- d.innerHTML=h;
- const p=document.createElement('p');p.className='xs soft';p.style.marginTop='-36px';p.style.marginBottom='40px';p.textContent='Karar katmanları: 20, 22, 19, 22 (pembe). Katman 21: α = 5,30, bandın içinde. Katman numaraları 0–27.';d.after(p);
-}
+bina('bina1',k=>k%2?'#E7DFD2':'#DDD3C3',[]);
+{const g=document.getElementById('bina1');const H=660,top=110,fh=(H-top-70)/28;
+ [0,9,20].forEach((k,i)=>{const y=top+(27-k)*fh+fh/2;el('circle',{cx:430,cy:y,r:16,fill:'#FF6B35'},g);el('path',{d:`M372,${y} H412`,stroke:'#FF6B35','stroke-width':4},g);txt(g,454,y+9,i===2?'?':'?',{'font-weight':800,fill:'#B8410E','font-size':30})});
+ txt(g,420,top+(27-20)*fh-30,'bakıyorum',{'font-weight':700,fill:'#B8410E','font-size':22});}
+const C2=k=>k<8?'#D9D4CC':k<=17?'#4C7DFF':k<=22?'#FF6B35':'#C2410C';
+bina('bina2',C2,[[8,17,'#2F5BD8','“drone var”a yakın',''],[18,22,'#B8410E','“hayır”a dönüyor','karar burada'],[0,7,'#8A8F9E','ilk katlar','okuma henüz anlamsız']]);
+bina('bina3',C2,[[17,23,'#8E3BB8','zayıf eğitilmiş','(WeightWatcher)'],[8,16,'#2F5BD8','“drone var”a yakın','']]);
 }
 </script>
 </body>
