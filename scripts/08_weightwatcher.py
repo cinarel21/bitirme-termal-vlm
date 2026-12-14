@@ -34,16 +34,19 @@ if model is None:
     raise SystemExit("Model yüklenemedi")
 model.eval()
 
-details = ww.WeightWatcher(model=model).analyze()
+# Yalnızca dil modelinin 28 katmanı: dev gömme matrisi (151k x 2048) ve görüntü kodlayıcı dışarıda,
+# yoksa CPU'da çok uzun sürer.
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from tvlm.vlm import _language_model  # noqa: E402
+layers = _language_model(model).layers
+print(f"{len(layers)} katman analiz ediliyor...", flush=True)
+details = ww.WeightWatcher(model=layers).analyze()
 details.to_csv(out / "ww_details.csv", index=False)
 
-# Dil modeli katmanlarını ayır: ad içinde "layers.<n>." geçen ve görüntü kodlayıcıya ait olmayanlar
 name_col = "longname" if "longname" in details.columns else "name"
 def decoder_layer(n: str):
-    n = str(n)
-    if "visual" in n:
-        return None
-    m = re.search(r"layers\.(\d+)\.", n)
+    m = re.match(r"(?:layers\.)?(\d+)\.", str(n))
     return int(m.group(1)) if m else None
 
 details["decoder_layer"] = details[name_col].map(decoder_layer)
