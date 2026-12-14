@@ -53,11 +53,19 @@ Termal video kareleri → drone'lu / drone'suz kırpmalar → Qwen3-VL (2B) dü�
 ### 7a. Veri seti: Anti-UAV300
 318 video (termal + renkli) · bölme 160 / 67 / 91 · 292.907 etiketli drone kutusu · ortanca drone ≈37 px (640×512 karede) · drone karelerin %98,6'sında görünüyor.
 
+### 7a'. Veriden örnekler
+![Termal ve renkli örnek](figures/02_termal_rgb_ornekler.png)
+![Kırpmalar](figures/03_kirpmalar.png)
+
 ### 7b. İlk deneme: 4 termal görüntü
 - 4/4 yanlış: drone var ama model her bütçede "drone değil" diyor.
 - Düşündükçe kötüleşiyor: YES−NO ortalaması −3,8 (B=0) → −6,4 (B=128).
 - Karar 19–22. katlarda oluşuyor; düşüncede "ortada parlak bir nokta" diyor ama drone demiyor; dikkatin %3–8'i görüntüde.
 - n = 4: genel sonuç değil. Ayrıntı: [sonuclar.md](sonuclar.md)
+
+### 7c. Düşündükçe görüntüden kopuyor
+![Görüntüye giden dikkat](figures/06_dikkat.png)
+- 20–60. tokenlar: dikkatin %10–13'ü görüntüde; 70. tokendan sonra %2–4.
 
 ### 8. Düşünmeyi değiştirmek: üç düğme
 - **Fren** (durma yönü): karar belli olunca düşünmeyi bitirmeye iten iç yön.
@@ -72,6 +80,8 @@ Termal video kareleri → drone'lu / drone'suz kırpmalar → Qwen3-VL (2B) dü�
 ### 9a. İlk ağırlık analizi
 - Ortalama α: katman 0–16 → 5,2 · katman 17–23 → 7,0 · katman 24–27 → 5,5
 - 17–23. katlar iyi eğitilmiş bandın (2–6) üstünde; ilk denemede karar 19–22. katlarda oluşmuştu. Örtüşme ilginç ama henüz ipucu düzeyinde.
+
+![WeightWatcher α](figures/07_weightwatcher_alpha.png)
 
 ### 10. Uygulanırsa ne kazanırız?
 - **Daha hızlı, daha ucuz:** daha az token, küçük saha cihazlarında çalışabilir.

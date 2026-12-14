@@ -32,7 +32,7 @@ Gözlemler (n = 4, genelleme yok):
 - Düşünce uzadıkça YES−NO farkı daha negatif: yanlış karara güven artıyor.
 - Karar katmanı 28 katmanın 19–22. katları.
 - Düşüncede "bright spot / blurry shape in the center" ifadesi geçiyor: model nesneyi fark ediyor ama drone olarak adlandırmıyor.
-- Görüntüye giden dikkat payı %3,4–7,6.
+- Görüntüye giden dikkat payı (ilk/son 16 token) %3,4–7,6. Adım adım bakınca (8 token kayan ortalama): 20–60. tokenlarda %10–13'e çıkıyor, 70. tokendan sonra %2–4'e iniyor ([şekil](figures/06_dikkat.png)).
 - Düşünce 128 tokenda kesildi, hiçbirinde düşünme bitmedi.
 
 Sınırlar ve sıradakiler: yalnız pozitif örnek olduğu için "her zaman HAYIR" önyargısı ayrılamıyor → negatif kırpmalar; termal ipuçlu istem; daha uzun düşünce (512); val bölmesinde daha çok örnek.
