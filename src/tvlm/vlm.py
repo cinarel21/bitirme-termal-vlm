@@ -153,6 +153,12 @@ def forced_sequence(vlm: VLM, inputs: dict, gen_ids: torch.Tensor, k: int) -> to
 
 @torch.no_grad()
 def forward(vlm: VLM, inputs: dict, input_ids: torch.Tensor, **kw):
+    mm = inputs.get("mm_token_type_ids")
+    if mm is not None:  # yeni transformers M-RoPE için ister; eklenen metin tokenları = 0
+        pad = input_ids.shape[1] - mm.shape[1]
+        if pad > 0:
+            mm = torch.cat([mm, mm.new_zeros(mm.shape[0], pad)], dim=1)
+        kw["mm_token_type_ids"] = mm[:, : input_ids.shape[1]]
     return vlm.model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids),
                      pixel_values=inputs["pixel_values"], image_grid_thw=inputs["image_grid_thw"], **kw)
 
