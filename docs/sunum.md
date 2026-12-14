@@ -50,6 +50,15 @@ Termal video kareleri → drone'lu / drone'suz kırpmalar → Qwen3-VL (2B) dü�
 
 **B\*** = doğru cevaba ulaşıp bir daha bozmadığı en kısa düşünme. Her bütçede ayrıca kararın oluştuğu kat ve görüntüye giden dikkat ölçülür.
 
+### 7a. Veri seti: Anti-UAV300
+318 video (termal + renkli) · bölme 160 / 67 / 91 · 292.907 etiketli drone kutusu · ortanca drone ≈37 px (640×512 karede) · drone karelerin %98,6'sında görünüyor.
+
+### 7b. İlk deneme: 4 termal görüntü
+- 4/4 yanlış: drone var ama model her bütçede "drone değil" diyor.
+- Düşündükçe kötüleşiyor: YES−NO ortalaması −3,8 (B=0) → −6,4 (B=128).
+- Karar 19–22. katlarda oluşuyor; düşüncede "ortada parlak bir nokta" diyor ama drone demiyor; dikkatin %3–8'i görüntüde.
+- n = 4: genel sonuç değil. Ayrıntı: [sonuclar.md](sonuclar.md)
+
 ### 8. Düşünmeyi değiştirmek: üç düğme
 - **Fren** (durma yönü): karar belli olunca düşünmeyi bitirmeye iten iç yön.
 - **Gözlük** (görsel dikkat güçlendirme): düşünürken görüntüye daha çok bakmak.

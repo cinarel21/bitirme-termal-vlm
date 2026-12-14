@@ -14,3 +14,8 @@
 - Taslak raporun giriş, arka plan ve yöntem bölümleri yazıldı.
 - WeightWatcher betiği eklendi, literatüre ağırlık spektrumu kaynakları girildi.
 - Sırada: Kaggle'da ilk deneme ve şekiller.
+
+## 2026-12-14
+- Kaggle'da veri seti incelendi: 318 video, yapı kodla uyumlu.
+- Yeni transformers sürümü için düzeltme yapıldı, model ilk kez çalıştı.
+- İlk deneme (4 termal görüntü) sonuçları `sonuclar.md`'ye yazıldı.
