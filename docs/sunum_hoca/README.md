@@ -2,7 +2,7 @@
 
 ## 10 dakikalık sunum (güncel)
 
-- `Termal_VLM_Sunum_10dk.pdf`: 25 ana slayt (içindekiler dahil) + 1 kaynakça slaytı + 3 yedek slayt (16:9). Her slaytta tek fikir, grafik/şekil ağırlıklı; kaynakça özetten sonra, yedekler en sonda, soru gelirse açılır.
+- `Termal_VLM_Sunum_10dk.pdf`: 25 ana slayt (içindekiler dahil) + 1 kaynakça slaytı (16:9). Her slaytta tek fikir, grafik/şekil ağırlıklı; kaynakça özetten sonra.
 - `Sunum_Metni_10dk.pdf`: slayt slayt konuşma metni (~9 dakika), yöntem notları ve olası sorular.
 - `slaytlar10.html`: PDF'in kaynağı (Chromium ile 1920×1080 sayfa olarak yazdırılır; `img/` klasörünü kullanır).
 
