@@ -173,7 +173,7 @@ Test (178), seçilen %80:
 
 ## 2026-12-14 · Düşünme açıkken LoRA 8–14 (ön sonuç, koşu yarıda durduruldu)
 
-`10_agirlik_duzenleme.py --adapter runs/lora_8_14 --conditions base --think 8 --think-neg 8`, test, 128 token düşünme,
+`10_agirlik_duzenleme.py --adapter runs/lora_8_14/adapter --split test --per-video 1 --limit 16 --think-n 8 --think-neg --think-budget 128`, 128 token düşünme,
 sonra zorlanmış "DECISION:" ile Δ = logit(YES) − logit(NO). Koşu 8 drone'lu + 4 boş kırpmadan sonra durduruldu;
 sonuçlar JSON'a yazılmadı, yalnız günlükte (log) var.
 
