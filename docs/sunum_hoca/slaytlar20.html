@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Termal VLM · 20 dk sunum</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--paper:#F6F2EC;--ink:#121726;--soft:#4B5163;--card:#fff;--line:#E0D6C6;--hot:#B8410E;--blue:#2F5BD8;--night:#0B0F1C;--nink:#F1ECE4;--nsoft:#A8ADBF;--y:#FFD23F;--o:#FF6B35;--m:#E0457B;--p:#8E3BB8;--b:#4C7DFF}
+*{box-sizing:border-box;margin:0}
+html,body{background:#555}
+body{font:400 34px/1.42 "Nunito Sans",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);padding:92px 120px 120px;display:flex;flex-direction:column;break-after:page;page-break-after:always}
+.s::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--b),var(--p),var(--m),var(--o),var(--y))}
+.s.dark{background:var(--night);color:var(--nink)}
+.sec{font:700 26px/1 "Nunito Sans";color:var(--soft);display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec i{width:14px;height:14px;border-radius:50%;background:var(--o);display:block}
+.dark .sec{color:var(--nsoft)}
+h1{font:700 64px/1.08 Rubik,sans-serif;letter-spacing:-.5px;max-width:1600px;margin-bottom:40px}
+h2{font:600 40px/1.15 Rubik,sans-serif}
+h3{font:600 32px/1.15 Rubik,sans-serif}
+.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font:600 22px "Nunito Sans";color:#8A8F9E}
+.dark .foot{color:#6E7488}
+.soft{color:var(--soft)}.dark .soft{color:var(--nsoft)}
+.mono{font-family:"JetBrains Mono",monospace}
+.hot{color:var(--hot)}.dark .hot{color:var(--o)}
+.blue{color:var(--blue)}
+b{font-weight:800}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px 34px}
+.dark .card{background:#151B2E;border-color:#2A3150}
+.nn{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:auto}
+.nn>div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 32px;font-size:28px;line-height:1.4}
+.nn h3{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:30px}
+.nn h3::before{content:"";width:20px;height:20px;border-radius:50%;flex:none}
+.nn .ok h3::before{background:var(--blue)}
+.nn .no h3::before{background:var(--hot)}
+.chip{display:inline-flex;align-items:center;gap:12px;background:var(--y);color:#121726;font:800 30px/1 "Nunito Sans";padding:14px 26px;border-radius:999px;align-self:flex-start;margin-bottom:28px}
+.tag{display:inline-block;font:700 22px/1 "Nunito Sans";padding:10px 16px;border-radius:999px;background:#EAE3D8;color:var(--ink)}
+.tag.done{background:#DCE6FF;color:#1E3F9E}
+.tag.todo{background:#FBE3D6;color:#8A2F08}
+.small{font-size:26px;line-height:1.4}
+.lg .small,.lg.small,.lg p{font-size:31px;line-height:1.38}
+.xs{font-size:22px;line-height:1.35}
+.fig{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center}
+.fig img{display:block;max-width:100%;max-height:100%}
+ul.b{list-style:none;padding:0;display:flex;flex-direction:column;gap:22px}
+ul.b li{position:relative;padding-left:42px}
+ul.b li::before{content:"";position:absolute;left:4px;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--o)}
+.big{font:700 96px/1 Rubik;letter-spacing:-1px}
+.quote{border-left:8px solid var(--o);padding:6px 0 6px 30px;font-style:italic}
+.opt{display:flex;align-items:center;gap:28px;background:#151B2E;border:2px solid #2A3150;border-radius:24px;padding:30px 36px;font:600 40px/1.2 "Nunito Sans"}
+.opt span{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 40px Rubik;color:#0B0F1C;background:var(--y)}
+.tile{position:relative;border-radius:22px;overflow:hidden}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .lab{position:absolute;left:20px;top:16px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 40px Rubik;background:var(--y);color:#0B0F1C}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;font-size:26px;line-height:1.3;flex:1}
+.flow .st h3{font-size:28px;margin-bottom:8px}
+.flow .ar{flex:none;width:56px;display:grid;place-items:center;color:var(--o);font:700 44px Rubik}
+.tok{display:flex;flex-wrap:wrap;gap:10px}
+.tok span{font:500 26px/1 "JetBrains Mono";padding:14px 14px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+.tok .im{background:#1D2440;color:#fff;border-color:#1D2440}
+.tok .th{background:#FFF3D6;border-color:#F2D58A}
+.tok .ctl{background:#EDE3FA;border-color:#CDB6F0;color:#4B1F7A}
+.tok .ans{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}
+.eq{font:500 36px/1.3 "JetBrains Mono";background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 28px}
+table.t{border-collapse:collapse;width:100%;font-size:27px;line-height:1.3}
+table.t th{text-align:left;font:700 22px "Nunito Sans";color:var(--soft);padding:0 18px 14px;border-bottom:2px solid var(--line)}
+table.t td{padding:16px 18px;border-bottom:2px solid var(--line);vertical-align:middle}
+table.t tr.grp td{font:700 24px Rubik;color:var(--hot);padding-top:22px;border-bottom:0;padding-bottom:4px}
+.lay{display:grid;grid-template-columns:330px repeat(28,1fr);gap:5px;align-items:center;font-size:24px}
+.lay .c{height:64px;border-radius:6px;background:#E7DFD2}
+.lay .c.h{background:var(--o)}
+.lay .c.h2{background:var(--m)}
+.lay .c.h3{background:var(--p)}
+.lay .c.l{background:#E9B9CF}
+.lay .n{font:600 18px "JetBrains Mono";text-align:center;color:var(--soft)}
+.lay .lbl{font:700 28px/1.2 "Nunito Sans";padding-right:16px}
+.step{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;padding:22px 0;border-bottom:2px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .w{font:700 30px Rubik;color:var(--hot)}
+</style>
+</head>
+<style>h1{font-size:72px;margin-bottom:44px}
+.lead{font-size:40px;line-height:1.38}
+.mid{font-size:34px;line-height:1.38}
+.stp{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:34px 36px}
+.stp .no{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px Rubik;background:var(--o);color:#fff}
+.stp h2{font-size:42px}
+.stp p{font-size:32px;line-height:1.35;color:var(--soft)}
+.dark .opt{font-size:40px}
+.bars{display:flex;align-items:flex-end;gap:60px;height:560px;padding:0 20px;border-bottom:4px solid var(--ink)}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .v{font:700 54px Rubik;color:var(--hot);margin-bottom:12px}
+.bars .b{width:100%;background:var(--o);border-radius:14px 14px 0 0}
+.bl{display:flex;gap:60px;padding:16px 20px 0}
+.bl div{flex:1;text-align:center;font-size:30px;color:var(--soft)}
+.gauge{height:110px;border-radius:20px;background:#E7DFD2;overflow:hidden;position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--b);border-radius:20px 0 0 20px}
+.note{font-size:26px;color:var(--soft)}
+.stp h2{font-size:40px}
+table.t td{font-size:28px}
+</style>
+<body>
+<section class="s dark">
+  <div class="row grow" style="align-items:center;gap:80px">
+    <div class="col" style="flex:1.3;gap:0">
+      <div class="sec"><i></i>FIZ4901E Bitirme 1 · Ara sunum</div>
+      <h1 style="font-size:84px;margin-bottom:30px">Termal görüntüde yapay zekânın içine bakmak</h1>
+      <p style="font:600 42px/1.25 Rubik;color:var(--y);margin-bottom:44px">Drone'u neden kaçırıyor, ağırlıklarını değiştirerek düzeltebilir miyiz?</p>
+      <p class="soft" style="font-size:26px;max-width:1050px;margin-bottom:46px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</p>
+      <p style="font:700 40px Rubik">Elif Beyza Çınar</p>
+      <p class="soft" style="font-size:28px">Danışman: Prof. Dr. Emre Onur Kahya · İTÜ Fizik Mühendisliği</p>
+    </div>
+    <div style="flex:.7"><div class="tile" style="width:560px;height:560px;margin-left:auto;box-shadow:0 0 0 6px #1A2036"><img src="img/r1_poz_kutusuz.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="s dark">
+  <span class="chip">SİZCE?</span>
+  <h1 style="margin-bottom:46px">Bu üç termal kareden hangisinde drone var?</h1>
+  <div class="row grow" style="gap:48px;justify-content:center">
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_neg.png" alt=""><div class="lab">A</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_sil.png" alt=""><div class="lab">C</div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>2 / 30</span></div>
+</section>
+
+<section class="s dark">
+  <h1>Cevap B. Biz hemen gördük, yapay zekâ çoğu zaman görmedi.</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div class="tile" style="width:560px;height:560px;flex:none"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div>
+      <div style="position:absolute;left:50%;top:50%;width:200px;height:156px;transform:translate(-50%,-58%);border:6px solid var(--y);border-radius:50%"></div></div>
+    <div class="col" style="flex:1;gap:34px">
+      <div class="row" style="gap:70px;align-items:flex-end">
+        <div><div class="soft mid">drone olan 67 karede</div><div class="big" style="font-size:120px">16 / 67</div></div>
+        <div><div class="soft mid">“EVET” oranı</div><div class="big" style="color:var(--o);font-size:120px">%24</div></div>
+      </div>
+      <div class="quote" style="font-size:34px">“Ortada parlak, bulanık bir şekil var… ama drone'lar böyle görünmez.”</div>
+      <p class="lead"><b>Parlak lekeyi görüyor ama “drone” demiyor.</b> Neden?</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>3 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Ne yapıyorum?</div>
+  <h1>Projem tek cümlede</h1>
+  <p class="lead" style="max-width:1600px;margin-bottom:40px">Yapay zekânın <b>içine bakıyorum</b>, hatanın <b>nerede doğduğunu buluyorum</b> ve orayı <b>ağırlıklarından düzeltmeye</b> çalışıyorum.</p>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>BAK</h2><p>Her katmanda “şu an ne düşünüyorsun?” ve “nereye bakıyorsun?” diye ölçüyorum.</p></div>
+    <div class="stp"><div class="no">2</div><h2>BUL</h2><p>Kararın yanlışa döndüğü katmanları buluyorum: <b style="color:var(--ink)">17–23</b>.</p></div>
+    <div class="stp"><div class="no">3</div><h2>DÜZELT</h2><p>O katmanların ağırlıklarını doğrudan değiştirip sonucu ölçüyorum.</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">Bu alanın adı: yorumlanabilir yapay zekâ (mechanistic interpretability)</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>4 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Neden bu konu?</div>
+  <h1>Üç şey bir araya geliyor</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no" style="background:var(--hot)">1</div><h2>Termal kamera</h2><p>Gece, sis ve dumanda da görür, çünkü <b style="color:var(--ink)">ısıyı</b> görür. Drone'un motoru ve bataryası sıcaktır.</p></div>
+    <div class="stp"><div class="no" style="background:var(--blue)">2</div><h2>Konuşan görsel yapay zekâ</h2><p>Resme bakıp ne gördüğünü <b style="color:var(--ink)">açıklayabilen</b> modeller. Yeni sürümleri cevaptan önce “düşünüyor”.</p></div>
+    <div class="stp"><div class="no" style="background:var(--p)">3</div><h2>Ama termalde zayıflar</h2><p>25 modeli termal görüntüde deneyen bir çalışma: ısıya dayalı akıl yürütmede zorlanıyorlar <span class="note">(ThermEval, 2026)</span>.</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>5 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Model cevap vermeden önce kendi kendine yazıyor</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>Resmi parçalara böler</h2>
+      <div class="tile" style="height:300px;position:relative"><img src="img/r1_poz_kutusuz.png" alt=""><svg viewBox="0 0 14 14" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M1 0V14M2 0V14M3 0V14M4 0V14M5 0V14M6 0V14M7 0V14M8 0V14M9 0V14M10 0V14M11 0V14M12 0V14M13 0V14M0 1H14M0 2H14M0 3H14M0 4H14M0 5H14M0 6H14M0 7H14M0 8H14M0 9H14M0 10H14M0 11H14M0 12H14M0 13H14" stroke="#FFD23F" stroke-width=".05" opacity=".7"/></svg></div>
+      <p>196 küçük kare. Her kare onun için bir “kelime”.</p></div>
+    <div class="stp"><div class="no">2</div><h2>Düşünür</h2>
+      <p class="mono" style="font-size:25px;line-height:1.5;color:var(--ink);background:#FFF3D6;border-radius:16px;padding:20px">So, let's look at the image. The main thing is the bright, blurry shape in the center. Wait…</p>
+      <p>Yazdığı her kelime bir <b style="color:var(--ink)">düşünme adımı</b>.</p></div>
+    <div class="stp"><div class="no">3</div><h2>Karar verir</h2>
+      <div class="col" style="gap:16px;margin:10px 0"><div class="opt" style="background:#DCE6FF;border-color:#B9CCF7;color:#1E3F9E;font-size:36px">EVET: drone var</div><div class="opt" style="background:#FBE3D6;border-color:#F2C2A8;color:#8A2F08;font-size:36px">HAYIR: drone yok</div></div>
+      <p>Ben hem ne yazdığına hem de içinde ne olduğuna bakıyorum.</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>6 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Katman: modelin içi 28 katlı bir bina gibi</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina1" width="560" height="660" viewBox="0 0 560 660" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:34px">
+      <p class="lead">Her kelime binaya <b>zemin kattan</b> girer, <b>28 kat</b> çıkar, cevap <b>en üstten</b> çıkar.</p>
+      <p class="lead">Her katta biraz daha işlenir. Her katın kendi <b>ağırlık matrisleri</b> var.</p>
+      <p class="lead">Ben her katta duruyorum ve soruyorum: <b class="hot">“Şu an ne düşünüyorsun?”</b></p>
+      <p class="mid soft">Hastaya “neren ağrıyor?” diye sormak yerine MR çekmek gibi.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>7 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bu alanda neler yapılmış?</div>
+  <h1>Literatürde üç kol var, ben üçünü birleştiriyorum</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no" style="background:var(--blue)">1</div><h2>Modelin içine bakmak</h2><p>Her katmanda ne düşündüğünü okuyan araçlar.</p><p class="note" style="margin-top:auto">2020 → 2025</p></div>
+    <div class="stp"><div class="no" style="background:var(--hot)">2</div><h2>Düşünmek görmeyi azaltıyor</h2><p>Düşünen modeller resme daha az bakıyor; termalde de zayıflar.</p><p class="note" style="margin-top:auto">2025 → 2026</p></div>
+    <div class="stp"><div class="no" style="background:var(--p)">3</div><h2>Ağırlıklara bakıp düzeltmek</h2><p>Hiç veri kullanmadan katmanların kalitesini ölçüp ona göre müdahale etmek.</p><p class="note" style="margin-top:auto">2021 → 2024</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>8 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Literatür 1 · Modelin içine bakmak</div>
+  <h1>“Her katta dursan ne derdin?” diye okumak</h1>
+  <div class="col grow" style="gap:0;justify-content:center">
+    <div class="step"><div class="w">2020</div><div><h3>Logit lens</h3><p class="mid soft">Her katmanın ara sonucunu doğrudan cevaba çevirip okuma fikri (nostalgebraist).</p></div></div>
+    <div class="step"><div class="w">2023</div><div><h3>Tuned lens</h3><p class="mid soft">Aynı okumayı her kat için küçük bir düzeltmeyle daha güvenilir yapıyor <span class="note">(Belrose vd., arXiv 2303.08112)</span>.</p></div></div>
+    <div class="step"><div class="w">2025</div><div><h3>Görsel dil modellerinin içi</h3><p class="mid soft">Resimdeki nesne bilgisi modelin içinde hangi katta, hangi “kelimede” duruyor <span class="note">(Neo vd., ICLR 2025, arXiv 2410.07149)</span>.</p></div></div>
+  </div>
+  <p class="lead" style="margin-top:10px">Ben bu araçları <b>termal drone</b> sorusuna ve <b>düşünen</b> bir modele uyguluyorum.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>9 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Literatür 2 · Düşünen modeller ve termal görüntü</div>
+  <h1>Düşündükçe daha az görüyorlar, termalde daha da zor</h1>
+  <div class="row grow" style="gap:40px;align-items:stretch">
+    <div class="card col" style="flex:1;gap:18px"><span class="tag">NeurIPS 2025 · arXiv 2505.21523</span><h2>More Thinking, Less Seeing?</h2>
+      <p class="mid">Düşünen modeller, düşünmeyen hallerine göre <b>resme daha az dikkat</b> veriyor.</p>
+      <p class="mid">Düşünce uzadıkça resimde olmayan şeyleri <b>daha çok uyduruyorlar</b>.</p></div>
+    <div class="card col" style="flex:1;gap:18px"><span class="tag">KDD 2026 · arXiv 2602.14989</span><h2>ThermEval</h2>
+      <p class="mid">25 model termal görüntüde ısıya dayalı sorularda <b>zorlanıyor</b>.</p>
+      <p class="mid">Renk paleti değişince bozuluyorlar; resme değil <b>dil alışkanlığına</b> yaslanıyorlar.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px">Benim ilk ölçümlerim de aynı yönü gösteriyor. Fark: ben <b>içeride neden</b> olduğuna bakıyorum.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>10 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Literatür 3 · Ağırlıklara bakıp düzeltmek</div>
+  <h1>Veri olmadan, sadece ağırlıklara bakarak doktorluk</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="card col" style="flex:1;gap:16px;background:#F3EDFA;border-color:#D9C6EE"><span class="tag">Nature Commun. 2021 · arXiv 2002.06716</span><h2>WeightWatcher</h2>
+      <p class="mid">Her katmanın ağırlık matrisine bakıp bir sayı veriyor: <b>α</b>.</p>
+      <p class="mid"><b>α 2–6:</b> iyi öğrenmiş. <b>α &gt; 6:</b> rastgeleye yakın, az öğrenmiş.</p>
+      <p class="mid soft">Temeli fizikten: rastgele matris teorisi (Martin ve Mahoney).</p></div>
+    <div class="col" style="flex:1.25;gap:22px">
+      <div class="card"><h3>Zayıf katmana öncelik ver</h3><p class="small soft" style="margin-top:8px">TempBalance (NeurIPS 2023) · Model Balancing (EMNLP 2024) · AlphaLoRA (EMNLP 2024): eğitimi ve ek parçaları α'ya göre dağıt. Az veride kazanç büyüyor.</p></div>
+      <div class="card"><h3>İyi katmana dokunma</h3><p class="small soft" style="margin-top:8px">AlphaPruning (NeurIPS 2024): model küçültülürken iyi öğrenmiş katmanlar korunuyor.</p></div>
+      <div class="card"><h3>Küçük parçaları at</h3><p class="small soft" style="margin-top:8px">LASER (ICLR 2024, arXiv 2312.13558): matrisin zayıf parçalarını atınca doğruluk artabiliyor; kazanç genelde geç katmanlarda.</p></div>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>11 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Boşluk</div>
+  <h1>Ben nerede duruyorum?</h1>
+  <div class="row grow" style="gap:60px;align-items:center">
+    <svg width="820" height="660" viewBox="0 0 820 660" style="flex:none">
+      <circle cx="290" cy="250" r="210" fill="#E0661F" fill-opacity=".16" stroke="#E0661F" stroke-width="4"/>
+      <circle cx="530" cy="250" r="210" fill="#2F5BD8" fill-opacity=".14" stroke="#2F5BD8" stroke-width="4"/>
+      <circle cx="410" cy="440" r="210" fill="#8E3BB8" fill-opacity=".14" stroke="#8E3BB8" stroke-width="4"/>
+      <text x="215" y="170" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#B8410E" text-anchor="middle">Termal</text><text x="215" y="206" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#B8410E" text-anchor="middle">görüntü</text>
+      <text x="610" y="170" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#2F5BD8" text-anchor="middle">Düşünen</text><text x="610" y="206" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#2F5BD8" text-anchor="middle">görsel model</text>
+      <text x="410" y="560" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#8E3BB8" text-anchor="middle">İçine bakma +</text><text x="410" y="596" font-family="Nunito Sans" font-size="30" font-weight="800" fill="#8E3BB8" text-anchor="middle">ağırlık düzeltme</text>
+      <circle cx="410" cy="318" r="62" fill="#FFD23F" stroke="#121726" stroke-width="4"/>
+      <text x="410" y="312" font-family="Rubik" font-size="28" font-weight="700" fill="#121726" text-anchor="middle">ben</text><text x="410" y="344" font-family="Rubik" font-size="28" font-weight="700" fill="#121726" text-anchor="middle">buradayım</text>
+    </svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">Her daire ayrı ayrı çalışılmış.</p>
+      <p class="lead">Taradığım kaynaklarda üçünü <b>aynı modelde, birlikte</b> inceleyen bir çalışma bulamadım.</p>
+      <p class="mid soft">Ağırlık düzeltme yöntemleri hep dil modellerinde denenmiş; termal görsel görevde ve düşünen modelde değil.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>12 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Ne yaptım?</div>
+  <h1>Veri ve model</h1>
+  <div class="row grow" style="gap:40px;align-items:stretch">
+    <div class="card col" style="flex:1;gap:16px"><h2>Anti-UAV300</h2>
+      <p class="mid"><b>318</b> termal + renkli video çifti (160 eğitim / 67 doğrulama / 91 test)</p>
+      <p class="mid">Drone ortalama <b>37 piksel</b>: büyük resimde minicik.</p>
+      <div class="row" style="gap:12px;margin-top:auto">
+        <div class="tile" style="width:150px;height:150px"><img src="img/v_pos0.png" alt=""></div><div class="tile" style="width:150px;height:150px"><img src="img/v_pos2.png" alt=""></div><div class="tile" style="width:150px;height:150px"><img src="img/v_pos3.png" alt=""></div><div class="tile" style="width:150px;height:150px"><img src="img/v_neg0.png" alt=""></div><div class="tile" style="width:150px;height:150px"><img src="img/v_neg2.png" alt=""></div>
+      </div></div>
+    <div class="card col" style="flex:1;gap:16px"><h2>Qwen3-VL-2B-Thinking</h2>
+      <p class="mid">Açık kaynak, düşünen görsel dil modeli</p>
+      <p class="mid"><b>2 milyar</b> sayı (ağırlık), <b>28</b> katman</p>
+      <p class="mid">Bu hafta: 129 doğrulama ve 178 test kırpması üzerinde deney</p>
+      <p class="note" style="margin-top:auto">Kırpma: drone'lu kare ve aynı videodan drone'suz kare</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>13 / 30</span></div>
+</section>
+
+<section class="s dark">
+  <span class="chip">SİZCE?</span>
+  <h1>Model daha uzun düşünürse ne olur?</h1>
+  <div class="col grow" style="gap:28px;max-width:1350px">
+    <div class="opt"><span>A</span>Daha doğru olur. Düşünmek iyidir.</div>
+    <div class="opt"><span>B</span>Hiçbir şey değişmez.</div>
+    <div class="opt"><span>C</span>Yanlışına daha çok inanır.</div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>14 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bulgu 1 · ilk deney</div>
+  <h1 style="font-size:64px">Cevap C: düşündükçe yanlışına daha çok inanıyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div style="flex:none;width:1080px">
+      <div class="bars" style="height:470px">
+        <div><div class="v">45×</div><div class="b" style="height:7%"></div></div>
+        <div><div class="v">180×</div><div class="b" style="height:29%"></div></div>
+        <div><div class="v">380×</div><div class="b" style="height:62%"></div></div>
+        <div><div class="v">610×</div><div class="b" style="height:100%"></div></div>
+      </div>
+      <div class="bl"><div>0 kelime</div><div>32 kelime</div><div>64 kelime</div><div>128 kelime</div></div>
+    </div>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">“HAYIR”ı “EVET”ten <b class="hot">kaç kat</b> daha olası görüyor?</p>
+      <p class="lead">Önce 45 kat, sonunda <b>610 kat</b>.</p>
+      <p class="mid soft">Düşünmek düzeltmiyor, yanlışı pekiştiriyor.</p>
+    </div>
+  </div>
+  <p class="note">İlk deney: 4 drone'lu resmin ortalaması · bu hafta testte 8 resimle tekrar: 128 kelimeden sonra 8/8 yine HAYIR tarafında</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>15 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bulgu 2 · 129 kırpma</div>
+  <h1>Asıl şaşırtıcı olan: içeride ayırt ediyor, dışarıda “evet” demiyor</h1>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div style="flex:none"><svg width="1120" height="520" viewBox="0 0 1120 520">
+<rect x="762.7" y="40" width="327.3" height="410" fill="#EEF2FD"/>
+<line x1="190.0" x2="190.0" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="190.0" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-14</text>
+<line x1="271.8" x2="271.8" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="271.8" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-12</text>
+<line x1="353.6" x2="353.6" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="353.6" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-10</text>
+<line x1="435.5" x2="435.5" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="435.5" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-8</text>
+<line x1="517.3" x2="517.3" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="517.3" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-6</text>
+<line x1="599.1" x2="599.1" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="599.1" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-4</text>
+<line x1="680.9" x2="680.9" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="680.9" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-2</text>
+<line x1="762.7" x2="762.7" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="762.7" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">0</text>
+<line x1="844.5" x2="844.5" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="844.5" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+2</text>
+<line x1="926.4" x2="926.4" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="926.4" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+4</text>
+<line x1="1008.2" x2="1008.2" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="1008.2" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+6</text>
+<line x1="1090.0" x2="1090.0" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="1090.0" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+8</text>
+<line x1="190" x2="1090" y1="450" y2="450" stroke="#4B5163" stroke-width="2"/>
+<text x="166.0" y="189.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="end" font-weight="800" >drone var</text>
+<circle cx="670.7" cy="147.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="640.0" cy="185.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="650.2" cy="163.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="312.7" cy="192.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="655.3" cy="195.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="650.2" cy="126.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="706.5" cy="119.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="563.3" cy="221.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="150.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="655.3" cy="147.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="563.3" cy="241.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="650.2" cy="176.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="614.4" cy="221.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="686.0" cy="177.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="824.1" cy="197.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="696.2" cy="136.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="634.9" cy="196.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="716.7" cy="225.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="496.8" cy="182.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="1028.6" cy="209.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="865.0" cy="201.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="849.7" cy="125.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="440.6" cy="212.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="553.1" cy="191.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="824.1" cy="155.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="726.9" cy="121.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="599.1" cy="225.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="788.3" cy="176.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="926.4" cy="207.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="859.9" cy="227.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="660.5" cy="206.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="578.6" cy="232.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="721.8" cy="167.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="665.6" cy="217.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="706.5" cy="173.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="737.2" cy="234.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="588.9" cy="227.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="619.5" cy="130.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="957.0" cy="134.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="634.9" cy="144.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="1064.4" cy="237.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="1003.1" cy="172.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="880.3" cy="195.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="824.1" cy="155.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="824.1" cy="180.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="655.3" cy="165.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="640.0" cy="161.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="686.0" cy="190.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="752.5" cy="190.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="686.0" cy="230.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="578.6" cy="202.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="650.2" cy="233.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="839.4" cy="224.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="716.7" cy="240.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="660.5" cy="201.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="1044.0" cy="138.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="645.1" cy="224.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="660.5" cy="237.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="645.1" cy="230.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="527.5" cy="188.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="691.1" cy="206.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="604.2" cy="144.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="609.3" cy="221.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="640.0" cy="189.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="716.7" cy="153.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="691.1" cy="125.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="640.0" cy="223.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<text x="166.0" y="369.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="end" font-weight="800" >drone yok</text>
+<circle cx="297.4" cy="420.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="379.2" cy="309.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="312.7" cy="397.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="399.7" cy="348.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="338.3" cy="316.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="292.3" cy="334.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="486.6" cy="393.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="420.1" cy="406.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="369.0" cy="303.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="374.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="271.8" cy="303.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="450.8" cy="387.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="394.5" cy="339.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="287.2" cy="407.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="236.0" cy="419.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="348.5" cy="360.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="399.7" cy="421.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="425.2" cy="336.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="415.0" cy="307.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="353.6" cy="372.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="399.7" cy="301.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="348.5" cy="322.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="409.9" cy="348.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="358.8" cy="373.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.0" cy="317.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="333.2" cy="303.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.0" cy="405.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="328.1" cy="336.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="389.4" cy="416.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="558.2" cy="409.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="328.1" cy="344.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="343.4" cy="355.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="312.7" cy="362.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="292.3" cy="377.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.0" cy="371.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="404.8" cy="367.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="394.5" cy="374.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="496.8" cy="414.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="476.4" cy="360.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="507.0" cy="351.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="358.8" cy="387.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="430.3" cy="327.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="379.2" cy="335.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="435.5" cy="419.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="358.8" cy="362.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="404.8" cy="366.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="481.5" cy="299.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="338.3" cy="349.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="317.8" cy="369.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="527.5" cy="300.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="445.7" cy="374.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="358.8" cy="376.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="358.8" cy="305.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="338.3" cy="375.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="317.8" cy="355.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="461.0" cy="382.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="507.0" cy="341.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="491.7" cy="385.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="461.0" cy="389.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="640.0" cy="300.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="305.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="317.8" cy="381.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<line x1="762.7" x2="762.7" y1="40" y2="450" stroke="#121726" stroke-width="4"/>
+<text x="776.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >EVET tarafı →</text>
+<text x="748.7" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← HAYIR tarafı</text>
+<text x="640.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin karar puanı: “EVET” ile “HAYIR” arasındaki fark (Δ)</text>
+</svg></div>
+    <div class="col" style="flex:1;gap:26px">
+      <p class="mid"><b style="color:#2F5BD8">Mavi</b> (drone var) noktalar <b style="color:#E0661F">turuncudan</b> (drone yok) açıkça sağda.</p>
+      <p class="mid">Ama çoğu çizginin solunda kalıyor: cevap <b>HAYIR</b>.</p>
+      <p class="mid">Ayırt etme puanı <b>0,975</b> <span class="soft">(1 = kusursuz)</span>, drone'u bulma <b class="hot">%24</b>.</p>
+      <p class="mid soft">Cevabı bilen ama hep “hayır” işaretleyen öğrenci gibi: terazinin ayarı kaymış.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>16 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bulgu 3 · ilk deney</div>
+  <h1>Orta katlar “drone var”a yakın, üst katlar “hayır”a çeviriyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina2" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead"><b style="color:var(--blue)">8–17. katlar:</b> okuma “drone var” tarafında.</p>
+      <p class="lead"><b class="hot">18–22. katlar:</b> fikrini değiştiriyor, karar “hayır”a dönüyor.</p>
+      <p class="mid soft">Terazinin ayarı burada kayıyor olabilir.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>17 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bulgu 4 · ilk deney</div>
+  <h1>Düşündükçe resme bakmayı bırakıyor</h1>
+  <div class="col grow" style="gap:44px;justify-content:center">
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Düşüncenin başı</b><br><span class="soft">resmi anlatırken</span></div><div class="gauge" style="flex:1"><i style="width:12%"></i></div><div class="big" style="width:300px;flex:none;font-size:80px;color:var(--blue)">%10–13</div></div>
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Sonrası</b><br><span class="soft">70. kelimeden sonra</span></div><div class="gauge" style="flex:1"><i style="width:3%"></i></div><div class="big hot" style="width:300px;flex:none;font-size:80px">%2–4</div></div>
+    <p class="lead">Dikkatinin çok azı resimde kalıyor; gerisi <b>kendi yazdığı metinde</b>. Literatürdeki bulguyla aynı.</p>
+  </div>
+  <p class="note">Çubuk: dikkatin resme giden payı · 4 resmin ortak deseni</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>18 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Bulgu 5 · resim göstermeden, sadece ağırlıklara bakarak</div>
+  <h1>Zayıf eğitilmiş katlar da tam aynı yerde: 17–23</h1>
+  <div class="row grow" style="gap:50px;align-items:center">
+    <div style="flex:none"><svg width="1150" height="560" viewBox="0 0 1150 560">
+<rect x="70" y="203.3" width="1060" height="191.1" fill="#E3EBFF"/>
+<rect x="110" y="30" width="26" height="18" fill="#E3EBFF" stroke="#2F5BD8" stroke-width="1.5"/>
+<text x="146.0" y="46.0" font-family="Nunito Sans" font-size="22" fill="#2F5BD8" text-anchor="start" font-weight="700" >α 2–6: iyi eğitilmiş aralık</text>
+<line x1="70" x2="1130" y1="490.0" y2="490.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="58.0" y="497.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0</text>
+<line x1="70" x2="1130" y1="394.4" y2="394.4" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="58.0" y="401.4" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">2</text>
+<line x1="70" x2="1130" y1="298.9" y2="298.9" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="58.0" y="305.9" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">4</text>
+<line x1="70" x2="1130" y1="203.3" y2="203.3" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="58.0" y="210.3" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">6</text>
+<line x1="70" x2="1130" y1="107.8" y2="107.8" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="58.0" y="114.8" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">8</text>
+<path d="M73.0,490.0 V249.6 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="88.9" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">0</text>
+<path d="M110.9,490.0 V269.5 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M148.7,490.0 V272.7 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="164.6" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">2</text>
+<path d="M186.6,490.0 V243.3 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M224.4,490.0 V233.4 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="240.4" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">4</text>
+<path d="M262.3,490.0 V234.5 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M300.1,490.0 V214.9 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="316.1" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">6</text>
+<path d="M338.0,490.0 V207.8 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M375.9,490.0 V253.4 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="391.8" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">8</text>
+<path d="M413.7,490.0 V224.4 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M451.6,490.0 V251.2 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="467.5" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">10</text>
+<path d="M489.4,490.0 V262.9 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M527.3,490.0 V263.3 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="543.2" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">12</text>
+<path d="M565.1,490.0 V252.2 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M603.0,490.0 V228.8 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="618.9" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">14</text>
+<path d="M640.9,490.0 V271.7 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M678.7,490.0 V251.3 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="694.6" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">16</text>
+<path d="M716.6,490.0 V112.2 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="732.5" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">17</text>
+<path d="M754.4,490.0 V176.7 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="770.4" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">18</text>
+<path d="M792.3,490.0 V164.2 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="808.2" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">19</text>
+<path d="M830.1,490.0 V107.8 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="846.1" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">20</text>
+<path d="M868.0,490.0 V240.8 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="883.9" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">21</text>
+<path d="M905.9,490.0 V136.5 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="921.8" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">22</text>
+<path d="M943.7,490.0 V181.1 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#8E3BB8"/>
+<text x="959.6" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">23</text>
+<path d="M981.6,490.0 V217.2 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="997.5" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">24</text>
+<path d="M1019.4,490.0 V213.6 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<path d="M1057.3,490.0 V254.1 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="1073.2" y="518.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">26</text>
+<path d="M1095.1,490.0 V233.7 q0,-4 4,-4 h23.9 q4,0 4,4 V490.0 Z" fill="#9AA0AE"/>
+<text x="600.0" y="550.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >dil modeli katmanı (0 = giriş, 27 = çıkış)</text>
+<text x="58.0" y="81.8" font-family="Nunito Sans" font-size="26" fill="#121726" text-anchor="end" font-weight="800" >α</text>
+<path d="M716.6,66 H972.6" stroke="#8E3BB8" stroke-width="5"/>
+<text x="846.1" y="54.0" font-family="Nunito Sans" font-size="24" fill="#8E3BB8" text-anchor="middle" font-weight="800" >17–23: ort. α ≈ 7</text>
+</svg></div>
+    <div class="col" style="flex:1;gap:26px">
+      <p class="mid"><b style="color:#8E3BB8">17–23:</b> 49 matristen <b>26</b>'sı α &gt; 6.</p>
+      <p class="mid"><b>8–14</b> (karşılaştırma): 49'dan <b>13</b>'ü.</p>
+      <p class="mid">Kararın “hayır”a döndüğü katlarla <b>aynı bölge</b>.</p>
+      <p class="mid soft">İki bağımsız ölçüm aynı yeri gösteriyor.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>19 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Fizik bağlantısı</div>
+  <h1>“Zayıf eğitilmiş” ne demek?</h1>
+  <div class="row grow" style="gap:40px;align-items:center">
+    <div style="flex:none"><svg width="1040" height="580" viewBox="0 0 1040 580">
+<line x1="80" x2="1000" y1="500.0" y2="500.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="507.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0×</text>
+<line x1="80" x2="1000" y1="423.3" y2="423.3" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="430.3" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">1×</text>
+<line x1="80" x2="1000" y1="346.7" y2="346.7" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="353.7" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">2×</text>
+<line x1="80" x2="1000" y1="270.0" y2="270.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="277.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">3×</text>
+<line x1="80" x2="1000" y1="193.3" y2="193.3" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="200.3" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">4×</text>
+<line x1="80" x2="1000" y1="116.7" y2="116.7" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="123.7" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">5×</text>
+<line x1="80" x2="1000" y1="40.0" y2="40.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="47.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">6×</text>
+<polyline points="80.0,359.8 80.9,361.6 81.8,361.9 82.7,362.0 83.6,362.3 84.5,362.8 85.4,363.1 86.3,363.2 87.2,363.5 88.1,363.9 89.0,364.2 89.9,364.3 90.8,364.6 91.7,364.8 92.6,365.1 93.5,365.6 94.4,365.9 95.3,366.3 96.2,366.4 97.1,366.5 98.0,366.6 98.9,366.8 99.8,367.2 100.7,367.7 101.6,367.8 102.5,368.0 103.4,368.2 104.3,368.3 105.2,368.7 106.1,368.8 107.0,369.0 107.9,369.1 108.8,369.3 109.7,369.7 110.6,370.1 111.5,370.2 112.4,370.4 113.3,370.7 114.2,370.8 115.1,371.0 117.8,371.4 121.4,372.3 125.9,373.1 130.4,374.0 134.0,374.9 138.5,375.5 143.0,376.3 146.5,376.9 151.0,377.8 155.5,378.4 159.1,379.1 163.6,379.9 168.1,380.4 171.7,381.1 176.2,381.8 180.7,382.4 184.3,382.9 188.8,383.8 193.3,384.4 196.9,384.9 201.4,385.7 205.9,386.2 209.5,386.8 214.0,387.3 218.5,387.9 222.1,388.4 226.6,389.0 231.1,389.6 234.7,390.1 239.2,390.7 243.7,391.3 247.3,391.7 251.8,392.3 256.3,392.9 259.9,393.4 264.4,394.1 268.9,394.6 272.5,395.0 277.0,395.5 281.4,396.1 285.0,396.6 289.5,397.1 294.0,397.7 297.6,398.2 302.1,398.8 306.6,399.4 310.2,399.8 314.7,400.3 319.2,400.8 322.8,401.3 327.3,401.9 331.8,402.5 335.4,402.9 339.9,403.4 344.4,403.9 348.0,404.3 352.5,404.8 357.0,405.2 360.6,405.7 365.1,406.2 369.6,406.9 373.2,407.3 377.7,407.6 382.2,408.2 385.8,408.6 390.3,409.2 394.8,409.6 399.3,410.2 402.9,410.5 407.4,411.0 411.8,411.5 415.4,411.9 419.9,412.3 424.4,412.9 428.0,413.3 432.5,413.8 437.0,414.3 440.6,414.6 445.1,415.1 449.6,415.5 453.2,416.0 457.7,416.4 462.2,417.0 465.8,417.4 470.3,417.8 474.8,418.2 478.4,418.7 482.9,419.0 487.4,419.6 491.0,420.0 495.5,420.5 500.0,420.9 503.6,421.3 508.1,421.8 512.6,422.3 516.2,422.5 520.7,423.1 525.2,423.6 528.8,424.0 533.3,424.5 537.8,424.9 541.3,425.4 545.8,425.7 550.3,426.2 553.9,426.6 558.4,426.9 562.9,427.4 566.5,427.7 571.0,428.2 575.5,428.8 579.1,429.0 583.6,429.5 588.1,429.9 591.7,430.4 596.2,430.8 600.7,431.4 604.3,431.6 608.8,432.1 613.3,432.5 616.9,432.9 621.4,433.4 625.9,433.8 629.5,434.2 634.0,434.7 638.5,435.1 642.1,435.5 646.6,435.9 651.1,436.3 654.7,436.7 659.2,437.2 663.7,437.5 667.3,438.0 671.7,438.5 676.2,438.8 679.8,439.4 684.3,439.8 688.8,440.2 692.4,440.5 696.9,441.0 701.4,441.4 705.9,441.7 709.5,442.1 714.0,442.6 718.5,443.2 722.1,443.5 726.6,443.9 731.1,444.2 734.7,444.6 739.2,445.2 743.7,445.6 747.3,446.0 751.8,446.4 756.3,446.9 759.9,447.1 764.4,447.5 768.9,448.0 772.5,448.5 777.0,448.8 781.5,449.4 785.1,449.7 789.6,450.1 794.1,450.6 797.7,450.9 802.2,451.4 806.6,451.8 810.2,452.2 814.7,452.6 819.2,453.1 822.8,453.5 827.3,453.9 831.8,454.4 835.4,454.8 839.9,455.2 844.4,455.7 848.0,456.1 852.5,456.5 857.0,457.0 860.6,457.4 865.1,457.8 869.6,458.2 873.2,458.6 877.7,459.2 882.2,459.7 885.8,460.0 890.3,460.6 894.8,461.0 898.4,461.5 902.9,461.9 907.4,462.4 911.0,462.7 915.5,463.2 920.0,463.8 923.6,464.1 928.1,464.7 932.6,465.2 936.1,465.6 940.6,466.2 945.1,466.7 948.7,467.1 953.2,467.8 957.7,468.5 961.3,468.9 965.8,469.6 970.3,470.2 973.9,470.6 978.4,471.4 982.9,472.2 986.5,472.7 991.0,473.5 995.5,474.6 1000.0,475.8" fill="none" stroke="#9AA0AE" stroke-width="4" stroke-dasharray="6 6" stroke-linejoin="round"/>
+<polyline points="80.0,333.7 80.9,336.6 81.8,337.6 82.7,339.1 83.6,339.7 84.5,340.3 85.4,341.4 86.3,342.0 87.2,342.7 88.1,342.9 89.0,343.3 89.9,343.7 90.8,344.2 91.7,344.2 92.6,344.7 93.5,345.0 94.4,345.7 95.3,346.2 96.2,346.8 97.1,347.1 98.0,347.3 98.9,347.8 99.8,347.9 100.7,348.0 101.6,348.5 102.5,348.8 103.4,349.3 104.3,349.6 105.2,349.9 106.1,350.1 107.0,350.2 107.9,350.4 108.8,350.7 109.7,350.9 110.6,351.5 111.5,351.7 112.4,352.0 113.3,352.3 114.2,352.7 115.1,352.9 117.8,353.8 121.4,354.8 125.9,355.8 130.4,356.9 134.0,357.9 138.5,358.9 143.0,360.1 146.5,361.1 151.0,362.5 155.5,363.4 159.1,364.4 163.6,365.3 168.1,366.6 171.7,367.4 176.2,368.4 180.7,369.4 184.3,370.2 188.8,371.4 193.3,372.1 196.9,372.5 201.4,373.6 205.9,374.5 209.5,375.1 214.0,376.1 218.5,377.0 222.1,377.7 226.6,378.4 231.1,379.3 234.7,379.9 239.2,381.0 243.7,381.6 247.3,382.6 251.8,383.2 256.3,384.1 259.9,384.8 264.4,385.9 268.9,386.3 272.5,387.1 277.0,387.8 281.4,388.6 285.0,389.2 289.5,390.1 294.0,390.7 297.6,391.3 302.1,392.0 306.6,393.0 310.2,393.5 314.7,394.3 319.2,394.9 322.8,395.6 327.3,396.3 331.8,397.0 335.4,397.4 339.9,398.3 344.4,398.9 348.0,399.4 352.5,400.2 357.0,401.0 360.6,401.4 365.1,402.3 369.6,402.8 373.2,403.4 377.7,404.2 382.2,404.9 385.8,405.3 390.3,406.1 394.8,406.8 399.3,407.4 402.9,407.9 407.4,408.6 411.8,409.4 415.4,409.9 419.9,410.6 424.4,411.4 428.0,412.0 432.5,412.5 437.0,413.1 440.6,413.6 445.1,414.3 449.6,414.8 453.2,415.3 457.7,415.8 462.2,416.6 465.8,417.1 470.3,417.8 474.8,418.3 478.4,418.9 482.9,419.6 487.4,420.1 491.0,420.6 495.5,421.3 500.0,422.0 503.6,422.4 508.1,422.9 512.6,423.6 516.2,424.3 520.7,424.7 525.2,425.3 528.8,425.7 533.3,426.3 537.8,427.0 541.3,427.4 545.8,428.1 550.3,428.6 553.9,429.0 558.4,429.7 562.9,430.3 566.5,430.8 571.0,431.2 575.5,432.0 579.1,432.5 583.6,433.0 588.1,433.5 591.7,434.0 596.2,434.8 600.7,435.2 604.3,435.7 608.8,436.3 613.3,436.8 616.9,437.3 621.4,437.9 625.9,438.4 629.5,439.0 634.0,439.4 638.5,440.0 642.1,440.5 646.6,441.0 651.1,441.5 654.7,442.0 659.2,442.6 663.7,443.2 667.3,443.6 671.7,444.1 676.2,444.8 679.8,445.2 684.3,446.0 688.8,446.3 692.4,446.8 696.9,447.3 701.4,447.8 705.9,448.3 709.5,448.8 714.0,449.5 718.5,449.9 722.1,450.4 726.6,450.8 731.1,451.5 734.7,451.8 739.2,452.4 743.7,453.0 747.3,453.4 751.8,453.9 756.3,454.4 759.9,454.9 764.4,455.4 768.9,455.8 772.5,456.4 777.0,456.8 781.5,457.5 785.1,457.9 789.6,458.3 794.1,459.0 797.7,459.3 802.2,459.9 806.6,460.3 810.2,460.7 814.7,461.4 819.2,461.8 822.8,462.3 827.3,462.8 831.8,463.4 835.4,463.8 839.9,464.2 844.4,464.9 848.0,465.3 852.5,465.8 857.0,466.3 860.6,466.8 865.1,467.3 869.6,467.8 873.2,468.3 877.7,468.8 882.2,469.3 885.8,469.8 890.3,470.4 894.8,470.7 898.4,471.1 902.9,471.7 907.4,472.3 911.0,472.7 915.5,473.3 920.0,473.8 923.6,474.2 928.1,474.7 932.6,475.3 936.1,475.9 940.6,476.3 945.1,476.8 948.7,477.4 953.2,477.9 957.7,478.3 961.3,478.9 965.8,479.5 970.3,480.2 973.9,480.7 978.4,481.4 982.9,482.3 986.5,482.8 991.0,484.0 995.5,485.3 1000.0,487.2" fill="none" stroke="#8E3BB8" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<polyline points="80.0,40.0 80.4,40.0 80.9,40.0 81.3,40.0 81.8,42.9 82.2,60.4 82.7,66.1 83.1,78.5 83.6,80.3 84.0,91.9 84.5,97.4 84.9,102.9 85.4,112.8 85.8,116.5 86.3,117.8 86.7,126.4 87.2,130.8 87.6,136.0 88.1,137.5 88.5,145.1 89.0,149.6 89.4,150.0 89.9,155.1 90.3,159.4 90.8,159.8 91.2,164.9 91.7,166.8 92.1,170.6 92.6,174.7 93.0,175.7 93.5,178.0 93.9,179.8 94.4,180.8 94.8,181.5 95.3,182.9 95.7,186.5 96.2,187.9 96.6,189.2 97.1,190.3 97.5,193.7 100.7,202.7 105.2,214.4 109.2,225.1 113.3,232.8 117.8,242.3 121.8,249.6 125.8,256.4 130.3,264.8 134.4,270.9 138.4,276.0 142.9,283.1 147.0,288.4 151.0,293.8 155.5,299.2 159.6,303.7 163.6,307.7 168.1,312.3 172.1,316.2 176.2,320.2 180.7,324.8 184.7,328.1 189.2,331.6 193.3,334.7 197.3,337.7 201.8,341.1 205.8,343.9 209.9,346.4 214.4,349.3 218.4,351.4 222.5,354.2 227.0,357.2 231.0,359.5 235.1,361.6 239.6,364.1 243.6,366.1 247.6,368.2 252.1,370.3 256.2,372.1 260.2,374.1 264.7,376.3 268.8,377.9 272.8,379.6 277.3,381.4 281.3,383.2 285.8,385.1 289.9,386.5 293.9,388.5 298.4,389.9 302.5,391.2 306.5,392.7 311.0,394.4 315.1,395.8 319.1,397.4 323.6,398.8 327.6,400.1 331.7,401.1 336.2,402.7 340.2,403.9 344.3,405.1 348.8,406.5 352.8,407.8 356.9,408.9 361.3,410.2 365.4,411.3 369.4,412.4 373.9,413.7 378.0,414.7 382.0,415.8 386.5,417.0 390.6,417.9 395.1,419.1 399.1,420.1 403.1,421.2 407.6,422.2 411.7,423.2 415.7,424.1 420.2,425.2 424.3,426.1 428.3,427.0 432.8,428.2 436.9,429.0 440.9,429.9 445.4,430.9 449.4,431.8 453.5,432.6 458.0,433.5 462.0,434.4 466.1,435.1 470.6,436.0 474.6,436.9 478.7,437.8 483.1,438.5 487.2,439.3 491.7,440.1 495.7,440.9 499.8,441.7 504.3,442.5 508.3,443.2 512.4,444.0 516.9,444.8 520.9,445.5 524.9,446.3 529.4,447.1 533.5,447.8 537.5,448.4 542.0,449.2 546.1,449.9 550.1,450.6 554.6,451.3 558.7,452.0 562.7,452.7 567.2,453.5 571.2,454.1 575.3,454.7 579.8,455.4 583.8,456.0 587.9,456.6 592.4,457.3 596.4,457.9 600.9,458.7 604.9,459.2 609.0,459.8 613.5,460.5 617.5,461.1 621.6,461.6 626.1,462.2 630.1,462.7 634.2,463.4 638.7,463.9 642.7,464.5 646.7,465.1 651.2,465.7 655.3,466.3 659.3,466.8 663.8,467.4 667.9,467.9 671.9,468.4 676.4,469.1 680.4,469.5 684.5,470.0 689.0,470.6 693.0,471.1 697.5,471.7 701.6,472.2 705.6,472.6 710.1,473.2 714.2,473.7 718.2,474.2 722.7,474.7 726.7,475.2 730.8,475.6 735.3,476.2 739.3,476.6 743.4,477.1 747.9,477.6 751.9,478.1 756.0,478.5 760.4,479.0 764.5,479.4 768.5,479.9 773.0,480.4 777.1,480.8 781.1,481.2 785.6,481.7 789.7,482.0 793.7,482.4 798.2,482.9 802.2,483.4 806.7,483.8 810.8,484.2 814.8,484.6 819.3,485.1 823.4,485.5 827.4,485.8 831.9,486.3 836.0,486.7 840.0,487.0 844.5,487.5 848.5,487.8 852.6,488.2 857.1,488.6 861.1,489.0 865.2,489.4 869.7,489.8 873.7,490.1 877.8,490.5 882.2,490.8 886.3,491.2 890.3,491.6 894.8,492.0 898.9,492.2 903.4,492.7 907.4,493.0 911.5,493.3 916.0,493.7 920.0,494.0 924.0,494.3 928.5,494.7 932.6,495.0 936.6,495.3 941.1,495.7 945.2,496.0 949.2,496.3 953.7,496.6 957.8,497.0 961.8,497.2 966.3,497.6 970.3,497.9 974.4,498.2 978.9,498.5 982.9,498.8 987.0,499.1 991.5,499.4 995.5,499.7 1000.0,500.0" fill="none" stroke="#2F5BD8" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="466.4" x2="516.4" y1="70.7" y2="70.7" stroke="#2F5BD8" stroke-width="4" stroke-dasharray=""/>
+<text x="530.4" y="78.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >iyi: 17. kat q (α = 3,5)</text>
+<line x1="466.4" x2="516.4" y1="114.7" y2="114.7" stroke="#8E3BB8" stroke-width="4" stroke-dasharray=""/>
+<text x="530.4" y="122.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >zayıf: 17. kat v (α = 22)</text>
+<line x1="466.4" x2="516.4" y1="158.7" y2="158.7" stroke="#9AA0AE" stroke-width="4" stroke-dasharray="6 6"/>
+<text x="530.4" y="166.7" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="start" font-weight="700" >tamamen rastgele</text>
+<text x="540.0" y="556.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >parçalar, en güçlüden en zayıfa sıralı →</text>
+<text x="68.0" y="20.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="end" font-weight="800" >güç</text>
+</svg></div>
+    <div class="col" style="flex:1;gap:24px">
+      <p class="mid">Her ağırlık matrisini <b>parçalarına</b> ayırabiliriz (SVD), sesi frekanslarına ayırmak gibi.</p>
+      <p class="mid"><b style="color:#2F5BD8">İyi matris:</b> birkaç parça çok güçlü. Öğrenilen bilgi orada.</p>
+      <p class="mid"><b style="color:#8E3BB8">Zayıf matris:</b> parçalar neredeyse eşit, rastgele gürültüye benziyor.</p>
+      <p class="mid soft">Rastgele matris teorisi bu gürültünün şeklini önceden söylüyor.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>20 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt</div>
+  <h1>Ağırlıkları değiştirmek neden işe yarayabilir?</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no" style="background:var(--p)">1</div><h2>İki ölçüm aynı yeri gösteriyor</h2><p>Karar 17–23'te “hayır”a dönüyor <b style="color:var(--ink)">ve</b> ağırlıklar tam orada zayıf. Hedef belli.</p></div>
+    <div class="stp"><div class="no" style="background:var(--blue)">2</div><h2>Benzerleri işe yaradı</h2><p>Geç katmanlarda küçük parçaları atmak doğruluğu artırdı (LASER). Zayıf katmana öncelik vermek az veride kazandırdı (Model Balancing, AlphaLoRA).</p></div>
+    <div class="stp"><div class="no" style="background:var(--hot)">3</div><h2>Küçük bir ayar yetebilir</h2><p>Model drone'u zaten içeride ayırt ediyor. Baştan öğretmek değil, <b style="color:var(--ink)">teraziyi ayarlamak</b> gerekiyor.</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>21 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt · deney 1</div>
+  <h1>Fikir: zayıf katlarda gürültüyü atmak</h1>
+  <div class="row grow" style="gap:60px;align-items:stretch">
+    <div class="col" style="flex:1.1;gap:26px">
+      <p class="mid"><b>1.</b> 17–23'teki matrisleri parçalarına ayır.</p>
+      <p class="mid"><b>2.</b> Güçlü parçaları tut, zayıf parçaları at.</p>
+      <p class="mid"><b>3.</b> Modeli yeniden eğitmeden test et.</p>
+      <p class="mid soft">Radyoda paraziti kısmak gibi. Veri gerektirmiyor.</p>
+      <p class="mid"><b>Kontrol:</b> aynı işlemi 8–14. katlarda da yaptım.</p>
+    </div>
+    <div class="card col" style="flex:1;gap:20px;background:#121726;border-color:#121726;color:#F1ECE4">
+      <span class="chip" style="margin:0">SİZCE?</span>
+      <p class="mid" style="color:#F1ECE4">Gürültüyü atınca ne oldu?</p>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">A</span>Drone'u daha çok buldu</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">B</span>Hiçbir şey değişmedi</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">C</span>Model bozuldu</div>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>22 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt · deney 1 · 129 doğrulama kırpması</div>
+  <h1>Sonuç: gürültüyü atmak modeli düzeltmedi</h1>
+  <div class="row grow" style="gap:44px;align-items:center">
+    <div style="flex:none"><svg width="1180" height="540" viewBox="0 0 1180 540">
+<line x1="80" x2="1050" y1="440.0" y2="440.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="447.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0</text>
+<line x1="80" x2="1050" y1="347.5" y2="347.5" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="354.5" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0,25</text>
+<line x1="80" x2="1050" y1="255.0" y2="255.0" stroke-dasharray="6 6" stroke="#4B5163" stroke-width="1.5"/>
+<text x="68.0" y="262.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0,5</text>
+<line x1="80" x2="1050" y1="162.5" y2="162.5" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="169.5" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">0,75</text>
+<line x1="80" x2="1050" y1="70.0" y2="70.0" stroke="#E0D6C6" stroke-width="1.5"/>
+<text x="68.0" y="77.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="end" font-weight="400" font-family="JetBrains Mono">1</text>
+<text x="1062.0" y="251.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="start" font-weight="700" >← yazı</text>
+<text x="1062.0" y="275.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="start" font-weight="700" >tura</text>
+<path d="M110.0,440.0 V128.2 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#8E3BB8"/>
+<text x="152.6" y="114.2" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,85</text>
+<path d="M201.2,440.0 V196.9 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#2F5BD8"/>
+<text x="243.9" y="182.9" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,67</text>
+<text x="201.2" y="474.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >WW kuyruğu</text>
+<text x="201.2" y="500.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >α>6 olanlar</text>
+<path d="M352.5,440.0 V112.2 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#8E3BB8"/>
+<text x="395.1" y="98.2" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,90</text>
+<path d="M443.8,440.0 V154.6 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#2F5BD8"/>
+<text x="486.4" y="140.6" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,78</text>
+<text x="443.8" y="474.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >%50'sini tut</text>
+<text x="443.8" y="500.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >tüm matrisler</text>
+<path d="M595.0,440.0 V79.6 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#8E3BB8"/>
+<text x="637.6" y="65.6" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,98</text>
+<path d="M686.2,440.0 V330.5 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#2F5BD8"/>
+<text x="728.9" y="316.5" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,31</text>
+<text x="686.2" y="474.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >%10'unu tut</text>
+<text x="686.2" y="500.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >yalnız MLP (LASER)</text>
+<path d="M837.5,440.0 V153.5 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#8E3BB8"/>
+<text x="880.1" y="139.5" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,79</text>
+<path d="M928.8,440.0 V130.9 q0,-4 4,-4 h77.2 q4,0 4,4 V440.0 Z" fill="#2F5BD8"/>
+<text x="971.4" y="116.9" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="middle" font-weight="800" >0,85</text>
+<text x="928.8" y="474.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="middle" font-weight="700" >WW kuyruğu</text>
+<text x="928.8" y="500.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >yalnız dikkat</text>
+<line x1="80" x2="1050" y1="79.1" y2="79.1" stroke="#121726" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="90" y="18" width="22" height="22" rx="4" fill="#8E3BB8"/>
+<text x="122.0" y="36.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="700" >17–23'te yapılınca</text>
+<rect x="380" y="18" width="22" height="22" rx="4" fill="#2F5BD8"/>
+<text x="412.0" y="36.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="700" >8–14'te (kontrol)</text>
+<line x1="670" x2="716" y1="29" y2="29" stroke="#121726" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="726.0" y="36.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="700" >düzenlemesiz (0,975)</text>
+</svg></div>
+    <div class="col" style="flex:1;gap:22px">
+      <p class="mid">Ayırt etme puanı hiçbir düzenlemede belirgin <b>artmadı</b>.</p>
+      <p class="mid">Aynı işlem 17–23'te yapılınca 4 denemenin 3'ünde <b>daha az zarar</b> verdi.</p>
+      <p class="mid">Hepsi dil sağlığını bozdu: metin kaybı 2,83 → 2,94–4,59.</p><p class="mid">Tüm modele uygulayınca model <b>çöktü</b>: ayırt etme 0,13.</p>
+      <p class="mid soft">Küçük parçalar boş gürültü değil. Kör kırpma tehlikeli; yer önemli.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>23 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt · deney 1 · test kümesi (178 kırpma, daha önce hiç bakılmadı)</div>
+  <h1>Testte: yer önemli, ama kırpma dili bozuyor</h1>
+  <div class="grow" style="display:flex;align-items:center"><svg width="1680" height="500" viewBox="0 0 1680 500">
+<text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Drone'u bulma</text>
+<text x="0.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >drone olan karede EVET</text>
+<line x1="0.0" x2="382.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M8.0,420.0 V408.6 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="63.8" y="392.6" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%5</text>
+<text x="63.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >düzenlemesiz</text>
+<path d="M135.5,420.0 V144.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#5E2384"/>
+<text x="191.2" y="128.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%100</text>
+<text x="191.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="191.2" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<path d="M263.0,420.0 V144.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#1E3F9E"/>
+<text x="318.8" y="128.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%100</text>
+<text x="318.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="318.8" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<text x="432.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Boşa alarm vermeme</text>
+<text x="432.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >boş karede HAYIR</text>
+<line x1="432.5" x2="815.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M440.5,420.0 V144.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="496.2" y="128.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%100</text>
+<text x="496.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >düzenlemesiz</text>
+<path d="M568.0,420.0 V424.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#5E2384"/>
+<text x="623.8" y="408.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%0</text>
+<text x="623.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="623.8" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<path d="M695.5,420.0 V424.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#1E3F9E"/>
+<text x="751.2" y="408.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%0</text>
+<text x="751.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="751.2" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<text x="865.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Ayırt etme</text>
+<text x="865.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >1 = kusursuz</text>
+<line x1="865.0" x2="1247.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M873.0,420.0 V158.2 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="928.8" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="928.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >düzenlemesiz</text>
+<path d="M1000.5,420.0 V154.0 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#5E2384"/>
+<text x="1056.2" y="138.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,96</text>
+<text x="1056.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="1056.2" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<path d="M1128.0,420.0 V317.3 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#1E3F9E"/>
+<text x="1183.8" y="301.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,38</text>
+<text x="1183.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="1183.8" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<text x="1297.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Dil sağlığı</text>
+<text x="1297.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >metin kaybı · düşük = iyi</text>
+<line x1="1297.5" x2="1680.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M1305.5,420.0 V277.4 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="1361.2" y="261.4" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1361.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >düzenlemesiz</text>
+<path d="M1433.0,420.0 V190.7 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#5E2384"/>
+<text x="1488.8" y="174.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >4,5</text>
+<text x="1488.8" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >17–23</text>
+<text x="1488.8" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+<path d="M1560.5,420.0 V241.3 q0,-4 4,-4 h103.5 q4,0 4,4 V420.0 Z" fill="#1E3F9E"/>
+<text x="1616.2" y="225.3" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >3,5</text>
+<text x="1616.2" y="450.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="700" >8–14</text>
+<text x="1616.2" y="474.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" >%90</text>
+</svg></div>
+  <p class="note">Mor: 17–23 · mavi: 8–14 (kontrol) · yüzde: MLP matrislerinden atılan pay</p><p class="mid" style="margin-top:6px">Uyarı: %90 atılmış model düşünce yazamıyor; okunur metin 0/8 denemede, gerisi boşluk.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>24 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt · kıyas çizgisi · test kümesi (178 kırpma)</div>
+  <h1>En basit düzeltme: çizgiyi biraz sola çekmek</h1>
+  <div class="row grow" style="gap:40px;align-items:center">
+    <div style="flex:none"><svg width="1060" height="520" viewBox="0 0 1060 520">
+<rect x="724.5" y="40" width="305.5" height="410" fill="#EEF2FD"/>
+<line x1="190.0" x2="190.0" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="190.0" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-14</text>
+<line x1="266.4" x2="266.4" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="266.4" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-12</text>
+<line x1="342.7" x2="342.7" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="342.7" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-10</text>
+<line x1="419.1" x2="419.1" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="419.1" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-8</text>
+<line x1="495.5" x2="495.5" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="495.5" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-6</text>
+<line x1="571.8" x2="571.8" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="571.8" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-4</text>
+<line x1="648.2" x2="648.2" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="648.2" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">-2</text>
+<line x1="724.5" x2="724.5" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="724.5" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">0</text>
+<line x1="800.9" x2="800.9" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="800.9" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+2</text>
+<line x1="877.3" x2="877.3" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="877.3" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+4</text>
+<line x1="953.6" x2="953.6" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="953.6" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+6</text>
+<line x1="1030.0" x2="1030.0" y1="450" y2="458" stroke="#4B5163" stroke-width="2"/>
+<text x="1030.0" y="484.0" font-family="Nunito Sans" font-size="20" fill="#4B5163" text-anchor="middle" font-weight="400" font-family="JetBrains Mono">+8</text>
+<line x1="190" x2="1030" y1="450" y2="450" stroke="#4B5163" stroke-width="2"/>
+<text x="166.0" y="189.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="end" font-weight="800" >drone var</text>
+<circle cx="552.7" cy="147.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="590.9" cy="185.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="163.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="614.8" cy="192.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="567.0" cy="195.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="595.7" cy="126.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="619.5" cy="119.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="221.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="419.1" cy="150.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="543.2" cy="147.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="509.8" cy="241.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="562.3" cy="176.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="571.8" cy="221.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="595.7" cy="177.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="576.6" cy="197.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="691.1" cy="136.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="528.9" cy="196.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="376.1" cy="225.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="557.5" cy="182.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="428.6" cy="209.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="533.6" cy="201.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="538.4" cy="125.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="318.9" cy="212.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="605.2" cy="191.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="576.6" cy="155.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="567.0" cy="121.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="576.6" cy="225.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="538.4" cy="176.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="567.0" cy="207.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="638.6" cy="227.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="633.9" cy="206.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="614.8" cy="232.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="667.3" cy="167.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="590.9" cy="217.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="500.2" cy="173.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="586.1" cy="234.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="619.5" cy="227.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="605.2" cy="130.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="610.0" cy="134.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="581.4" cy="144.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="600.5" cy="237.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="633.9" cy="172.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="633.9" cy="195.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="600.5" cy="155.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="629.1" cy="180.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="533.6" cy="165.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="748.4" cy="161.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="528.9" cy="190.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="672.0" cy="190.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="710.2" cy="230.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="624.3" cy="202.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="590.9" cy="233.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="476.4" cy="224.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="495.5" cy="240.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="691.1" cy="201.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="681.6" cy="138.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="695.9" cy="224.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="657.7" cy="237.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="700.7" cy="230.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="638.6" cy="188.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="648.2" cy="206.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="576.6" cy="144.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="548.0" cy="221.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="557.5" cy="189.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="710.2" cy="153.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="705.5" cy="125.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="643.4" cy="223.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="648.2" cy="240.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="619.5" cy="129.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="595.7" cy="217.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="643.4" cy="168.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="567.0" cy="136.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="619.5" cy="154.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="1030.0" cy="213.3" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="643.4" cy="226.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="695.9" cy="123.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="686.4" cy="194.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="858.2" cy="123.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="743.6" cy="207.1" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="791.4" cy="159.0" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="691.1" cy="227.2" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="638.6" cy="239.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="633.9" cy="180.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="710.2" cy="241.8" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="586.1" cy="156.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="600.5" cy="127.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="581.4" cy="192.4" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="667.3" cy="121.9" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="681.6" cy="142.5" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="624.3" cy="168.6" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="576.6" cy="193.7" r="9" fill="#2F5BD8" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<text x="166.0" y="369.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="end" font-weight="800" >drone yok</text>
+<circle cx="314.1" cy="317.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="400.0" cy="303.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="395.2" cy="405.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="357.0" cy="336.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="242.5" cy="416.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="357.0" cy="409.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="476.4" cy="344.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="252.0" cy="355.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="371.4" cy="362.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="376.1" cy="377.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="376.1" cy="371.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="366.6" cy="367.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="309.3" cy="374.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="490.7" cy="414.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="309.3" cy="360.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="643.4" cy="351.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.6" cy="387.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="500.2" cy="327.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="414.3" cy="335.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="333.2" cy="419.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="361.8" cy="362.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="514.5" cy="366.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="528.9" cy="299.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="347.5" cy="349.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="400.0" cy="369.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="352.3" cy="300.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.6" cy="374.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="423.9" cy="376.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="586.1" cy="305.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="395.2" cy="375.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="433.4" cy="355.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="428.6" cy="382.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="299.8" cy="341.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="419.1" cy="385.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="295.0" cy="389.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="290.2" cy="300.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="400.0" cy="305.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="519.3" cy="381.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="338.0" cy="417.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="390.5" cy="329.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.6" cy="354.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="309.3" cy="371.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="447.7" cy="337.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="380.9" cy="343.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="466.8" cy="336.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="342.7" cy="343.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="328.4" cy="371.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="323.6" cy="335.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="247.3" cy="344.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="280.7" cy="393.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="299.8" cy="301.3" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="333.2" cy="368.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="423.9" cy="389.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="457.3" cy="336.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="404.8" cy="325.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="438.2" cy="397.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="505.0" cy="327.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="342.7" cy="321.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="409.5" cy="352.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="409.5" cy="384.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="314.1" cy="310.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="318.9" cy="337.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="404.8" cy="339.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="423.9" cy="401.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="495.5" cy="352.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="380.9" cy="404.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="371.4" cy="319.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="352.3" cy="339.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="275.9" cy="378.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="500.2" cy="407.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="485.9" cy="353.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="342.7" cy="325.9" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="600.5" cy="313.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="414.3" cy="363.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="304.5" cy="321.7" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="490.7" cy="398.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="595.7" cy="402.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="519.3" cy="320.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="452.5" cy="332.5" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="342.7" cy="398.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="338.0" cy="377.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="500.2" cy="398.0" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="352.3" cy="340.8" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="433.4" cy="314.1" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="581.4" cy="334.2" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="328.4" cy="396.4" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<circle cx="342.7" cy="331.6" r="9" fill="#E0661F" stroke="#FFFFFF" stroke-width="2" opacity=".9"/>
+<line x1="724.5" x2="724.5" y1="40" y2="450" stroke="#121726" stroke-width="4"/>
+<line x1="536.0" x2="536.0" y1="40" y2="450" stroke="#8E3BB8" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="524.0" y="278.0" font-family="Nunito Sans" font-size="22" fill="#8E3BB8" text-anchor="end" font-weight="800" >yeni eşik (−4,9)</text>
+<text x="736.5" y="278.0" font-family="Nunito Sans" font-size="22" fill="#121726" text-anchor="start" font-weight="800" >eski eşik (0)</text>
+<text x="738.5" y="64.0" font-family="Nunito Sans" font-size="24" fill="#2F5BD8" text-anchor="start" font-weight="800" >EVET tarafı →</text>
+<text x="522.0" y="64.0" font-family="Nunito Sans" font-size="24" fill="#121726" text-anchor="end" font-weight="800" >← HAYIR tarafı</text>
+<text x="610.0" y="514.0" font-family="Nunito Sans" font-size="22" fill="#4B5163" text-anchor="middle" font-weight="400" >modelin karar puanı: “EVET” ile “HAYIR” arasındaki fark (Δ)</text>
+</svg></div>
+    <div class="col" style="flex:1;gap:20px">
+      <p class="mid">Eşiği doğrulama kümesinde seçtim (−4,9), testte <b>bir kez</b> ölçtüm.</p>
+      <p class="mid">Drone'u bulma: <b>%5 → %87</b></p>
+      <p class="mid">Boşa alarm vermeme: %100 → %94</p>
+      <p class="mid">Denge doğruluğu: 0,53 → <b>0,91</b> <span class="soft">[0,86–0,94]</span></p>
+      <p class="mid soft">Ağırlık yok, eğitim yok, dil sağlam. Her ağırlık düzeltmesi bu çizgiyi geçmeli.</p>
+    </div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>25 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Düzelt · deney 2 · test kümesi (178 kırpma)</div>
+  <h1>Sürpriz: ek eğitim 8–14'te çok daha iyi</h1>
+  <div class="grow" style="display:flex;align-items:center"><svg width="1680" height="500" viewBox="0 0 1680 500">
+<text x="0.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Drone'u bulma</text>
+<text x="0.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >drone olan karede EVET</text>
+<line x1="0.0" x2="382.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M8.0,420.0 V408.6 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="47.8" y="392.6" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%5</text>
+<text x="47.8" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
+<path d="M103.6,420.0 V180.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
+<text x="143.4" y="164.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
+<text x="143.4" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
+<path d="M199.2,420.0 V270.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="239.1" y="254.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%55</text>
+<text x="239.1" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="239.1" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M294.9,420.0 V180.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="334.7" y="164.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%87</text>
+<text x="334.7" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="334.7" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="432.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Boşa alarm vermeme</text>
+<text x="432.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >boş karede HAYIR</text>
+<line x1="432.5" x2="815.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M440.5,420.0 V144.0 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="480.3" y="128.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%100</text>
+<text x="480.3" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
+<path d="M536.1,420.0 V160.1 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
+<text x="575.9" y="144.1" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%94</text>
+<text x="575.9" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
+<path d="M631.8,420.0 V147.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="671.6" y="131.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
+<text x="671.6" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="671.6" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M727.4,420.0 V147.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="767.2" y="131.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >%99</text>
+<text x="767.2" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="767.2" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="865.0" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Ayırt etme</text>
+<text x="865.0" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >1 = kusursuz</text>
+<line x1="865.0" x2="1247.5" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M873.0,420.0 V158.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="912.8" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="912.8" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
+<path d="M968.6,420.0 V158.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
+<text x="1008.4" y="142.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,95</text>
+<text x="1008.4" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
+<path d="M1064.2,420.0 V154.2 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="1104.1" y="138.2" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,96</text>
+<text x="1104.1" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1104.1" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M1159.9,420.0 V148.9 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="1199.7" y="132.9" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >0,98</text>
+<text x="1199.7" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1199.7" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+<text x="1297.5" y="34.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="start" font-weight="800" >Dil sağlığı</text>
+<text x="1297.5" y="66.0" font-family="Nunito Sans" font-size="21" fill="#4B5163" text-anchor="start" font-weight="400" >metin kaybı · düşük = iyi</text>
+<line x1="1297.5" x2="1680.0" y1="420.0" y2="420.0" stroke="#4B5163" stroke-width="2"/>
+<path d="M1305.5,420.0 V191.4 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#9AA0AE"/>
+<text x="1345.3" y="175.4" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1345.3" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >ham</text>
+<path d="M1401.1,420.0 V191.4 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#5C6170"/>
+<text x="1440.9" y="175.4" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1440.9" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >eşik</text>
+<path d="M1496.8,420.0 V190.7 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#8E3BB8"/>
+<text x="1536.6" y="174.7" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1536.6" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1536.6" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >17–23</text>
+<path d="M1592.4,420.0 V191.0 q0,-4 4,-4 h71.6 q4,0 4,4 V420.0 Z" fill="#2F5BD8"/>
+<text x="1632.2" y="175.0" font-family="Nunito Sans" font-size="28" fill="#121726" text-anchor="middle" font-weight="800" >2,8</text>
+<text x="1632.2" y="450.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="700" >LoRA</text>
+<text x="1632.2" y="474.0" font-family="Nunito Sans" font-size="18" fill="#4B5163" text-anchor="middle" font-weight="400" >8–14</text>
+</svg></div>
+  <p class="note">ham: hiç dokunulmamış · eşik: yalnız eşik ayarı · LoRA: 2,2 milyon ek ağırlık (%0,1), 300 adım, 609 eğitim kırpması; ana ağırlıklar donuk. LoRA çubukları eşik 0'da.</p>
+  <p class="mid" style="margin-top:6px">Modelin kendi cevabıyla denge doğruluğu: 8–14 <b>0,93</b>, 17–23 0,77 (fark 0,16 [0,11, 0,21]). 8–14, tek eşik ayarı (0,91) kadar iyi; ama düzeltme modelin içinde.</p><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>26 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Ne öğrendim?</div>
+  <h1>Bu sonuçlar bana ne söylüyor?</h1>
+  <div class="col grow" style="gap:24px;justify-content:center">
+    <div class="card"><h3>1 · Sorun görmekte değil, karar vermekte</h3><p class="mid soft" style="margin-top:10px;font-size:30px">Model drone'lu ve boş kareyi içeride ayırt ediyor (testte 0,949) ama eşik “hayır”a kaymış: drone'ların yalnız %5'ine evet. Tek bir eşik ayarı bunu %87'ye çıkarıyor: “görmeyi öğretmek” değil “kararı düzeltmek” gerekiyor.</p></div>
+    <div class="card"><h3>2 · Yer önemli: 17–23 kararın katları</h3><p class="mid soft" style="margin-top:10px;font-size:30px">Aynı kırpma 17–23'te ayırt etmeyi korudu (test 0,964), 8–14'te yıktı (0,381). Logit lensle uyumlu: kanıt 8–17'de oluşuyor, “hayır” itmesi 17–23'te. Ama veri kullanmayan kırpma kör: dili bozuyor.</p></div>
+    <div class="card"><h3>3 · Düzeltmenin yeri: kanıtın oluştuğu katlar</h3><p class="mid soft" style="margin-top:10px;font-size:30px">Hedefli eğitim dili bozmadan kararı düzeltti; ama 8–14'te (denge 0,93) 17–23'ten (0,77) çok daha iyi. Karar 17–23'te dönüyor, ama düzeltme kanıtın oluştuğu katlarda daha etkili olabilir. Tek tohum: tekrar edilecek.</p></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>27 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>İleride test edeceklerim</div>
+  <h1>Sıradaki deneyler ve ne öğreneceğim</h1>
+  <table class="t" style="font-size:28px">
+    <tr><th style="width:36%">Deney</th><th>Sonuç neyi söyleyecek?</th></tr>
+    <tr><td><b>Gözlük:</b> düşünürken resme 2–4 kat fazla baktırmak</td><td>Resimden kopmak gerçekten hatanın sebebi mi?</td></tr>
+    <tr><td><b>Yama:</b> drone'lu resmin iç bilgisini drone'suza taşımak</td><td>Drone bilgisi tam olarak hangi katta kayboluyor? (neden–sonuç)</td></tr>
+    <tr><td><b>Katman taraması:</b> LoRA her 7'li blokta, 3 tohum</td><td>Düzeltme en iyi hangi katlarda işe yarıyor? 8–14 sonucu tekrar ediyor mu?</td></tr>
+    <tr><td><b>Düzeltme + düşünme</b></td><td>Düzeltilmiş model uzun düşününce yine yanlışa kayıyor mu?</td></tr>
+    <tr><td><b>α'ya göre eğitim hızı</b> (TempBalance gibi)</td><td>Zayıf katlara daha çok öğrenme payı vermek, eşit vermekten iyi mi?</td></tr>
+    <tr><td><b>Renkli – termal karşılaştırma</b>, 4B model</td><td>Sorun termale mi özgü, model büyüyünce kayboluyor mu?</td></tr>
+  </table><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>28 / 30</span></div>
+</section>
+
+<section class="s">
+  <div class="sec"><i></i>Takvim</div>
+  <h1>Bundan sonrası</h1>
+  <div class="col grow" style="gap:0;justify-content:center">
+    <div class="step"><div class="w">Aralık</div><div><p class="mid">Gözlük ve yama deneyleri · LoRA katman taraması (3 tohum)</p></div></div>
+    <div class="step"><div class="w">Ocak</div><div><p class="mid">Bitirme 1 raporu · düzenleme + düşünme birlikte</p></div></div>
+    <div class="step"><div class="w">Şubat–Mart</div><div><p class="mid">α'ya göre eğitim · renkli/termal ve 4B karşılaştırması</p></div></div>
+    <div class="step"><div class="w">Nisan–Mayıs</div><div><p class="mid">Tez yazımı ve son sunum</p></div></div>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>29 / 30</span></div>
+</section>
+
+<section class="s dark">
+  <div class="sec"><i></i>Özetle</div>
+  <div class="col grow" style="justify-content:center;gap:34px">
+    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">1.</span> Model drone'u içeride ayırt ediyor ama “evet” demiyor; sorun karar eşiğinde.</p>
+    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">2.</span> Karar 17–23. katlarda “hayır”a dönüyor; ağırlıklar da orada zayıf.</p>
+    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">3.</span> Veri kullanmadan kırpmak düzeltmedi; ama yerin önemli olduğunu gösterdi.</p>
+    <p style="font:600 48px/1.25 Rubik"><span style="color:var(--y)">4.</span> Küçük hedefli eğitim dili bozmadan düzeltti: en iyisi 8–14'te, drone bulma %5 → %87.</p>
+    <p style="font:700 52px Rubik;color:var(--o);margin-top:26px">Teşekkürler</p>
+  </div><div class="foot"><span>Termal VLM · Elif Beyza Çınar</span><span>30 / 30</span></div>
+</section>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y,'font-family':'Nunito Sans','font-size':26,fill:'#4B5163'},a||{}),p);e.textContent=s;return e};
+/* bina: 28 kat; renk fonksiyonu kat numarasına göre */
+function bina(id,color,marks){
+  const g=document.getElementById(id);if(!g)return;const H=+g.getAttribute('height');const x0=60,w=300,top=110,fh=(H-top-70)/28;
+  el('path',{d:`M${x0-10},${top} L${x0+w/2},${top-46} L${x0+w+10},${top} Z`,fill:'#121726'},g);
+  for(let k=0;k<28;k++){const y=top+(27-k)*fh;el('rect',{x:x0,y,width:w,height:fh-3,rx:3,fill:color(k)},g);
+    if(k%5===0||k===27)txt(g,x0-14,y+fh-6,String(k),{'text-anchor':'end','font-family':'JetBrains Mono','font-size':18})}
+  txt(g,x0+w/2,top+28*fh+34,'zemin: resim + soru girer',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  txt(g,x0+w/2,top-56,'cevap: EVET / HAYIR',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  (marks||[]).forEach(([a,b,c,l1,l2])=>{const y1=top+(27-b)*fh,y2=top+(28-a)*fh-3;const X=x0+w+24;
+    el('path',{d:`M${X},${y1} h14 V${y2} h-14`,fill:'none',stroke:c,'stroke-width':5},g);
+    txt(g,X+30,(y1+y2)/2-4,l1,{'font-weight':800,fill:c,'font-size':26});
+    if(l2)txt(g,X+30,(y1+y2)/2+26,l2,{fill:c,'font-size':22});});
+}
+bina('bina1',k=>k%2?'#E7DFD2':'#DDD3C3',[]);
+{const g=document.getElementById('bina1');const H=660,top=110,fh=(H-top-70)/28;
+ [0,9,20].forEach((k,i)=>{const y=top+(27-k)*fh+fh/2;el('circle',{cx:430,cy:y,r:16,fill:'#FF6B35'},g);el('path',{d:`M372,${y} H412`,stroke:'#FF6B35','stroke-width':4},g);txt(g,454,y+9,i===2?'?':'?',{'font-weight':800,fill:'#B8410E','font-size':30})});
+ txt(g,420,top+(27-20)*fh-30,'bakıyorum',{'font-weight':700,fill:'#B8410E','font-size':22});}
+const C2=k=>k<8?'#D9D4CC':k<=17?'#4C7DFF':k<=22?'#FF6B35':'#C2410C';
+bina('bina2',C2,[[8,17,'#2F5BD8','“drone var”a yakın',''],[18,22,'#B8410E','“hayır”a dönüyor','karar burada'],[0,7,'#8A8F9E','ilk katlar','okuma henüz anlamsız']]);
+//bina('bina3',C2,[[17,23,'#8E3BB8','zayıf eğitilmiş','(WeightWatcher)'],[8,16,'#2F5BD8','“drone var”a yakın','']]);
+}
+</script>
+</body>
+</html>

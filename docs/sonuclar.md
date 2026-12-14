@@ -113,3 +113,31 @@ testte bir kez uygulandı. %95 aralık: 2000 bootstrap (sınıf içinde yeniden 
 | eşik −4,94 (val'de seçildi) | 0,87 | 0,94 | **0,905** [0,861, 0,945] |
 
 Sorunun büyük kısmı ayırt etmede değil, karar eşiğinde. Her ağırlık düzeltmesi bu kıyas çizgisiyle karşılaştırılmalı.
+
+## 2026-12-14 · Hedefli LoRA (`11_lora_hedefli.py`)
+
+Aynı bütçe: rank 8, 7 matris türü × 7 katman = 2.179.072 eğitilebilir parametre (modelin ~%0,1'i), 300 adım,
+AdamW 1e-4, eğitim bölmesinden 609 kırpma (her videodan 2 kare; val/test videolarından ayrı). Kayıp: B=0'da
+[NO, YES] logitleri üzerinde çapraz entropi, sırayla drone'lu/drone'suz. Ana ağırlıklar donuk. Tek tohum (0).
+
+| Koşul (test, 178) | AUROC | Denge (eşik 0) | TPR | TNR | Dil kaybı | Denge (val'de seçilen eşik) |
+|---|---|---|---|---|---|---|
+| düzenlemesiz | 0,949 | 0,527 | 0,05 | 1,00 | 2,83 | 0,905 (eşik −4,94) |
+| LoRA 17–23 | 0,963 | 0,769 | 0,55 | 0,99 | 2,84 | 0,927 (eşik −2,94) |
+| LoRA 8–14 (kontrol) | 0,982 | **0,928** | 0,87 | 0,99 | 2,84 | 0,938 (eşik −2,19) |
+
+Doğrulamada (129): LoRA 17–23 denge 0,873 (TPR 0,75), LoRA 8–14 denge 0,925 (TPR 0,85).
+
+Eşli bootstrap (2000, sınıf içi), test:
+- Eşik 0'da 8–14 − 17–23: +0,159 [+0,110, +0,209] → anlamlı.
+- Eşik 0'da 8–14 − yalnız eşik ayarı (düzenlemesiz, −4,94): +0,023 [−0,016, +0,067] → fark yok.
+- Val eşiğiyle LoRA − yalnız eşik ayarı: 17–23 +0,022 [−0,001, +0,049]; 8–14 +0,032 [−0,001, +0,071] → fark yok.
+
+Gözlemler:
+- İkisi de dili bozmadı (2,83 → 2,84); kırpmanın tersine (2,9–4,6).
+- Beklentinin tersine kontrol katları (8–14) çok daha iyi çıktı. Olası açıklama: logit lense göre drone kanıtı
+  8–17'de oluşuyor; ek parça orada sinyali güçlendirip üst katlara taşıyor olabilir. 17–23 kırpmada "kararın yeri"
+  gibi davrandı (kırpılınca ayırt etme korundu), ama düzeltmenin en etkili olduğu yer orası değil.
+- 8–14 LoRA modelin kendi cevabıyla (eşik 0) yalnız eşik ayarı kadar iyi; dışarıdan eşik gerektirmiyor.
+- Sınırlar: tek tohum, tek bütçe (rank 8, 300 adım). Sırada: her 7'li blokta (0–6, 7–13, 14–20, 21–27) ve 3 tohumla
+  katman taraması; düşünme açıkken (B>0) değerlendirme.
