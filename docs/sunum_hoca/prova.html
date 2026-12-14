@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termal VLM · Sunum Provası</title>
+<meta name="claude:search" content="Bir bitirme projesi ara sunumu için çalışma sayfası: slayt slayt konuşma metni, kavramları öğreten adım adım ders sohbeti ve danışmanın sorabileceği sorular için zamanlı prova. Koyu bir başlık bandında 27 slaytlık tıklanabilir şerit, altında sekmeler ve kartlar var. Konuşma metni, soru-cevap provası, ezber kartları gibi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EC,#0E1222);--alt:light-dark(#EEE6D9,#121729);--ink:light-dark(#121726,#F1ECE4);--soft:light-dark(#4B5163,#A8ADBF);--card:light-dark(#FFFFFF,#171D32);--line:light-dark(#E0D6C6,#2A3150);--hot:light-dark(#B8410E,#FF8A5C);--blue:light-dark(#2F5BD8,#8FAEFF);--chip:light-dark(#F1EADF,#20273F);--yel:light-dark(#FFF1C7,#3A3216);--yeli:light-dark(#6B4E00,#FFD23F);--ok:light-dark(#1F7A4D,#6FD39C);--okb:light-dark(#E2F4EA,#163326);--no:light-dark(#A3261A,#FF8A7A);--nob:light-dark(#FBE5E1,#3A1A1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:700 15px "Nunito Sans",system-ui,sans-serif;color:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 16px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--hot);border-color:var(--hot);color:#fff}
+.hero{background:#0B0F1C;color:#F1ECE4;padding:36px 20px 28px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.hero p{color:#A8ADBF;margin:0 0 22px;max-width:720px}
+.strip{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:4px}
+.strip a{display:block;height:54px;border-radius:6px;text-decoration:none;color:#0B0F1C;font:700 12px/54px "JetBrains Mono";text-align:center}
+.strip a.s0{background:#A8ADBF}.strip a.s1{background:#4C7DFF}.strip a.s2{background:#E0457B}.strip a.s3{background:#FF6B35}.strip a.q{background:#FFD23F}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#A8ADBF}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--soft);font:700 16px "Nunito Sans";padding:10px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=true]{background:var(--ink);color:var(--bg)}
+main{padding:24px 20px 60px}
+.view{display:none}.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.bar .note{color:var(--soft);font-size:15px}
+.sl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:2px solid var(--line)}
+.sl .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px Rubik;color:#0B0F1C}
+.sl h3{font-size:22px;margin:4px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pill{font:700 13px "Nunito Sans";padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--soft)}
+.pill.cut{background:var(--nob);color:var(--no)}
+.say p{margin:0 0 10px;max-width:70ch}
+.kw{display:none;font:700 17px "Nunito Sans";color:var(--hot)}
+.ezber .say{display:none}.ezber .kw{display:block}
+.ezber .sl.open .say{display:block}
+.peek{display:none;margin-top:8px}.ezber .peek{display:inline-flex}
+.etk{background:var(--yel);color:var(--ink);border-radius:12px;padding:10px 14px;margin:8px 0;max-width:70ch}
+.etk b{color:var(--yeli)}
+.gec{color:var(--soft);font-style:italic;margin:6px 0 0}
+/* ders */
+.ders{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}
+.ls{display:flex;flex-direction:column;gap:8px}
+.ls button{text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ls button[aria-pressed=true]{border-color:var(--hot);background:var(--chip)}
+.ls small{color:var(--soft);font-weight:700}
+.chat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:78ch;padding:12px 16px;border-radius:16px;line-height:1.55}
+.m.koc{background:var(--alt);align-self:flex-start;border-top-left-radius:4px}
+.m.sen{background:#2F5BD8;color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.m.q{background:var(--yel);align-self:flex-start;border-top-left-radius:4px}
+.who{display:block;font:800 12px "Nunito Sans";color:var(--soft);margin-bottom:2px}
+.m.sen .who{color:#DCE6FF}
+.ops{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ops button{text-align:left;font-weight:700}
+.ops button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.ops button.bad{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{margin-top:8px}
+.chat .act{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+/* sorular */
+.qs{display:grid;gap:14px}
+.qc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.qc h3{font-size:19px;line-height:1.3;margin:6px 0 10px}
+.qc .ans{display:none;border-top:2px solid var(--line);margin-top:12px;padding-top:12px}
+.qc.open .ans{display:block}
+.qc .ans p{margin:0 0 10px;max-width:72ch}
+.lbl{font:800 13px "Nunito Sans";color:var(--soft);display:block}
+.kisa{background:var(--chip);border-radius:12px;padding:10px 14px}
+.kacin{color:var(--no)}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* sayılar */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.num{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.num b{display:block;font:700 32px/1.1 Rubik;color:var(--hot);margin-bottom:6px}
+.num span{color:var(--soft);font-size:15px}
+.tip{background:var(--alt);border-radius:18px;padding:18px 22px;margin-top:22px}
+.tip h2{font-size:24px;margin-bottom:10px}
+.tip ul{margin:0;padding-left:20px}
+/* prova overlay */
+.ov{position:fixed;inset:0;background:#0B0F1C;color:#F1ECE4;z-index:20;display:none;flex-direction:column;padding:20px}
+.ov.on{display:flex}
+.ov .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ov .clock{font:700 34px "JetBrains Mono"}
+.ov .clock.over{color:#FF8A5C}
+.ov .body{flex:1;overflow:auto;max-width:900px;width:100%;margin:20px auto}
+.ov h2{font-size:clamp(24px,3.4vw,36px);margin:8px 0 18px}
+.ov .body p{font-size:clamp(18px,2.2vw,23px);line-height:1.55;margin:0 0 14px}
+.ov .etk{background:#3A3216;color:#F1ECE4}
+.ov .etk b{color:#FFD23F}
+.ov button{background:#171D32;border-color:#2A3150;color:#F1ECE4}
+.ov button.pri{background:#FF6B35;border-color:#FF6B35;color:#0B0F1C}
+.ov .nav{display:flex;gap:10px;justify-content:center}
+.ov .tq{color:#A8ADBF}
+@media(max-width:760px){.ders{grid-template-columns:minmax(0,1fr)}.ls{flex-direction:row;overflow-x:auto}.ls button{flex:none}.strip a{height:40px;line-height:40px;font-size:0}.sl{grid-template-columns:minmax(0,1fr)}.sl .n{width:40px;height:40px;font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.m{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#111;font-size:12pt}
+ .hero{background:#fff;color:#111;padding:0 0 10pt}.hero p{color:#333}
+ .strip,.legend,nav.tabs,.bar,.rate,.chips,.peek,.ls,.chat .act,.ov,.noprint{display:none!important}
+ .view{display:block!important;break-before:page}
+ #metin{break-before:auto}
+ .say{display:block!important}.kw{display:block!important;font-size:11pt}
+ .qc .ans{display:block!important}
+ .qc,.sl,.m{break-inside:avoid}
+ .ders{display:block}.chat,.qc>button{display:none!important}
+ h2.pr-only{break-after:avoid}
+ .pr-only{display:block!important}
+ .num{break-inside:avoid}
+}
+.pr-only{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Yarınki sunum: metin ve prova</h1>
+    <p>Danışman görüşmesi, 15 Aralık · 27 slayt · yaklaşık 21 dakika (kısaltılabilir slaytları hızlı geçersen ~19 dakika). Şeritteki bir slayta dokun, metnine git.</p>
+    <div class="strip" id="strip"></div>
+    <div class="legend"><span><i style="background:#A8ADBF"></i>Açılış</span><span><i style="background:#4C7DFF"></i>1 · Ne öğrendim</span><span><i style="background:#E0457B"></i>2 · Ne yaptım</span><span><i style="background:#FF6B35"></i>3 · Ne yapacağım</span><span><i style="background:#FFD23F"></i>Tahmin sorusu</span></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Bölümler"><div class="wrap">
+  <a href="#metin" data-v="metin">Konuşma metni</a>
+  <a href="#ders" data-v="ders">Ders sohbeti</a>
+  <a href="#sorular" data-v="sorular">Hoca soruları</a>
+  <a href="#sayilar" data-v="sayilar">Sayılar ve ipuçları</a>
+</div></nav>
+<main class="wrap">
+  <section class="view" id="metin">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Konuşma metni</h2>
+    <div class="bar">
+      <button id="prova" class="pri">Provaya başla</button>
+      <button id="ezber" aria-pressed="false">Ezber modu: kapalı</button>
+      <span class="note">Ezber modunda sadece anahtar kelimeler görünür; takılırsan “Metni göster”.</span>
+    </div>
+    <div id="slaytlar"></div>
+  </section>
+  <section class="view" id="ders">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Ders sohbeti</h2>
+    <p class="bar note" style="display:block">Koç anlatıyor, arada sana soruyor. Cevabı seçmeden önce bir saniye kendin düşün; hoca da tam bunları sorabilir.</p>
+    <div class="ders">
+      <div class="ls" id="dersler"></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+    <div id="dersPrint" class="pr-only"></div>
+  </section>
+  <section class="view" id="sorular">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Hocanın sorabileceği sorular</h2>
+    <div class="bar">
+      <button id="rast" class="pri">Rastgele soru (60 sn)</button>
+      <div class="chips" id="kat"></div>
+    </div>
+    <div class="qs" id="qs"></div>
+  </section>
+  <section class="view" id="sayilar">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Sayılar ve ipuçları</h2>
+    <div class="nums" id="nums"></div>
+    <div class="tip">
+      <h2>Bilmediğin bir şey sorulursa</h2>
+      <ul>
+        <li>“Bunu henüz ölçmedim. Şöyle test edebilirim: …” Uydurmaktan çok daha güçlü bir cevap.</li>
+        <li>Her bulguyu üç parçayla söyle: <b>bulgu + sayı + sınır</b>. Örnek: “Düşündükçe Δ −3,8'den −6,4'e iniyor; ama n = 4 ve aynı kayıt.”</li>
+        <li>“Gözlem” ile “sebep” kelimelerini ayır. Logit lens, dikkat ve WeightWatcher ipucu verir; sebep için müdahale gerekir.</li>
+        <li>İki α'yı karıştırma: WeightWatcher'daki α kuvvet yasası üssü, gözlükteki α dikkat çarpanı.</li>
+        <li>Hoca bir şeyi düzeltirse savunmaya geçme: “Haklısınız, bunu kontrol olarak ekleyeyim” de ve not al.</li>
+      </ul>
+    </div>
+    <div class="tip">
+      <h2>Bu gece yapılabilecek tek ek iş</h2>
+      <p style="margin:0 0 8px">Gözlük deneyini Kaggle'da küçük ölçekte koşarsan yarın “şunu değiştirdim, şu oldu” diyebilirsin. Sonuç gelmezse sunum yine tamam: 21. ve 22. slaytlar deneyi plan olarak anlatıyor.</p>
+      <pre style="background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:14px/1.5 'JetBrains Mono',monospace;overflow-x:auto;margin:0">!python scripts/09_dusunce_mudahale.py --root {DATA} --split val --n 4 --neg \
+    --alpha 2,4 --layers 17-23 --out /kaggle/working/mudahale</pre>
+      <p style="margin:8px 0 0;color:var(--soft);font-size:15px">Çıktının sonundaki ÖZET tablosunu bana yapıştırman yeter; slayta ben eklerim.</p>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Prova">
+  <div class="top">
+    <div><span id="ovNo" class="tq"></span></div>
+    <div class="clock" id="ovClock">0:00</div>
+    <div class="tq" id="ovTot"></div>
+    <button id="ovX">Kapat</button>
+  </div>
+  <div class="body" id="ovBody"></div>
+  <div class="nav"><button id="ovPrev">← Önceki</button><button id="ovNext" class="pri">Sonraki →</button></div>
+</div>
+
+<div class="ov" id="rq" role="dialog" aria-modal="true" aria-label="Rastgele soru">
+  <div class="top"><div class="tq" id="rqKat"></div><div class="clock" id="rqClock">1:00</div><button id="rqX">Kapat</button></div>
+  <div class="body" id="rqBody"></div>
+  <div class="nav"><button id="rqShow">Cevabı göster</button><button id="rqNext" class="pri">Başka soru</button></div>
+</div>
+
+<script>
+{
+/* ---------- VERİ: konuşma metni ---------- */
+const S=[
+[1,`Kapak`,0,30,[`Hocam merhaba. Bugün bitirme projemde geldiğim noktayı anlatacağım. Konu: termal görüntülerde, cevap vermeden önce düşünen bir görsel dil modelinin içine bakmak. Örnek görevim drone tespiti.`,`Sunumu üç soruya göre kurdum: ne öğrendim, ne yaptım, ne yapacağım.`],`selam · konu · üç soru`,``,`Önce yol haritası.`],
+[2,`Bugün üç soruya cevap vereceğim`,0,30,[`Önce kavramları netleştireceğim: düşünme adımı nedir, katman nedir, modelin içine hangi araçlarla bakıyoruz. Her biri için ne olduğunu ve ne olmadığını söyleyeceğim.`,`Sonra yaptığım ilk deneyleri göstereceğim. En son da sıradaki deneyi, yani düşünceye nasıl müdahale edeceğimi anlatacağım. Arada üç kez sizin tahmininizi soracağım.`],`kavramlar → deneyler → müdahale · 3 tahmin`,``,`İlk tahminle başlayalım.`],
+[3,`Hangisinde drone var?`,0,30,[`Önce küçük bir oyun. Burada üç termal kırpma var. Hangisinde drone var? Beş saniye bakın.`],`üç kırpma · beş saniye`,`<b>Bekle.</b> Hocanın cevabını al. “B” derse: “Evet, çoğu insan bir bakışta görüyor.” Başka bir şey derse: “Aslında B; ortadaki parlak leke.”`,`Peki model ne dedi?`],
+[4,`Cevap B; model görmedi`,0,45,[`Cevap B: ortadaki parlak leke drone. Biz bir bakışta görüyoruz. Ama modele aynı kırpmayı “Bu görüntüde drone var mı?” diye sorduğumda dört görüntünün dördünde de “hayır” dedi.`,`İlginç olan şu: düşüncesinde ortadaki parlak, bulanık şekli fark ettiğini yazıyor. Yani noktayı görüyor ama drone olarak adlandırmıyor. Sunumun geri kalanı bunun nedenini modelin içine bakarak anlamaya çalışmakla ilgili.`],`4/4 HAYIR · “parlak, bulanık şekil” · gördü ama adlandırmadı`,``,`Bunu anlamak için önce birkaç kavram.`],
+[5,`Görsel dil modeli`,1,60,[`Kullandığım model bir görsel dil modeli: Qwen3-VL, 2 milyar parametreli, düşünen sürümü. Görüntü önce küçük yamalara bölünüyor. 448 piksellik kırpma 14'e 14, yani 196 görüntü token'ına dönüşüyor; her token 32'ye 32 piksellik bir bölge.`,`Bu token'lar soruyla aynı diziye giriyor ve 28 katmanlı bir dil modelinden geçiyor. Model önce düşüncesini yazıyor, sonra cevap veriyor.`,`Önemli bir ayrım: bu, YOLO gibi kutu çizen bir dedektör değil; çıktısı metin. Ve termal görüntü için özel eğitilmedi.`],`448 px → 196 token (14×14, 32 px) · 28 katman · YOLO değil`,``,`Peki “düşünme” tam olarak ne?`],
+[6,`Düşünme adımı`,1,60,[`Düşünme adımı derken modelin cevaptan önce yazdığı her token'ı kastediyorum. Think etiketiyle başlıyor, kapanış etiketiyle bitiyor, sonra karar geliyor.`,`Ben düşünceyi bir kez üretiyorum, sonra 0, 32, 64 ve 128. token'da kesip “DECISION:” yazdırıyorum. Böylece aynı düşüncenin kısa ve uzun hâllerinde kararın nasıl değiştiğini görüyorum.`,`Kararı Δ ile ölçüyorum: YES ile NO token'larının logit farkı. Pozitifse “drone var”; büyüklüğü ne kadar emin olduğu.`,`Bir uyarı: yazılan düşünce, içerideki hesabın birebir kaydı değil. Bu yüzden sadece ne yazdığına değil, içinde ne olduğuna da bakıyorum.`],`her token bir adım · B = 0/32/64/128 · Δ = YES − NO · yazı ≠ içerisi`,``,`İçerisi derken: katmanlar.`],
+[7,`Katman`,1,60,[`Her token'ın 2048 sayılık bir vektörü var. Bu vektör 28 katmandan sırayla geçiyor ve her katman ona bir şey ekliyor: dikkat bloğu diğer token'lardan bilgi topluyor, MLP token'ın kendi içinde işlem yapıyor. Toplama yapısı yüzünden buna “residual stream”, yani ortak bir not defteri deniyor.`,`Soldaki ızgara aslında bütün projemin haritası: yatay eksen düşünme adımları, dikey eksen katmanlar. Logit lens mavi sütunu okuyor. Bir katmandaki bütün token'lar aynı ağırlıklardan geçiyor; WeightWatcher o ağırlıklara bakıyor.`,`Katman zaman değil; zaman yatay eksen.`],`2048 sayı · dikkat + MLP, toplama · yatay = adım, dikey = katman`,``,`Token'lar birbirinden nasıl bilgi alıyor? Dikkatle.`],
+[8,`Dikkat`,1,45,[`Dikkat mekanizmasında her token geriye bakıp hangi token'lardan bilgi alacağını seçiyor; ağırlıklar toplamı 1 olan bir dağılım. Ben bunun 196 görüntü token'ına giden kısmını topluyorum: “görüntü payı”. Yani “düşünürken görüntüye ne kadar bakıyor?” sorusunun ölçüsü.`,`Ama şunu ayırmak lazım: düşük dikkat “görmüyor” demek değil. Görüntü bilgisi önceki katmanlarda metin token'larına taşınmış olabilir. O yüzden bunu müdahaleyle test edeceğim.`],`toplamı 1 · görüntü payı · dikkat ≠ açıklama`,``,`Bütün araçları bir tabloda toparlayayım.`],
+[9,`Altı araç`,1,60,[`Toparlarsam altı aracım var. Dördü gözlem: logit lens, dikkat payı, WeightWatcher ve doğrusal prob. İkisi müdahale: aktivasyon yaması ve yönlendirme.`,`Üçünü şimdiden kullandım, ikisinin kodu hazır, gözlük deneyini bu hafta koşacağım.`,`En önemli ders şu: gözlem araçları korelasyon verir. “Kararın sebebi bu katman” diyebilmem için müdahale etmem gerekiyor.`],`4 gözlem + 2 müdahale · 3 kullandım · korelasyon ≠ sebep`,``,`İlk araç: logit lens.`],
+[10,`Logit lens`,1,45,[`Modelin son katmanında token'ları kelimelere çeviren bir “sözlük” var: lm_head. Bu sözlüğü ara katmanlara da uygularsam “model burada dursaydı ne derdi?” diye sorabilirim. Ben sadece YES ve NO satırlarına bakıp her katman için Δ hesaplıyorum. İşaretin bir daha değişmediği ilk katmana karar katmanı diyorum.`,`Sınırı da var: orta katmanların temsili son katmanınkiyle aynı dilde değil, bu yüzden kalibre değil. Daha sağlamları tuned lens ve prob.`],`son katman sözlüğü her katmana · karar katmanı · kalibre değil`,``,`Kalan üç araç bir slaytta.`,1],
+[11,`Prob, yama, yönlendirme`,1,60,[`Doğrusal prob, gizli durumdan gerçek etiketi tahmin eden basit bir lojistik regresyon. Modelin kararını değil, gerçek etiketi öğreniyor; böylece “model içeride biliyor ama söylemiyor mu?” sorusuna bakabiliyorum. Ölçüsü AUROC.`,`Aktivasyon yaması: drone'lu ve drone'u silinmiş iki görüntü var. Bir katmandaki görüntü token'larını temiz çalıştırmadan bozuk çalıştırmaya kopyalıyorum. Karar ne kadar geri gelirse R o kadar 1'e yaklaşıyor. Bu bir nedensellik ölçüsü.`,`Yönlendirme: model çalışırken içine küçük bir vektör eklemek; ağırlıklar değişmiyor. Üç sürümü var: fren, gözlük, tercüman.`],`prob: gerçek etiket, AUROC · yama: temiz/bozuk, R · yönlendirme: ağırlık değişmez`,``,`Son kavram, fizikle en çok bağlantılı olan.`,1],
+[12,`WeightWatcher`,1,60,[`WeightWatcher'da bir katmanın ağırlık matrisinin, W transpoz W'nin özdeğerlerine bakıyorsunuz. Matris tamamen rastgele olsaydı özdeğerler Marchenko–Pastur dağılımına uyardı.`,`Eğitim ağırlıklara korelasyon ekledikçe dağılımın kuyruğu ağırlaşıyor ve bir kuvvet yasasına uyuyor; üssüne α deniyor. 2 ile 6 arası iyi eğitilmiş, 6'nın üstü az eğitilmiş kabul ediliyor.`,`Güzel tarafı veri gerektirmemesi. Ama doğruluk ölçmüyor ve büyük dil modellerinde yorumu tartışmalı; ben ipucu olarak kullanıyorum.`],`WᵀW özdeğerleri · Marchenko–Pastur · kuyruk λ^−α · 2–6 iyi, >6 az`,``,`Kavramlar bu kadar. Şimdi ne yaptığıma geçeyim.`],
+[13,`Kurulum`,2,45,[`Kurulumum tamamen açık kaynak. Veri Anti-UAV300: 318 video, termal ve renkli, yaklaşık 293 bin etiketli drone kutusu. Drone'lar küçük: ortanca 37 piksel.`,`Videoları video bazında böldüm ki aynı videonun kareleri hem eğitimde hem testte olmasın. Deneyleri Kaggle'ın ücretsiz T4 GPU'sunda çalıştırıyorum. Kodu kendi küçük paketim olarak yazdım; testleri geçiyor.`],`318 video · 293 bin kutu · 37 px · video bazında bölme · Kaggle T4`,``,`Her kareden modele üç soru soruyorum.`],
+[14,`Üç kırpma`,2,45,[`Drone'lu kırpma: drone'un etrafında yaklaşık dört kat bağlam. Drone silinmiş: aynı kırpma, drone inpainting ile silinmiş; bu, aktivasyon yaması için temiz/bozuk çifti. Drone'suz: aynı karenin drone'la hiç örtüşmeyen bir bölgesi; modelin her şeye “hayır” deyip demediğini kontrol etmek için.`],`drone'lu · silinmiş (yama çifti) · drone'suz (yanlılık kontrolü)`,``,`Ve ikinci tahmin.`],
+[15,`Tahmin: uzun düşünce`,2,30,[`İlk deneyde dört drone'lu termal görüntü kullandım ve düşünceyi farklı uzunluklarda kestim. Sizce model daha uzun düşündükçe ne olur? Daha mı doğru olur, değişmez mi, yoksa yanlışında daha mı emin olur?`],`A doğru · B değişmez · C daha emin yanlış`,`<b>Bekle.</b> Hoca A derse: “Ben de öyle bekliyordum.” C derse: “Evet, tam olarak bu oldu.”`,`Cevap:`],
+[16,`Cevap C`,2,60,[`Cevap C. Dört görüntünün dördünde de model her bütçede “drone yok” dedi. Daha ilginci, düşünce uzadıkça Δ daha da negatife gidiyor: ortalama −3,8'den −6,4'e. Yani düşünmek kararı düzeltmiyor, yanlış kararı pekiştiriyor. 128 token'da bile düşünce bitmemişti.`,`Dürüst olmam gereken nokta: bu dört görüntü aynı kayıttan ve hepsi drone'lu. Genel bir sonuç değil, bir ipucu.`],`4/4 yanlış · −3,81 → −6,42 · düşünce bitmedi · n = 4`,``,`Peki içeride ne oluyor? Katman katman baktım.`],
+[17,`Logit lens sonucu`,2,60,[`Aynı dört görüntüye logit lens ile baktım. Sürpriz şu: 8. ile 17. katmanlar arasında okuma pozitif, yani “drone var” tarafında. 18'den sonra hızla düşüyor ve 22. katmanda en dibe iniyor. Kararın kesinleştiği katman 19 ile 22 arası.`,`Burada temkinliyim: logit lens orta katmanlarda kalibre değil. “Orta katmanlar drone'u biliyordu” diyebilmek için prob ile doğrulamam lazım.`],`8–17 pozitif · 18–22 düşüş · karar 19–22 · prob ile doğrulanacak`,``,`Peki düşünürken görüntüye bakıyor mu?`],
+[18,`Dikkat sonucu`,2,45,[`Görüntüye giden dikkat payına düşünce boyunca baktım. 20 ile 60. token'lar arasında, model görüntüyü tarif ederken, dikkatin yüzde 10–13'ü görüntüde. 70. token'dan sonra yüzde 2–4'e iniyor: model artık kendi yazdığı metne bakıyor, drone'ların genelde nasıl göründüğünü tartışıyor.`,`Bu, literatürdeki “daha çok düşünme, daha az görme” gözlemiyle uyumlu.`],`token 20–60: %10–13 · 70 sonrası %2–4 · More Thinking, Less Seeing`,``,`Üçüncü ölçüm veri kullanmıyor, sadece ağırlıklar.`],
+[19,`WeightWatcher sonucu`,2,45,[`WeightWatcher'ı dil modelinin 28 katmanına uyguladım. 0–16. katmanların ortalama α'sı 5,2: iyi eğitilmiş bantta. 17–23. katmanlar 7,0 ile bandın üstünde; en yüksek tek matrisler 17. ve 20. katmanlarda. Son katmanlar tekrar 5,5'e iniyor.`],`0–16: 5,19 · 17–23: 6,99 · 24–27: 5,54 · L17 22,3, L20 17,1`,``,`Bu iki ölçümü yan yana koyunca:`],
+[20,`İki ölçüm, aynı katmanlar`,2,60,[`Logit lens'te kararın “hayır”a döndüğü katmanlar 18–22, WeightWatcher'ın “az eğitilmiş” dediği katmanlar 17–23. İki bağımsız ölçüm aynı bölgeyi gösteriyor.`,`Buradan bir hipotez kuruyorum: görüntüdeki kanıt orta katmanlarda var, ama geç katmanlar ve uzayan düşünce onu bastırıyor. Yani model görmüyor değil; gördüğünü tartarken yanılıyor.`,`Altını çizeyim: bu korelasyon ve n = 4. O yüzden bir sonraki adım müdahale.`],`18–22 ↔ 17–23 · hipotez: bastırma · korelasyon, n = 4`,``,`Sıradaki deney:`],
+[21,`Gözlük deneyi`,3,60,[`Sıradaki deney, düşünme sürecine dokunup sonucun değişip değişmediğine bakmak. Model düşüncesini üretirken 17–23. katmanlarda görüntü token'larına giden dikkat skoruna log α ekliyorum; yani görüntüye α kat daha fazla bakmaya zorluyorum.`,`Ağırlıklar ve soru aynı kalıyor, sadece düşünce değişiyor. Kararı müdahalesiz okuyorum; böylece fark tamamen değişen düşünceden geliyor.`,`Drone'lu ve drone'suz görüntülerle, müdahalesiz, α = 2 ve α = 4 koşullarında doğruluğa, Δ'ya, düşünce uzunluğuna ve dikkate bakacağım. Kod hazır, bu hafta koşacağım.`],`17–23'te dikkat + log α · sadece düşünce · karar müdahalesiz · α = 2, 4`,``,`Son tahmin.`],
+[22,`Tahmin: gözlük`,3,30,[`Gözlük takınca ne olacak? Drone'u mu bulacak, hiçbir şey mi değişmeyecek, yoksa her şeye drone mu demeye başlayacak?`,`Her cevap bana farklı bir şey söylüyor: A ise sorun dikkatte; B ise bilgi içeride, sorun karar aşamasında; C ise müdahale fazla kaba. Cevabı bir sonraki görüşmede birlikte göreceğiz.`],`A dikkat · B karar · C kaba müdahale`,`<b>Bekle.</b> Hocanın tahminini not al; bir sonraki görüşmede ona dönmek güzel bir açılış olur.`,`Gözlükten sonrası:`],
+[23,`İki düğme daha`,3,45,[`Fren: karar belliyken düşünmeyi bitirmeye iten iç yön. Tercüman: termal temsili, modelin iyi tanıdığı renkli fotoğraf temsiline kaydıran yön. Uzun vadede, WeightWatcher'ın gösterdiği 17–23. katmanlarda küçük termal veriyle LoRA ince ayarı.`,`Her müdahalede drone'suz kırpmalarla yanlış alarmı ve düşünmeyen modelle farkı kontrol edeceğim.`],`fren · tercüman · LoRA 17–23 · kontroller`,``,`Neyi henüz bilmediğimi de açıkça söyleyeyim.`,1],
+[24,`Sınırlılıklar`,3,45,[`Örneklem 4, hepsi aynı kayıttan ve sadece drone'lu. İstem görüntünün termal olduğunu söylemiyor. Düşünce 128'de kesildi. Logit lens orta katmanda kalibre değil ve katman örtüşmesi bir korelasyon. Sağ sütun her birini nasıl kapatacağımı gösteriyor.`],`n = 4 · tek kayıt · sadece pozitif · serbest istem · 128 · kalibrasyon · korelasyon`,``,`Bunları kapatma planım:`,1],
+[25,`Dört hafta`,3,30,[`Bu hafta gözlük deneyi ve ilk deneyin drone'suz kırpmalar ve termal istemle tekrarı. Sonra 200 civarı doğrulama kırpması ve B*. Sonra prob ve aktivasyon yaması. Sonra diğer müdahaleler ve raporun sonuç bölümleri. LoRA ve büyük deneyler ikinci aşamada.`],`gözlük → 200 kırpma → prob + yama → müdahaleler + rapor`,``,`Ve sizden görüş istediğim üç konu.`],
+[26,`Hocaya sorular`,3,60,[`Sizin görüşünüzü almak istediğim üç konu var. Birincisi örneklem: Bitirme 1 için 200 civarı kırpma yeterli mi, yoksa az örnekte derin analiz mi? İkincisi sıra: önce gözlük mü, önce prob ve aktivasyon yaması mı? Üçüncüsü kapsam: LoRA ince ayarı Bitirme 1'de mi, ikinci aşamada mı?`],`örneklem · sıra · kapsam`,`<b>Not al.</b> Hocanın cevaplarını yaz; plan slaytını ona göre güncelleriz.`,`Kapatayım.`],
+[27,`Tek cümleyle`,0,15,[`Tek cümleyle: model drone'u görüyor ama düşündükçe ondan uzaklaşıyor. Bunu katman katman ölçtüm; şimdi düşünceye dokunup düzeltmeyi deneyeceğim. Teşekkür ederim, sorularınızı alabilirim.`],`görüyor ama uzaklaşıyor · ölçtüm · düzelteceğim`,``,``]
+];
+const Q_SLIDES=[3,15,22,26];
+const SEC=['s0','s1','s2','s3'];
+
+/* ---------- VERİ: ders sohbeti ---------- */
+const D=[
+{t:`Token ve düşünme adımı`,m:[
+ [0,`Başlayalım. Model termal kırpmayı piksel olarak değil, token dizisi olarak görüyor.`],
+ [0,`448 × 448 kırpma 16 piksellik yamalara bölünüyor, sonra komşu 2 × 2 yama birleşiyor. Yani her görüntü token'ı 32 × 32 piksellik bir bölge. 448 / 32 = 14, demek ki 14 × 14 = 196 görüntü token'ı.`],
+ [2,`Ortanca drone 37 piksel. Kırpma drone'un yaklaşık 4 katı bağlam alıp 448'e büyütülüyor. Drone kırpmada kabaca kaç token kaplar?`,[`1 token'dan az`,`Yaklaşık 3 × 3 token`,`Yaklaşık 14 × 14 token`],1,`Kırpma ≈ 4 × 37 ≈ 150 px; 448'e büyüyünce ölçek ≈ 3. Drone ≈ 110 px ≈ 3,5 token. Yani 196 token'ın sadece 10 kadarı drone. “Model küçük nesneyi kaçırıyor” itirazına karşı iyi bir sayı.`],
+ [0,`Düşünme adımı: model “think” etiketinden sonra her seferinde bir token üretiyor. Her yeni token bir adım ve her adımda 28 katmanın hepsi çalışıyor.`],
+ [0,`Bütçe zorlama: düşünceyi bir kez üretip 0, 32, 64, 128. token'da kesiyorum ve “DECISION:” ekliyorum. B = 0 hiç düşünmeden karar demek.`],
+ [2,`Neden her bütçe için ayrı düşünce üretmek yerine tek düşünceyi kesiyorum?`,[`Sadece daha hızlı olduğu için`,`Karşılaştırma adil olsun: bütün bütçeler aynı düşüncenin parçaları, tek değişken uzunluk`,`Model başka türlü çalışmıyor`],1,`Hız bir artı, ama asıl sebep kontrollü deney: tek değişken düşüncenin uzunluğu. Fizikteki “bir parametreyi değiştir, gerisini sabit tut” mantığı.`],
+ [0,`Karar ölçüsü: Δ = logit(YES) − logit(NO). Softmax'ta iki token aynı paydayı paylaştığı için Δ = ln(p_YES / p_NO). Yani Δ bir log-olasılık oranı.`],
+ [2,`B = 128'de ortalama Δ = −6,42. Bu ne demek?`,[`YES olasılığı %6,42`,`NO, YES'ten yaklaşık 600 kat daha olası`,`Model %64 emin`],1,`e^6,42 ≈ 614. B = 0'da −3,81 → e^3,81 ≈ 45 kat. Yani düşünce uzadıkça NO'nun üstünlüğü 45 kattan 600 kata çıkıyor. Hocaya bu çeviriyi söylemek çok etkili olur.`]
+]},
+{t:`Katman ve not defteri`,m:[
+ [0,`Her token 2048 sayılık bir vektörle temsil ediliyor. Bu vektör 28 katmandan sırayla geçiyor.`],
+ [0,`Her katmanda iki blok var: dikkat (token'lar arası bilgi alışverişi) ve MLP (token'ın kendi içinde dönüşüm). İkisi de sonucunu vektöre ekliyor: h ← h + Dikkat(h) + MLP(h). Buna residual stream deniyor; ortak bir not defteri gibi.`],
+ [0,`Bu toplama yapısı neden önemli? Her katmanın çıkışı aynı “uzayda” kalıyor. Bu sayede son katmanın sözlüğünü ara katmana uygulamak (logit lens) ya da ara katmana doğrusal prob takmak anlamlı oluyor.`],
+ [2,`Hoca “Katman ile düşünme adımı aynı şey mi?” diye sorarsa?`,[`Evet, her katman bir düşünme adımı`,`Hayır: adım yatay eksen (zaman), katman dikey eksen (derinlik); her adımda 28 katman çalışır`,`Katmanlar sadece görüntüyü işler`],1,`Tek cümle: “Adım zaman, katman derinlik.” Sunumdaki ızgara slaytını göster.`],
+ [0,`Benzetme: 28 katlı bir bina. Her düşünme adımında yeni bir token giriş katından girip 28 kat çıkıyor; her katta not defterine bir şey ekleniyor. Logit lens her katta “şu an ne düşünüyorsun?” diye soruyor.`],
+ [2,`28 katmanın hepsi aynı ağırlıkları mı kullanıyor?`,[`Evet, hepsi aynı`,`Hayır: her katmanın kendi ağırlıkları var; ama bir katmandaki bütün token'lar o katmanın aynı ağırlıklarından geçiyor`,`Ağırlıklar token'a göre değişiyor`],1,`WeightWatcher'ın katman başına α vermesinin sebebi bu: her katmanın kendi 7 matrisi (q, k, v, o, gate, up, down) var.`]
+]},
+{t:`Dikkat ve görüntü payı`,m:[
+ [0,`Dikkat: her token kendinden önceki token'lara bakıp ağırlık dağıtıyor; ağırlıkların toplamı 1. Birden çok “baş” (head) var; her biri farklı bir ilişkiyi yakalayabiliyor.`],
+ [0,`Görüntü payı: bir düşünce token'ının dikkatinin 196 görüntü token'ına giden kısmı. Ben başlar ve katmanlar üzerinden ortaladım.`],
+ [2,`Görüntü payı %3 ise model görüntüyü görmüyor mu demektir?`,[`Evet, kesinlikle`,`Hayır: bilgi önceki katmanlarda metin token'larına taşınmış olabilir; dikkat açıklama değildir`,`Sadece son katmana bakmak gerekir`],1,`“Attention is not explanation” tartışması. Doğru cevap: dikkat bir ipucu, sebep olduğunu göstermek için müdahale gerekir. Gözlük deneyi bunu test ediyor.`],
+ [0,`Bir incelik: modellerde “dikkat yutakları” olur; anlamı az olan bazı token'lar (örneğin ilk token) dikkatin büyük kısmını çeker. Bu yüzden mutlak değerden çok, düşünce boyunca değişim bilgilendirici.`],
+ [2,`Hoca “Dizi uzadıkça pay zaten doğal olarak düşer, bu bir artefakt olmasın?” derse?`,[`Haklısınız, sonuç anlamsız`,`Bir kısmı mekanik olabilir; ama düşüş 60 ile 70. token arasında keskin, yavaş bir seyrelme gibi değil. Token sayısına göre normalize edilmiş bir ölçü de ekleyeceğim.`,`Dikkat hiçbir zaman değişmez`],1,`İyi eleştiriyi kabul et, neden tam açıklamadığını söyle, çözümü öner. Bu üçlü her zaman işe yarar.`]
+]},
+{t:`Logit lens ve karar katmanı`,m:[
+ [0,`Son katmandan sonra iki adım var: son normalizasyon ve lm_head (kelime sözlüğü). Logit lens bu iki adımı ara katmanın çıktısına uyguluyor.`],
+ [0,`Ben sadece YES ve NO satırlarını kullanıyorum, her katmanda Δ_ℓ çıkıyor. Karar katmanı: işaretin bir daha değişmediği ilk katman.`],
+ [2,`Katman 18: +2,0 · 19: +0,5 · 20: −1,0 · 21: +0,3 · 22–27: hep negatif. Karar katmanı hangisi?`,[`18`,`20`,`22`],2,`20'de negatife geçiyor ama 21'de tekrar pozitife dönüyor. İşaretin bir daha değişmediği ilk katman 22. Senin verindeki iki örnek tam böyle: 20–21'de sıfır civarı, 22'de dip.`],
+ [0,`Uyarı: orta katmanlar son katmanın “dilini” konuşmaz. Tuned lens her katmana küçük bir dönüşüm öğrenerek bunu düzeltir. Senin “orta katman +5” okuman bu yüzden kanıt değil, ipucu.`],
+ [2,`Orta katman pozitifliğinin artefakt olup olmadığını en basit nasıl test edersin?`,[`Daha büyük bir model kullanarak`,`Aynı eğriyi drone'suz kırpmalarda çizerek: orada da pozitifse artefakt`,`Düşünceyi uzatarak`],1,`Drone'suzlarda da +5 çıkıyorsa bu, “drone var” bilgisi değil, YES token'ının orta katmanlarla başka bir sebepten hizalanması. Sadece drone'lularda pozitifse anlamlı. Bu cevabı hocaya söylersen çok güçlü durur.`]
+]},
+{t:`Doğrusal prob ve AUROC`,m:[
+ [0,`Doğrusal prob: gizli durum h'den etiketi tahmin eden bir lojistik regresyon. Doğrusal olması önemli; çok güçlü bir sınıflandırıcı bilgiyi kendisi “üretebilir”, doğrusal prob ise ancak bilgi kolay okunur hâldeyse başarılı olur.`],
+ [0,`Etiket gerçek etiket (drone var/yok), modelin kararı değil. Böylece “model içeride biliyor ama yanlış söylüyor” durumunu yakalayabiliyorum. StandardScaler ve C = 0,1 düzenlileştirme kullanıyorum.`],
+ [0,`AUROC: rastgele bir pozitif ve bir negatif örnek seçince prob'un pozitife daha yüksek skor verme olasılığı. 0,5 yazı-tura, 1 mükemmel. Eşik seçimine bağlı değil.`],
+ [2,`Bir katmanda prob AUROC'u 0,95 ama modelin kendi doğruluğu %50. Ne düşünürsün?`,[`Prob hatalı`,`Bilgi o katmanda var ama sonraki katmanlar ya da karar aşaması onu kullanmıyor`,`Model rastgele cevap veriyor`],1,`Bu, hipotezinin tam olarak test edeceği şey: “görüyor ama söylemiyor”. Literatürde de benzer bulgu var: “algı körlüğü değil, hakemlik hatası”.`],
+ [0,`Erken çıkış: prob p ≥ 0,9 kadar emin olduğunda düşünmeyi durdurmak. B*'tan önce durabiliyorsak token tasarrufu demek.`]
+]},
+{t:`Aktivasyon yaması`,m:[
+ [0,`Gözlem korelasyon verir; nedensellik için müdahale edip sonucu ölçmek gerekir. Fizikteki kontrollü deney gibi: tek değişkeni değiştir.`],
+ [0,`Temiz: drone'lu kırpma. Bozuk: aynı kırpma, drone silinmiş. İkisi arasındaki tek fark drone.`],
+ [0,`Bozuk görüntüyle çalıştırırken bir katmanda görüntü token'larının durumlarını temiz çalıştırmadakilerle değiştiriyorum. R = (Δ_yama − Δ_bozuk) / (Δ_temiz − Δ_bozuk). Karar temizdekine ne kadar dönerse R o kadar 1'e yakın.`],
+ [2,`Bir katmanda R ≈ 0 çıktı. Yorum?`,[`O katmandaki görüntü token'ları kararı tek başına taşımıyor`,`Model bozuk`,`Drone silinmemiş`],0,`Ya bilgi o katmanda henüz/artık görüntü token'larında değil, ya da karar başka bir yoldan geliyor. Katman katman R eğrisi bilginin nerede taşındığını gösterir.`],
+ [2,`Tuzak: ilk deneyde model drone'lu görüntüde de HAYIR dedi. Yama için bu neden sorun?`,[`Sorun değil`,`Δ_temiz ≈ Δ_bozuk olursa payda küçülür, R anlamsızlaşır`,`Yama sadece RGB'de çalışır`],1,`Çözüm: temiz ile bozuk arasında Δ farkının belirgin olduğu örnekleri seçmek (termal istemle doğru cevap verdiği örnekler gibi). Hoca bunu sorabilir; hazırlıklı ol.`]
+]},
+{t:`Yönlendirme: fren, gözlük, tercüman`,m:[
+ [0,`Yönlendirme: model çalışırken gizli duruma bir vektör eklemek: h ← h + α · ‖h̄‖ · v. Ağırlık değişmiyor, her an geri alınabilir.`],
+ [0,`Fren: v = ort(h_son) − ort(h_orta); düşüncenin sonundaki ve ortasındaki durumların farkı, yani “bitirme” yönü. Tercüman: termal ve renkli çiftlerde görüntü temsillerinin ortalama farkı.`],
+ [0,`Gözlük: dikkat skoruna log α eklemek. exp(s + log α) = α · exp(s); softmax'tan sonra görüntü ağırlıkları α ile çarpılıp yeniden normalize oluyor.`],
+ [2,`α = 2 iken bir düşünce token'ının görüntü payı %3'ten kabaca kaça çıkar?`,[`%6 civarı`,`%30`,`%100`],0,`Yeni pay = 2p / (2p + 1 − p) = 0,06 / 1,03 ≈ %5,8. Gözlük payı ikiye katlıyor ama modeli “sadece görüntüye bak” moduna sokmuyor; nazik bir müdahale.`],
+ [2,`WeightWatcher'daki α ile gözlükteki α aynı şey mi?`,[`Evet`,`Hayır: biri özdeğer kuyruğunun kuvvet yasası üssü, diğeri dikkat çarpanı`],1,`Sunumda karışmasın diye gözlük için “çarpan” kelimesini kullan.`]
+]},
+{t:`WeightWatcher ve rastgele matrisler`,m:[
+ [0,`Bir katmanın ağırlık matrisi W. WᵀW'nin özdeğerleri (W'nin tekil değerlerinin kareleri) bir spektrum oluşturur. Fizikteki enerji seviyeleri histogramı gibi düşün.`],
+ [0,`Eğitilmemiş, rastgele bir matriste özdeğerler Marchenko–Pastur dağılımına uyar ve keskin bir üst sınırı vardır.`],
+ [0,`Eğitim veriden korelasyon öğrendikçe büyük özdeğerler bu sınırın dışına taşar ve kuyruk kuvvet yasasına döner: ρ(λ) ∝ λ^−α. α küçükse kuyruk ağır, yani çok yapı öğrenilmiş.`],
+ [2,`Bir katmanın α'sı 8. Yorum?`,[`Aşırı uyum`,`Spektrum rastgeleye daha yakın: katman görece az eğitilmiş`,`Mükemmel eğitilmiş`],1,`α > 6 “az eğitilmiş”, α < 2 “aşırı uyum riski”. Senin 17–23. katmanların ortalaması 6,99.`],
+ [0,`Sınır: WeightWatcher doğruluk ölçmez, veri görmez, termalden habersizdir. Senin kullanımın: “ince ayar hangi katmanlarda yapılmalı?” sorusuna bağımsız bir ipucu.`]
+]},
+{t:`Sonuçlarımı nasıl anlatırım?`,m:[
+ [0,`Üç bulgun var: (1) 4/4 HAYIR ve düşündükçe Δ daha negatif; (2) logit lens'te orta katman pozitif, 18–22'de dönüş; (3) dikkat %10–13'ten %2–4'e. Bir de bağımsız ipucu: WeightWatcher 17–23'te yüksek α.`],
+ [0,`Formül: bulgu + sayı + sınır. “Düşündükçe Δ −3,8'den −6,4'e iniyor; ama n = 4 ve aynı kayıt.”`],
+ [2,`Hoca “Yani model drone'u görmüyor mu?” derse en iyi cevap hangisi?`,[`Evet, görmüyor`,`Düşüncesinde parlak noktadan bahsediyor ve orta katmanlar “evet”e yakın; yani bir şey algılıyor ama drone olarak tartmıyor. Bunu prob ile doğrulayacağım.`,`Bilmiyorum`],1,`Gözlem + ölçüm + sıradaki test. Hem dürüst hem güçlü.`],
+ [2,`Hoca “Belki model her şeye HAYIR diyor?” derse?`,[`Hayır, öyle değil`,`Haklısınız, sadece drone'lu örnek kullandığım için bunu ayıramıyorum; drone'suz kırpmalarla test edeceğim. Model ikisine de HAYIR dese bile drone'lularda daha az negatifse içeride ayırt eden bir bilgi var demektir.`,`Önemli değil`],1,`Bu senin en büyük açığın; kendin söylersen güven kazanırsın. Δ farkı (ayırt edicilik) fikri de çok iyi bir ek.`],
+ [0,`Son öneri: bilmediğin bir şey sorulursa “Bunu henüz ölçmedim. Şöyle test edebilirim: …” de. Uydurmaktan çok daha güçlü.`]
+]}
+];
+
+/* ---------- VERİ: hoca soruları ---------- */
+const Q=[
+{c:`Kavram`,q:`Düşünme adımı ile katman arasındaki fark ne?`,a:`Düşünme adımı yatay eksen: modelin sırayla ürettiği her yeni token, zaman gibi. Katman dikey eksen: her token'ın vektörünün geçtiği 28 hesaplama bloğu. Her düşünme adımında 28 katmanın hepsi çalışır. Ben ikisini birlikte ölçüyorum: hangi adımda ve hangi katmanda karar oluşuyor.`,k:`Adım zaman, katman derinlik.`,x:`“Katmanlar düşünme adımlarıdır” demek.`},
+{c:`Kavram`,q:`Görüntü nasıl token'a dönüşüyor?`,a:`Kırpma 16 piksellik yamalara bölünüyor, komşu 2×2 yama birleşiyor; her token 32×32 piksellik bir bölge. 448 piksellik kırpma 14×14 = 196 görüntü token'ı ediyor. Her token 2048 boyutlu bir vektör ve soru token'larıyla aynı diziye giriyor.`,k:`448 px → 14×14 = 196 token, her biri 32×32 px.`,x:`“Her piksel bir token” demek.`},
+{c:`Kavram`,q:`Logit nedir? Neden olasılık değil de logit farkı kullanıyorsun?`,a:`Logit, softmax'tan önceki ham skor. YES ve NO aynı softmax paydasını paylaştığı için Δ = ln(p_YES / p_NO), yani bir log-olasılık oranı. Diğer token'lardan bağımsız, sürekli ve işareti kararı veriyor. Örnek: Δ = −6,42, NO'nun YES'ten yaklaşık 600 kat olası olduğu anlamına geliyor.`,k:`Δ bir log-olasılık oranı; −6,4 ≈ 600 kat.`,x:`“Δ bir olasılıktır” demek.`},
+{c:`Kavram`,q:`Residual stream nedir?`,a:`Her katman çıktısını token'ın vektörüne ekliyor: h ← h + Dikkat(h) + MLP(h). Vektör katmanlar boyunca aynı uzayda kalıyor; ortak bir not defteri gibi. Bu sayede ara katmanlardan okuma yapabiliyorum: logit lens ve prob bu yapıya dayanıyor.`,k:`Her katman deftere ekler; o yüzden ara katmanlar okunabilir.`,x:``},
+{c:`Kavram`,q:`Thinking ile Instruct modelin farkı ne?`,a:`Aynı temel model. Thinking sürümü cevaptan önce think etiketleri arasında düşüncesini yazacak şekilde eğitildi; Instruct sürümü doğrudan cevaplıyor. Kıyas, düşünmenin etkisini ayırmak için. Instruct ile kıyası henüz koşmadım.`,k:`Aynı model; biri düşünerek, biri düşünmeden cevaplıyor.`,x:`Instruct sonuçları varmış gibi konuşmak.`},
+{c:`Kavram`,q:`Neden 2B'lik küçük bir model? Büyük model daha iyi olmaz mı?`,a:`Mekanistik analiz her örnek için tüm katmanların gizli durumlarını ve dikkatlerini kaydetmeyi gerektiriyor; bu çok bellek ister. 2B model Kaggle T4'e sığıyor ve 28 katman yönetilebilir. Yöntem modelden bağımsız; ikinci aşamada UHeM'de büyük modelle tekrarlayabilirim. Ayrıca ThermEval büyük VLM'lerin de termalde zorlandığını gösteriyor.`,k:`Analiz bellek ister; yöntem taşınabilir, büyük model 2. aşamada.`,x:``},
+{c:`Kavram`,q:`Dikkat yüksekse model görüntüyü kullanıyor diyebilir miyiz?`,a:`Hayır. Dikkat bilginin nereden okunduğunu gösterir ama kararın sebebini kanıtlamaz. Görüntü bilgisi önceki katmanlarda metin token'larına taşınmış olabilir; ayrıca bazı token'lar anlamsızca dikkat çeker. Bu yüzden dikkati gözlük deneyiyle değiştirip sonucu ölçeceğim.`,k:`Dikkat ipucu; sebep için müdahale.`,x:``},
+{c:`Yöntem`,q:`Logit lens'e ne kadar güveniyorsun?`,a:`Son katmanlara yakın okumalara güveniyorum; karar katmanını bulmak için kullanışlı. Orta katmanlarda kalibre değil, çünkü son katmanın sözlüğünü onlara uyguluyorum. Bu yüzden orta katman bulgusunu doğrusal prob ile doğrulayacağım; tuned lens de bir alternatif.`,k:`Geç katmanlarda iyi, ortada ipucu; prob ile doğrulanacak.`,x:`“Tamamen güveniyorum” demek.`},
+{c:`Yöntem`,q:`Prob neden modelin kararıyla değil, gerçek etiketle eğitiliyor?`,a:`Sorduğum soru “bilgi içeride var mı?”. Modelin kararıyla eğitseydim prob modelin hatalarını taklit ederdi. Gerçek etiketle eğitince, model yanlış dese bile gizli durumda doğru bilgi varsa prob onu yakalar: “biliyor ama söylemiyor”. Prob'un kendisinin öğrenmesini önlemek için doğrusal ve düzenlileştirilmiş (C = 0,1).`,k:`Amaç modeli taklit etmek değil, içeride bilgi var mı bakmak.`,x:``},
+{c:`Yöntem`,q:`AUROC nedir?`,a:`Rastgele bir pozitif ve bir negatif örnek seçtiğimde prob'un pozitife daha yüksek skor verme olasılığı. 0,5 yazı-tura, 1 mükemmel ayrım. Eşik seçimine bağlı değil.`,k:`Pozitifi negatiften doğru sıralama olasılığı.`,x:``},
+{c:`Yöntem`,q:`Aktivasyon yamasında neden drone'u siliyorsun, başka bir görüntü kullanmıyorsun?`,a:`Temiz ve bozuk görüntünün sadece drone'da farklı olması gerekiyor; tek değişken. Başka bir görüntü alsam arka plan, parlaklık ve bulut da değişir; farkın neden kaynaklandığını bilemem. Inpainting bazen iz bırakıyor; bunun için drone'suz kırpmaları ek kontrol olarak kullanıyorum.`,k:`Tek değişken: sadece drone.`,x:``},
+{c:`Yöntem`,q:`Model drone'lu görüntüde de HAYIR diyorsa aktivasyon yaması neyi geri kazanacak?`,a:`Haklı bir nokta. Δ_temiz ve Δ_bozuk birbirine çok yakınsa R'nin paydası küçülür ve R anlamsızlaşır. Bu yüzden yamayı, temiz ile bozuk arasındaki Δ farkının belirgin olduğu örneklerde yapacağım; örneğin termal istemle modelin doğru cevap verdiği kırpmalarda. Her ikisi de negatif olsa bile fark büyükse ölçülebilir.`,k:`Paydası büyük örnekleri seçerim.`,x:`Sorunu görmezden gelmek.`},
+{c:`Yöntem`,q:`Düşünceyi zorla kesmek doğal mı? Kararı bozmaz mı?`,a:`Kesmek modeli alışık olmadığı bir duruma sokabilir; bu bir sınır. Ama bütün bütçeler aynı düşüncenin önekleri, bu yüzden aralarındaki karşılaştırma adil. Literatürde “budget forcing” olarak kullanılıyor. Ayrıca B = 512'ye kadar çıkıp doğal biten düşüncelerle kıyaslayacağım.`,k:`Sınır var, ama karşılaştırma adil.`,x:``},
+{c:`Yöntem`,q:`Gözlük müdahalesi tam olarak ne yapıyor?`,a:`Düşünce üretilirken 17–23. katmanlarda, düşünce token'larının görüntü token'larına verdiği dikkat skoruna softmax'tan önce log α ekliyorum. exp(s + log α) = α · exp(s) olduğu için softmax'tan sonra görüntü ağırlıkları α ile çarpılıp yeniden normalize oluyor. Ağırlıklar ve istem aynı; karar müdahalesiz okunuyor, yani fark sadece değişen düşünceden geliyor.`,k:`Görüntüye giden dikkat α kat, sadece düşünürken.`,x:``},
+{c:`Yöntem`,q:`WeightWatcher'daki α ile gözlükteki α aynı şey mi?`,a:`Hayır. WeightWatcher'daki α, özdeğer dağılımının kuyruğundaki kuvvet yasasının üssü. Gözlükteki α ise dikkat çarpanı. Aynı harf, farklı kavram.`,k:`Biri üs, biri çarpan.`,x:``},
+{c:`Yöntem`,q:`Marchenko–Pastur dağılımı nedir?`,a:`Elemanları bağımsız ve aynı dağılımlı rastgele bir matriste, WᵀW'nin özdeğer yoğunluğu büyük boyut limitinde Marchenko–Pastur dağılımına uyar; sınırları matrisin en-boy oranına ve varyansa bağlı. Eğitilmemiş ağırlıklar böyle görünür. Eğitilmiş katmanlarda büyük özdeğerler bu sınırın dışına taşar ve kuvvet yasası kuyruğu oluşur.`,k:`Rastgele matrisin özdeğer dağılımı; eğitim kuyruğu ağırlaştırır.`,x:``},
+{c:`Yöntem`,q:`α > 6 neden “az eğitilmiş” demek?`,a:`Kuyruk hafif, yani spektrum rastgeleye yakın: katman veriden görece az korelasyon öğrenmiş. Martin ve Mahoney 2–6 aralığını iyi genellemeyle ilişkilendiriyor. Ama büyük dil modellerinde yorumu tartışmalı; bu katmanlar sadece farklı bir işlev görüyor da olabilir. Ben bunu ipucu olarak kullanıyorum.`,k:`Rastgeleye yakın spektrum; ama yorumu tartışmalı.`,x:`“Bu katmanlar bozuk” demek.`},
+{c:`Sonuç`,q:`4 örnekle ne söyleyebilirsin?`,a:`Genelleme yapamam. Söyleyebildiğim üç şey var: boru hattı uçtan uca çalışıyor; dört örneğin dördünde ölçümler aynı yönde; bu da hipotez kurmaya yetiyor. Sıradaki adım doğrulama bölmesinden rastgele 200 civarı kırpma ve drone'suz kontroller.`,k:`Genelleme yok; tutarlı bir ipucu ve hipotez var.`,x:`Sonucu genel bir bulgu gibi sunmak.`},
+{c:`Sonuç`,q:`Belki model her şeye HAYIR diyor; bu bir yanlılık olamaz mı?`,a:`Olabilir ve bu şu anki en büyük açığım: sadece drone'lu örnek kullandığım için bunu ayıramıyorum. Drone'suz kırpmalarla doğruluğa bakacağım. Model ikisine de HAYIR dese bile drone'lularda Δ daha az negatifse içeride ayırt eden bir bilgi var demektir; bunu AUROC ile ölçebilirim.`,k:`Evet, ayıramıyorum; drone'suzlarla ve Δ farkıyla test edeceğim.`,x:`İnkâr etmek.`},
+{c:`Sonuç`,q:`Orta katmanlardaki pozitif Δ gerçekten “drone var” mı demek?`,a:`Kesin değil; logit lens orta katmanlarda kalibre değil. En basit test: aynı eğriyi drone'suz kırpmalarda çizmek. Orada da pozitifse bu bir artefakt; sadece drone'lularda pozitifse anlamlı bir sinyal. Ayrıca doğrusal prob ile o katmanlarda AUROC'a bakacağım.`,k:`Drone'suzlarda da çizip kıyaslarım; prob ile doğrularım.`,x:``},
+{c:`Sonuç`,q:`Dikkat payındaki düşüş dizinin uzamasından kaynaklanmasın?`,a:`Bir kısmı mekanik olabilir: dizi uzadıkça bakılacak metin token'ı artar. Ama düşüş 60 ile 70. token arasında keskin, yavaş bir seyrelme gibi değil. Kesin ayırmak için token sayısına göre normalize edilmiş bir ölçü ekleyeceğim.`,k:`Bir kısmı olabilir; düşüş keskin, normalize ölçü ekleyeceğim.`,x:``},
+{c:`Sonuç`,q:`Neden 128 token'da kestin? Düşünce bitmemiş.`,a:`İlk deneme hızlı bir boru hattı testiydi; T4'te süreyi kısa tuttum. Sıradaki koşularda 512 token'a çıkacağım. Daha uzun düşüncede kararın tekrar düzelip düzelmediğini görmek, B* ve kararsızlık ölçüsü için de gerekli.`,k:`Hızlı test; 512'ye çıkacağım.`,x:``},
+{c:`Sonuç`,q:`WeightWatcher'ın drone ile ne ilgisi var? Termal görüntüden habersiz.`,a:`Doğru; veri kullanmıyor. Rolü bağımsız bir ipucu: kararın “hayır”a döndüğü 18–22. katmanlarla, α'nın yüksek olduğu 17–23. katmanlar örtüşüyor. Bu bir hipotez üretiyor ve ince ayar için aday katmanları gösteriyor; kanıt değil.`,k:`Bağımsız ipucu; kanıt değil, aday katman listesi.`,x:``},
+{c:`Plan`,q:`Bu çalışmanın yeniliği ne?`,a:`Literatür taramamda termal görüntüde, düşünen bir VLM'in düşünce süreci boyunca katman katman mekanistik analizini yapan bir çalışma bulamadım. Bütçe × katman ızgarasında karar ve dikkat ölçümü, müdahaleyle iyileştirme ve WeightWatcher ile hedefli ince ayar bağlantısı birlikte yeni. Uygulama tarafı: termal kamerayla drone tespiti.`,k:`Termal + düşünen VLM + katman katman analiz + müdahale.`,x:`“Kimse yapmamış” diye kesin konuşmak; “bulamadım” de.`},
+{c:`Plan`,q:`Neden doğrudan ince ayar yapıp bitirmiyorsun?`,a:`İnce ayar sonucu iyileştirebilir ama neden başarısız olduğunu söylemez. Mekanistik analiz hangi katmana ve hangi sürece müdahale edileceğini gösteriyor; bu da daha az veri ve parametreyle hedefli düzeltme demek. Ayrıca güvenilirlik ve açıklanabilirlik kazandırıyor.`,k:`Önce neden, sonra hedefli düzeltme.`,x:``},
+{c:`Plan`,q:`Gözlük işe yaramazsa ne yapacaksın?`,a:`O da bir sonuç: dikkat tek başına sebep değil demektir. O zaman bilgi içeride ama karar aşamasında eziliyor hipotezine yönelirim: prob ve aktivasyon yaması ile kararın hangi katmanda bozulduğunu bulurum. Termal istem ve tercüman yönü de alternatifler.`,k:`Olumsuz sonuç da bilgi; prob + yama ile devam.`,x:``},
+{c:`Plan`,q:`Termal istem ne? Neden önemli?`,a:`İstemde görüntünün termal olduğunu ve parlaklığın renk değil ısı olduğunu söylüyorum; modelden kompakt sıcak nokta, ısı deseni ve gürültü olasılığını düşünmesini istiyorum. Modelin renkli fotoğraf alışkanlığını istemle düzeltip düzeltemeyeceğimizi test ediyor. Ayrıca yama için modelin doğru cevap verdiği örnekleri artırabilir.`,k:`“Parlaklık ısıdır” bağlamı; istemle düzelir mi testi.`,x:``},
+{c:`Plan`,q:`Inpainting iz bırakmıyor mu? Model silinen bölgeyi garip bulabilir.`,a:`Evet, bazı kırpmalarda bir iz kalıyor (sunumdaki örneklerden birinde koni şeklinde). Bu yüzden drone'suz kırpmalar artefaktsız bir negatif kontrol olarak duruyor. Gerekirse daha iyi bir inpainting yöntemi deneyebilirim.`,k:`İz var; drone'suz kırpma artefaktsız kontrol.`,x:``}
+];
+const NUMS=[[`196`,`görüntü token'ı (448 px, 14×14, her biri 32×32 px)`],[`28`,`dil modeli katmanı`],[`2048`,`her token'ın vektör boyutu`],[`−3,81 → −6,42`,`ortalama Δ, B = 0 → 128`],[`≈ 45 → ≈ 600 kat`,`NO'nun YES'e üstünlüğü (e^Δ)`],[`4 / 4`,`drone'lu görüntüde yanlış`],[`19–22`,`karar katmanı (B = 128: 20, 22, 19, 22)`],[`8–17`,`logit lens'te Δ pozitif (+3 ile +5,5)`],[`%10–13 → %2–4`,`görüntü payı: token 20–60 → 70 sonrası`],[`5,19 · 6,99 · 5,54`,`ortalama α: 0–16 · 17–23 · 24–27`],[`22,3 · 17,1`,`en yüksek tek matris α: katman 17 · 20`],[`318`,`video (termal + renkli)`],[`292.907`,`etiketli termal drone kutusu`],[`37 px`,`ortanca drone (640 × 512 kare)`],[`160 / 67 / 91`,`video bazında eğitim / doğrulama / test`],[`%98,6`,`drone'un göründüğü kare oranı`],[`0 · 32 · 64 · 128`,`ilk denemedeki bütçeler (planlanan: 512'ye kadar)`],[`17–23 · α = 2, 4`,`gözlük deneyinin katmanları ve çarpanları`]];
+
+/* ---------- durum ---------- */
+const KEY='tvlm-hoca-prova';
+let st={ezber:false,rate:{},ders:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)st=Object.assign(st,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=t=>{const a=Math.abs(t);return (t<0?'−':'')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0')};
+const total=S.reduce((a,s)=>a+s[3],0), short=S.reduce((a,s)=>a+(s[8]?Math.round(s[3]/3):s[3]),0);
+
+/* şerit */
+$('#strip').innerHTML=S.map(s=>`<a href="#s${s[0]}" class="${Q_SLIDES.includes(s[0])?'q':SEC[s[2]]}" title="${s[0]}. ${esc(s[1])}">${s[0]}</a>`).join('');
+
+/* metin */
+$('#slaytlar').innerHTML=S.map(s=>`<article class="sl" id="s${s[0]}"><div class="n" style="background:${Q_SLIDES.includes(s[0])?'#FFD23F':['#A8ADBF','#4C7DFF','#E0457B','#FF6B35'][s[2]]}">${s[0]}</div><div>
+<h3>${esc(s[1])}</h3><div class="meta"><span class="pill">${mmss(s[3])}</span>${s[8]?'<span class="pill cut">kısaltılabilir</span>':''}</div>
+<div class="kw">${esc(s[5])}</div><div class="say">${s[4].map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+<button class="peek" data-peek="${s[0]}">Metni göster</button>
+${s[6]?`<div class="etk">${s[6]}</div>`:''}${s[7]?`<p class="gec">Geçiş: ${esc(s[7])}</p>`:''}</div></article>`).join('');
+const setEz=()=>{document.body.classList.toggle('ezber',st.ezber);$('#ezber').textContent='Ezber modu: '+(st.ezber?'açık':'kapalı');$('#ezber').setAttribute('aria-pressed',st.ezber)};
+$('#ezber').onclick=()=>{st.ezber=!st.ezber;save();setEz()};setEz();
+$('#slaytlar').addEventListener('click',e=>{const b=e.target.closest('[data-peek]');if(!b)return;const a=b.closest('.sl');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Metni gizle':'Metni göster'});
+$('.bar .note').textContent=`Toplam ${mmss(total)} · kısaltılabilirleri hızlı geçersen ~${mmss(short)}. Ezber modunda sadece anahtar kelimeler görünür.`;
+
+/* prova */
+let pi=0,pt0=0,ptimer=null,gt0=0;
+const draw=()=>{const s=S[pi];$('#ovNo').textContent=`Slayt ${s[0]} / 27 · hedef ${mmss(s[3])}`;
+ $('#ovBody').innerHTML=`<h2>${esc(s[1])}</h2>${st.ezber?`<p style="color:#FF8A5C">${esc(s[5])}</p>`:s[4].map(p=>`<p>${esc(p)}</p>`).join('')}${s[6]?`<div class="etk">${s[6]}</div>`:''}${s[7]?`<p class="tq"><i>Geçiş: ${esc(s[7])}</i></p>`:''}`;
+ pt0=Date.now();tick()};
+const tick=()=>{const e=(Date.now()-pt0)/1000,s=S[pi];$('#ovClock').textContent=mmss(e);$('#ovClock').classList.toggle('over',e>s[3]+10);$('#ovTot').textContent='toplam '+mmss((Date.now()-gt0)/1000)+' / '+mmss(total)};
+const openP=()=>{pi=0;gt0=Date.now();$('#ov').classList.add('on');draw();clearInterval(ptimer);ptimer=setInterval(tick,250);$('#ovNext').focus()};
+const closeP=()=>{$('#ov').classList.remove('on');clearInterval(ptimer)};
+$('#prova').onclick=openP;$('#ovX').onclick=closeP;
+$('#ovNext').onclick=()=>{if(pi<S.length-1){pi++;draw()}else closeP()};
+$('#ovPrev').onclick=()=>{if(pi>0){pi--;draw()}};
+
+/* ders */
+let di=0,dpos=0;
+const lessonBtns=()=>{$('#dersler').innerHTML=D.map((d,i)=>{const done=st.ders[i]||0,n=D[i].m.length;return `<button data-d="${i}" aria-pressed="${i===di}"><span>${i+1}. ${esc(d.t)}</span><small>${done>=n?'✓':done?Math.round(done/n*100)+'%':''}</small></button>`}).join('')};
+const bubble=(m,answered)=>{if(m[0]===0)return `<div class="m koc"><span class="who">Koç</span>${esc(m[1])}</div>`;
+ const ops=m[2].map((o,j)=>{let cls='';if(answered!=null){if(j===m[3])cls='ok';else if(j===answered)cls='bad'}return `<button data-o="${j}" class="${cls}" ${answered!=null?'disabled':''}>${esc(o)}</button>`}).join('');
+ return `<div class="m q"><span class="who">Koç soruyor</span>${esc(m[1])}<div class="ops">${ops}</div>${answered!=null?`<div class="fb"><b>${answered===m[3]?'Doğru.':'Tam değil.'}</b> ${esc(m[4])}</div>`:''}</div>${answered!=null?`<div class="m sen"><span class="who">Sen</span>${esc(m[2][answered])}</div>`:''}`};
+let answers={};
+const renderChat=()=>{const L=D[di].m;let h='';for(let i=0;i<=dpos&&i<L.length;i++)h+=bubble(L[i],answers[di+':'+i]);
+ const cur=L[dpos],waiting=cur&&cur[0]===2&&answers[di+':'+dpos]==null,end=dpos>=L.length-1&&!waiting;
+ h+=`<div class="act">${end?(di<D.length-1?`<button class="pri" id="dNext">Sonraki ders: ${esc(D[di+1].t)}</button>`:'<span>Bütün dersler bitti. Şimdi “Hoca soruları”nda kendini dene.</span>'):`<button class="pri" id="dGo" ${waiting?'disabled':''}>Devam</button>`}<button id="dRe">Baştan</button></div>`;
+ $('#chat').innerHTML=h;st.ders[di]=Math.max(st.ders[di]||0,dpos+1);save();lessonBtns();
+ const go=$('#dGo');if(go&&!waiting)go.focus()};
+const openL=i=>{di=i;dpos=0;renderChat()};
+$('#dersler').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openL(+b.dataset.d)});
+$('#chat').addEventListener('click',e=>{
+ const o=e.target.closest('[data-o]');if(o){answers[di+':'+dpos]=+o.dataset.o;renderChat();return}
+ if(e.target.id==='dGo'){dpos++;renderChat();$('#chat').lastElementChild.previousElementSibling?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(e.target.id==='dRe'){D[di].m.forEach((_,i)=>delete answers[di+':'+i]);openL(di)}
+ if(e.target.id==='dNext')openL(di+1)});
+lessonBtns();openL(0);
+$('#dersPrint').innerHTML=D.map((d,i)=>`<h3 style="margin:16pt 0 6pt">${i+1}. ${esc(d.t)}</h3>`+d.m.map(m=>m[0]===0?`<p>${esc(m[1])}</p>`:`<p><b>Soru:</b> ${esc(m[1])}<br><b>Cevap:</b> ${esc(m[2][m[3]])}<br><i>${esc(m[4])}</i></p>`).join('')).join('');
+
+/* sorular */
+const CATS=['Hepsi','Kavram','Yöntem','Sonuç','Plan','Bilemediklerim'];let cat='Hepsi';
+const RATE=[['b','Bildim'],['y','Yarım'],['n','Bilemedim']];
+$('#kat').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+const qcard=(x,i,open)=>`<article class="qc${open?' open':''}" data-i="${i}"><span class="lbl">${esc(x.c)}</span><h3>${esc(x.q)}</h3>
+<button data-t="${i}">${open?'Cevabı gizle':'Önce kendin cevapla, sonra göster'}</button>
+<div class="ans"><span class="lbl">Güçlü cevap</span><p>${esc(x.a)}</p><p class="kisa"><b>Tek cümle:</b> ${esc(x.k)}</p>${x.x?`<p class="kacin"><b>Kaçın:</b> ${esc(x.x)}</p>`:''}
+<div class="rate">${RATE.map(([k,l])=>`<button data-r="${i}:${k}" aria-pressed="${st.rate[i]===k}">${l}</button>`).join('')}</div></div></article>`;
+const opened=new Set();
+const renderQ=()=>{const L=Q.map((x,i)=>[x,i]).filter(([x,i])=>cat==='Hepsi'||(cat==='Bilemediklerim'?st.rate[i]==='n'||st.rate[i]==='y':x.c===cat));
+ $('#qs').innerHTML=L.length?L.map(([x,i])=>qcard(x,i,opened.has(i))).join(''):'<p class="note">Bu filtrede soru yok. Önce birkaç soruyu “Bilemedim” ya da “Yarım” diye işaretle.</p>'};
+$('#kat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;[...$('#kat').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===cat));renderQ()});
+$('#qs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){const i=+t.dataset.t;opened.has(i)?opened.delete(i):opened.add(i);renderQ();return}
+ const r=e.target.closest('[data-r]');if(r){const [i,k]=r.dataset.r.split(':');st.rate[i]=st.rate[i]===k?undefined:k;save();renderQ()}});
+renderQ();
+/* rastgele soru */
+let rqi=0,rqt=null,rq0=0;
+const rqDraw=()=>{const x=Q[rqi];$('#rqKat').textContent=x.c;$('#rqBody').innerHTML=`<h2>${esc(x.q)}</h2><p class="tq">Sesli cevap ver. Süre bitince ya da hazır olunca cevabı aç.</p>`;$('#rqShow').disabled=false;rq0=Date.now();clearInterval(rqt);rqt=setInterval(()=>{const l=60-(Date.now()-rq0)/1000;$('#rqClock').textContent=mmss(Math.max(0,l));$('#rqClock').classList.toggle('over',l<=10);if(l<=0)clearInterval(rqt)},250)};
+const pick=()=>{const pool=Q.map((x,i)=>i).filter(i=>st.rate[i]!=='b');const P=pool.length?pool:Q.map((x,i)=>i);let n=P[Math.floor(Math.random()*P.length)];if(P.length>1&&n===rqi)n=P[(P.indexOf(n)+1)%P.length];rqi=n;rqDraw()};
+$('#rast').onclick=()=>{$('#rq').classList.add('on');pick();$('#rqShow').focus()};
+$('#rqX').onclick=()=>{$('#rq').classList.remove('on');clearInterval(rqt)};
+$('#rqNext').onclick=pick;
+$('#rqShow').onclick=()=>{const x=Q[rqi];clearInterval(rqt);$('#rqShow').disabled=true;$('#rqBody').insertAdjacentHTML('beforeend',`<p>${esc(x.a)}</p><p style="color:#FFD23F"><b>Tek cümle:</b> ${esc(x.k)}</p>${x.x?`<p style="color:#FF8A7A"><b>Kaçın:</b> ${esc(x.x)}</p>`:''}<div class="nav" style="justify-content:flex-start">${RATE.map(([k,l])=>`<button data-rr="${k}">${l}</button>`).join('')}</div>`)};
+$('#rqBody').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;st.rate[rqi]=b.dataset.rr;save();renderQ();pick()});
+
+/* sayılar */
+$('#nums').innerHTML=NUMS.map(([a,b])=>`<div class="num"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+/* sekmeler */
+const V=['metin','ders','sorular','sayilar'];
+const route=()=>{let h=location.hash.slice(1);let v=V.includes(h)?h:(/^s\d+$/.test(h)?'metin':'metin');
+ V.forEach(x=>{$('#'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v));
+ if(/^s\d+$/.test(h)){const t=document.getElementById(h);if(t)t.scrollIntoView({block:'start'})}};
+addEventListener('hashchange',route);route();
+
+/* klavye */
+addEventListener('keydown',e=>{if($('#ov').classList.contains('on')){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();$('#ovNext').click()}if(e.key==='ArrowLeft')$('#ovPrev').click();if(e.key==='Escape')closeP()}
+ else if($('#rq').classList.contains('on')&&e.key==='Escape')$('#rqX').click()});
+}
+</script>
+</body>
+</html>
