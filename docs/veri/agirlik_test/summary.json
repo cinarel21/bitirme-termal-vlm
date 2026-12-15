@@ -1,0 +1,91 @@
+{
+  "split": "test",
+  "n": 178,
+  "n_pos": 91,
+  "prompt": "free",
+  "dtype": "bf16",
+  "conditions": {
+    "base": {
+      "mean_delta_pos": -2.9876373626373627,
+      "mean_delta_neg": -8.62212643678161,
+      "tpr": 0.054945054945054944,
+      "tnr": 1.0,
+      "bal_acc": 0.5274725274725275,
+      "auroc": 0.94928634583807,
+      "best_thr": -5.125,
+      "bal_acc_best_thr": 0.9215611974232664,
+      "n_matrices": 0,
+      "layers": [],
+      "removed_rank_frac": 0.0,
+      "text_nll": 2.8322120893119584,
+      "seconds": 397.0,
+      "think_mean_delta": -8.421875,
+      "think_yes_rate": 0.0,
+      "think_mean_len": 123.0
+    },
+    "frac:17-23:0.1:mlp": {
+      "mean_delta_pos": 2.4835164835164836,
+      "mean_delta_neg": 0.9920977011494253,
+      "tpr": 1.0,
+      "tnr": 0.0,
+      "bal_acc": 0.5,
+      "auroc": 0.9641278261967917,
+      "best_thr": 1.75,
+      "bal_acc_best_thr": 0.9328028293545535,
+      "n_matrices": 21,
+      "layers": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "removed_rank_frac": 0.89990234375,
+      "text_nll": 4.507635513154587,
+      "seconds": 444.9,
+      "auroc_diff_vs_base_ci95": [
+        0.004862953138815238,
+        0.02595838069976006
+      ],
+      "mean_shift_pos": 5.471153846153846,
+      "mean_shift_neg": 9.614224137931034,
+      "think_mean_delta": 1.96875,
+      "think_yes_rate": 0.0,
+      "think_mean_len": 128.0
+    },
+    "frac:17-23:0.1:mlp@-9": {
+      "mean_delta_pos": 0.37225274725274726,
+      "mean_delta_neg": 0.41810344827586204,
+      "tpr": 1.0,
+      "tnr": 0.0,
+      "bal_acc": 0.5,
+      "auroc": 0.3810155361879499,
+      "best_thr": 0.25,
+      "bal_acc_best_thr": 0.5002526209422762,
+      "n_matrices": 21,
+      "layers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "removed_rank_frac": 0.89990234375,
+      "text_nll": 3.52907924840946,
+      "seconds": 348.9,
+      "auroc_diff_vs_base_ci95": [
+        -0.6498800050524189,
+        -0.4901130478716686
+      ],
+      "mean_shift_pos": 3.35989010989011,
+      "mean_shift_neg": 9.040229885057471,
+      "think_mean_delta": 0.234375,
+      "think_yes_rate": 0.0,
+      "think_mean_len": 1.0
+    }
+  }
+}

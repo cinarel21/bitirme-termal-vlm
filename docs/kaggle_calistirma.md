@@ -93,6 +93,44 @@ Aynısını `--prompt thermal` ve RGB manifest'iyle tekrarla.
 
 Çıktının sonunda her koşul için doğruluk, karar verememe oranı, ortalama token ve süre tablosu yazdırılır. Önce `--calib 10 --limit 5` ile dene.
 
+## Adım 7 — Ağırlıkları doğrudan değiştirme (eğitimsiz)
+
+Önce `08_weightwatcher.py` ile `ww_details.csv` üret (GPU gerekmez). Sonra doğrulama kümesinde
+düzenleme taraması, seçilen koşulu test kümesinde doğrulama:
+
+```python
+!pip install -q weightwatcher peft
+!python scripts/08_weightwatcher.py --model {M} --out /kaggle/working/runs/ww
+!python scripts/10_agirlik_duzenleme.py --manifest /kaggle/working/crops/manifest_ir.csv --model {M} \
+    --split val --per-video 1 --ww-csv /kaggle/working/runs/ww/ww_details.csv --device cuda --dtype fp16 \
+    --conditions "base;tail:17-23:6;tail:17-23:6@-9;frac:17-23:0.5;frac:17-23:0.5@-9" \
+    --out /kaggle/working/runs/agirlik_val
+```
+
+Koşul yazımı betiğin başında anlatılıyor. `@-9` aynı düzenlemenin 8–14. katmanlara kaydırılmış kontrolüdür.
+Seçim kuralı: val'de AUROC'u en yüksek 17–23 koşulu; test'te yalnız `base;<seçilen>;<seçilen>@-9`.
+CPU'da da çalışır (bf16, 4 çekirdek: kırpma başına ~1–2 sn).
+
+## Adım 8 — Hedefli LoRA (az veriyle ince ayar)
+
+Aynı parametre bütçesiyle LoRA'yı 17–23'e ve kontrol olarak 8–14'e koy:
+
+```python
+for L in ["17-23", "8-14"]:
+    !python scripts/11_lora_hedefli.py --manifest /kaggle/working/crops/manifest_ir.csv --model {M} \
+        --layers {L} --steps 300 --rank 8 --lr 1e-4 --eval-split val,test --device cuda \
+        --out /kaggle/working/runs/lora_{L.replace('-', '_')}
+```
+
+## Adım 9 — Kıyas çizgisi: yalnız eşik ayarı
+
+Ağırlığa dokunmadan, eşiği val'de seçip test'e bir kez uygula (Adım 7'nin val ve test çıktıları gerekir):
+
+```python
+!python scripts/12_esik_kiyas.py --val /kaggle/working/runs/agirlik_val/per_image.csv \
+    --test /kaggle/working/runs/agirlik_test/per_image.csv --out /kaggle/working/runs/esik_kiyas.json
+```
+
 ## Notlar
 
 - Kaggle oturumu ~12 saatte kapanır. Betikler yarıda kalırsa aynı komutla devam eder, biten örnekleri atlar.

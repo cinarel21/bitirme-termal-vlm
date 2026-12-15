@@ -1,0 +1,176 @@
+{
+ "base": [
+  {
+   "delta_think": -12.625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale, blurry picture. The main thing in the center is a bright, somewhat heart-shaped or rounded object. But wait, the question is about a drone, which is a small multirotor UAV. Do we have any visual evidence of a drone? The image shows a bright spot, but is that a drone? Drones typically have a specific shape, like a small, multirotor structure. But this image is very blurry and lacks clear details. The bright spot might be a light source or something else. Since the image is too blurry to make out a drone",
+   "crop_id": "test_20190925_111757_1_1_ir_00000_pos"
+  },
+  {
+   "delta_think": -5.625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's try to figure out if there's a drone in the image. First, I need to look at the visual evidence. The image is a grayscale photo, probably from a drone's camera or some kind of surveillance. The main thing is the bright, blurry shape in the center. Wait, drones often have a distinct shape, but this is very blurry. Let's think about what a typical drone looks like. A small multirotor UAV usually has a certain structure—like a boxy shape with propellers, but in this image, it's not clear. The bright area might be the drone's light or maybe",
+   "crop_id": "test_20190925_111757_1_10_ir_00000_pos"
+  },
+  {
+   "delta_think": -7.75,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's try to figure out if there's a drone in the image. First, I need to look at the visual evidence. The image is a grayscale photo, probably from a satellite or a remote sensing device. The main elements are a dark area on the left, a bright spot in the middle, and some textured areas on the right. Wait, drones are usually small, multirotor UAVs, so they have a specific shape. But in this image, the bright spot might be something else. Let's check the shape. The bright area is kind of a triangle or a rounded shape? Wait, no, the",
+   "crop_id": "test_20190925_111757_1_2_ir_00000_pos"
+  },
+  {
+   "delta_think": -5.0,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's try to figure out if there's a drone in the image. First, I need to look at the visual evidence. The image is pretty blurry, but let's break it down. The background is dark, maybe night, and there's a faint, blurry shape in the middle. Then there are some buildings in the foreground, which are a bit clearer. Now, drones, especially small multirotor UAVs, are usually small, have a distinct shape with rotors, and might be visible in the sky. But in this image, the main thing is the blurry shape. Wait, the shape in the middle",
+   "crop_id": "test_20190925_111757_1_3_ir_00000_pos"
+  },
+  {
+   "delta_think": -3.625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a drone's camera. The main object is a bright, somewhat irregular shape in the center. Wait, but drones often have a specific shape. Wait, the question is if there's a drone. Let's think: a typical drone (like a quadcopter) has a certain structure. But in this image, the shape is a bit blurry, but maybe it's a drone. Wait, no, maybe it's a cloud or something else. Wait, the image is dark, with a bright spot. Wait, but the problem is to",
+   "crop_id": "test_20190925_111757_1_4_ir_00000_pos"
+  },
+  {
+   "delta_think": -10.125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a satellite or drone camera. The main object is a bright, blurry shape in the center. Now, a drone (small multirotor UAV) typically has a distinct shape—like a boxy body with propellers, or maybe a more angular design. But this image is very blurry, and the shape doesn't match typical drone features. Wait, the shape here is kind of a triangle or a broad, rounded form. But drones are usually more defined. Also, the background is dark, so the bright spot might be a light source or",
+   "crop_id": "test_20190925_111757_1_5_ir_00000_pos"
+  },
+  {
+   "delta_think": -1.25,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but there's a bright, somewhat oval shape in the center that might be a drone. Wait, drones are usually small, multirotor UAVs. The shape here—does it look like a typical drone? Let's check. The image has a dark background, and on the right, there's a structure that looks like a building or maybe a tower. The central bright shape—maybe a drone? But wait, the image is very blurry. Hmm. Wait, the question is if there's a drone. Let's think: drones are small, multirot",
+   "crop_id": "test_20190925_111757_1_6_ir_00000_pos"
+  },
+  {
+   "delta_think": -21.375,
+   "reason_len": 88,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is blurry, but on the right side, there's a structure that looks like a building with windows. The left side is dark. Wait, the question is about a drone. A drone is a small multirotor UAV. In the image, there's no visible drone. The image shows a building or maybe a wall, but no drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_7_ir_00000_pos"
+  }
+ ],
+ "frac:17-23:0.1:mlp": [
+  {
+   "delta_think": 1.875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_1_ir_00000_pos"
+  },
+  {
+   "delta_think": 2.0625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_10_ir_00000_pos"
+  },
+  {
+   "delta_think": 1.75,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_2_ir_00000_pos"
+  },
+  {
+   "delta_think": 2.1875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_3_ir_00000_pos"
+  },
+  {
+   "delta_think": 2.0,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_4_ir_00000_pos"
+  },
+  {
+   "delta_think": 2.125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_5_ir_00000_pos"
+  },
+  {
+   "delta_think": 2.25,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_6_ir_00000_pos"
+  },
+  {
+   "delta_think": 1.5,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "crop_id": "test_20190925_111757_1_7_ir_00000_pos"
+  }
+ ],
+ "frac:17-23:0.1:mlp@-9": [
+  {
+   "delta_think": 0.125,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_1_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.125,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_10_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.25,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_2_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.25,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_3_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.25,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_4_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.25,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_5_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.25,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_6_ir_00000_pos"
+  },
+  {
+   "delta_think": 0.375,
+   "reason_len": 1,
+   "self_decision": null,
+   "text": "",
+   "crop_id": "test_20190925_111757_1_7_ir_00000_pos"
+  }
+ ]
+}

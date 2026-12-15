@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termal VLM · Sunum Provası</title>
+<meta name="claude:search" content="Termal VLM drone tespiti sunumu için prova sayfası: 25 slaytın konuşma metni, ezber anahtar kelimeleri, zamanlı prova, kısa kavram dersleri, hocanın sorabileceği sorular ve sayılar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EC,#0E1222);--alt:light-dark(#EEE6D9,#121729);--ink:light-dark(#121726,#F1ECE4);--soft:light-dark(#4B5163,#A8ADBF);--card:light-dark(#FFFFFF,#171D32);--line:light-dark(#E0D6C6,#2A3150);--hot:light-dark(#B8410E,#FF8A5C);--blue:light-dark(#2F5BD8,#8FAEFF);--chip:light-dark(#F1EADF,#20273F);--yel:light-dark(#FFF1C7,#3A3216);--yeli:light-dark(#6B4E00,#FFD23F);--ok:light-dark(#1F7A4D,#6FD39C);--okb:light-dark(#E2F4EA,#163326);--no:light-dark(#A3261A,#FF8A7A);--nob:light-dark(#FBE5E1,#3A1A1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:700 15px "Nunito Sans",system-ui,sans-serif;color:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 16px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--hot);border-color:var(--hot);color:#fff}
+.hero{background:#0B0F1C;color:#F1ECE4;padding:36px 20px 28px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.hero p{color:#A8ADBF;margin:0 0 22px;max-width:720px}
+.strip{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:6px}
+.strip a{display:block;height:54px;border-radius:6px;text-decoration:none;color:#0B0F1C;font:700 12px/54px "JetBrains Mono";text-align:center}
+.strip a.s0{background:#A8ADBF}.strip a.s1{background:#4C7DFF}.strip a.s2{background:#E0457B}.strip a.s3{background:#FF6B35}.strip a.q{background:#FFD23F}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#A8ADBF}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--soft);font:700 16px "Nunito Sans";padding:10px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=true]{background:var(--ink);color:var(--bg)}
+main{padding:24px 20px 60px}
+.view{display:none}.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.bar .note{color:var(--soft);font-size:15px}
+.sl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:2px solid var(--line)}
+.sl .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px Rubik;color:#0B0F1C}
+.sl h3{font-size:22px;margin:4px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pill{font:700 13px "Nunito Sans";padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--soft)}
+.pill.cut{background:var(--nob);color:var(--no)}
+.say p{margin:0 0 10px;max-width:70ch}
+.kw{display:none;font:700 17px "Nunito Sans";color:var(--hot)}
+.ezber .say{display:none}.ezber .kw{display:block}
+.ezber .sl.open .say{display:block}
+.peek{display:none;margin-top:8px}.ezber .peek{display:inline-flex}
+.etk{background:var(--yel);color:var(--ink);border-radius:12px;padding:10px 14px;margin:8px 0;max-width:70ch}
+.etk b{color:var(--yeli)}
+.gec{color:var(--soft);font-style:italic;margin:6px 0 0}
+/* ders */
+.ders{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}
+.ls{display:flex;flex-direction:column;gap:8px}
+.ls button{text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ls button[aria-pressed=true]{border-color:var(--hot);background:var(--chip)}
+.ls small{color:var(--soft);font-weight:700}
+.chat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:78ch;padding:12px 16px;border-radius:16px;line-height:1.55}
+.m.koc{background:var(--alt);align-self:flex-start;border-top-left-radius:4px}
+.m.sen{background:#2F5BD8;color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.m.q{background:var(--yel);align-self:flex-start;border-top-left-radius:4px}
+.who{display:block;font:800 12px "Nunito Sans";color:var(--soft);margin-bottom:2px}
+.m.sen .who{color:#DCE6FF}
+.ops{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ops button{text-align:left;font-weight:700}
+.ops button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.ops button.bad{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{margin-top:8px}
+.chat .act{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+/* sorular */
+.qs{display:grid;gap:14px}
+.qc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.qc h3{font-size:19px;line-height:1.3;margin:6px 0 10px}
+.qc .ans{display:none;border-top:2px solid var(--line);margin-top:12px;padding-top:12px}
+.qc.open .ans{display:block}
+.qc .ans p{margin:0 0 10px;max-width:72ch}
+.lbl{font:800 13px "Nunito Sans";color:var(--soft);display:block}
+.kisa{background:var(--chip);border-radius:12px;padding:10px 14px}
+.kacin{color:var(--no)}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* sayılar */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.num{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.num b{display:block;font:700 32px/1.1 Rubik;color:var(--hot);margin-bottom:6px}
+.num span{color:var(--soft);font-size:15px}
+.tip{background:var(--alt);border-radius:18px;padding:18px 22px;margin-top:22px}
+.tip h2{font-size:24px;margin-bottom:10px}
+.tip ul{margin:0;padding-left:20px}
+/* prova overlay */
+.ov{position:fixed;inset:0;background:#0B0F1C;color:#F1ECE4;z-index:20;display:none;flex-direction:column;padding:20px}
+.ov.on{display:flex}
+.ov .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ov .clock{font:700 34px "JetBrains Mono"}
+.ov .clock.over{color:#FF8A5C}
+.ov .body{flex:1;overflow:auto;max-width:900px;width:100%;margin:20px auto}
+.ov h2{font-size:clamp(24px,3.4vw,36px);margin:8px 0 18px}
+.ov .body p{font-size:clamp(18px,2.2vw,23px);line-height:1.55;margin:0 0 14px}
+.ov .etk{background:#3A3216;color:#F1ECE4}
+.ov .etk b{color:#FFD23F}
+.ov button{background:#171D32;border-color:#2A3150;color:#F1ECE4}
+.ov button.pri{background:#FF6B35;border-color:#FF6B35;color:#0B0F1C}
+.ov .nav{display:flex;gap:10px;justify-content:center}
+.ov .tq{color:#A8ADBF}
+@media(max-width:760px){.ders{grid-template-columns:minmax(0,1fr)}.ls{flex-direction:row;overflow-x:auto}.ls button{flex:none}.strip a{height:40px;line-height:40px;font-size:0}.sl{grid-template-columns:minmax(0,1fr)}.sl .n{width:40px;height:40px;font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.m{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#111;font-size:12pt}
+ .hero{background:#fff;color:#111;padding:0 0 10pt}.hero p{color:#333}
+ .strip,.legend,nav.tabs,.bar,.rate,.chips,.peek,.ls,.chat .act,.ov,.noprint{display:none!important}
+ .view{display:block!important;break-before:page}
+ #metin{break-before:auto}
+ .say{display:block!important}.kw{display:block!important;font-size:11pt}
+ .qc .ans{display:block!important}
+ .qc,.sl,.m{break-inside:avoid}
+ .ders{display:block}.chat,.qc>button{display:none!important}
+ h2.pr-only{break-after:avoid}
+ .pr-only{display:block!important}
+ .num{break-inside:avoid}
+}
+.pr-only{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>10 dakikalık sunum: metin ve prova</h1>
+    <p>22 slayt + kaynakça · normal hızda yaklaşık 9 dakika 5 saniye. Şeritteki bir slayta dokun, metnine git.</p>
+    <div class="strip" id="strip"></div>
+    <div class="legend"><span><i style="background:#A8ADBF"></i>Açılış ve özet</span><span><i style="background:#4C7DFF"></i>Motivasyon, problem, literatür</span><span><i style="background:#E0457B"></i>Ne buldum</span><span><i style="background:#FF6B35"></i>Düzeltme ve sıradaki</span></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Bölümler"><div class="wrap">
+  <a href="#metin" data-v="metin">Konuşma metni</a>
+  <a href="#ders" data-v="ders">Kavram dersleri</a>
+  <a href="#sorular" data-v="sorular">Hoca soruları</a>
+  <a href="#sayilar" data-v="sayilar">Sayılar ve ipuçları</a>
+</div></nav>
+<main class="wrap">
+  <section class="view" id="metin">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Konuşma metni</h2>
+    <div class="bar">
+      <button id="prova" class="pri">Provaya başla</button>
+      <button id="ezber" aria-pressed="false">Ezber modu: kapalı</button>
+      <span class="note">Ezber modunda sadece anahtar kelimeler görünür; takılırsan “Metni göster”.</span>
+    </div>
+    <div id="slaytlar"></div>
+  </section>
+  <section class="view" id="ders">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Ders sohbeti</h2>
+    <p class="bar note" style="display:block">Koç anlatıyor, arada sana soruyor. Cevabı seçmeden önce bir saniye kendin düşün; hoca da tam bunları sorabilir.</p>
+    <div class="ders">
+      <div class="ls" id="dersler"></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+    <div id="dersPrint" class="pr-only"></div>
+  </section>
+  <section class="view" id="sorular">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Hocanın sorabileceği sorular</h2>
+    <div class="bar">
+      <button id="rast" class="pri">Rastgele soru (60 sn)</button>
+      <div class="chips" id="kat"></div>
+    </div>
+    <div class="qs" id="qs"></div>
+  </section>
+  <section class="view" id="sayilar">
+    <h2 class="pr-only" style="font-size:22pt;margin-bottom:8pt">Sayılar ve ipuçları</h2>
+    <div class="nums" id="nums"></div>
+    <div class="tip">
+      <h2>Bilmediğin bir şey sorulursa</h2>
+      <ul>
+        <li>“Bunu henüz ölçmedim. Şöyle test edebilirim: …” Uydurmaktan çok daha güçlü bir cevap.</li>
+        <li>Her bulguyu üç parçayla söyle: <b>bulgu + sayı + sınır</b>. Örnek: “Düşündükçe “yok”a 45 kattan 610 kata kayıyor; ama bu 4 karelik bir ön deneme.”</li>
+        <li>“Gözlem” ile “sebep”i ayır. Logit lens ve dikkat ipucu verir; sebep için activation patching gibi müdahale gerekir.</li>
+        <li>Hoca bir şeyi düzeltirse savunmaya geçme: “Haklısınız, bunu kontrol olarak ekleyeyim” de ve not al.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Prova">
+  <div class="top">
+    <div><span id="ovNo" class="tq"></span></div>
+    <div class="clock" id="ovClock">0:00</div>
+    <div class="tq" id="ovTot"></div>
+    <button id="ovX">Kapat</button>
+  </div>
+  <div class="body" id="ovBody"></div>
+  <div class="nav"><button id="ovPrev">← Önceki</button><button id="ovNext" class="pri">Sonraki →</button></div>
+</div>
+
+<div class="ov" id="rq" role="dialog" aria-modal="true" aria-label="Rastgele soru">
+  <div class="top"><div class="tq" id="rqKat"></div><div class="clock" id="rqClock">1:00</div><button id="rqX">Kapat</button></div>
+  <div class="body" id="rqBody"></div>
+  <div class="nav"><button id="rqShow">Cevabı göster</button><button id="rqNext" class="pri">Başka soru</button></div>
+</div>
+
+<script>
+{
+/* ---------- VERİ: konuşma metni ---------- */
+const S=[
+[1,`Kapak`,0,18,[`Merhaba, ben Elif Beyza Çınar. Bu projede termal kamera görüntülerinde drone arayan bir yapay zekânın, yani bir Vision Language Model'in, içine bakıyorum. Drone'u neden kaçırıyor? Weights'ini, yani ağırlıklarını değiştirerek bunu düzeltebilir miyiz? Bununla ilgilendim.`],`selam · VLM'in içine bakıyorum · neden kaçırıyor? · weights`,``,``,false],
+[2,`İçindekiler`,0,20,[`Önce neden termal kamerayla çalıştığımı, kullandığım modeli ve veri setini anlatacağım. Sonra problemi ve araştırma sorularımı, ardından bu konuda neler yapıldığını. Sonra modelin içinde ne bulduğumu, en son da weights'i değiştirerek yaptığım düzeltme denemelerini ve sıradaki adımları.`],`termal · model · veri → problem, sorular → literatür → bulgular → düzeltme`,``,``,false],
+[3,`Neden termal kamera?`,1,40,[`Son savaşlarda drone'lar çok gelişti; bu yüzden savunma sanayi drone'ları olabildiğince hızlı tespit etmek istiyor. Bunun için radar, termal kamera ve gündüz kamerası birlikte kullanılıyor. Gündüz kamerası için çok veri ve eğitilmiş model var; ama sadece termal görüntüyle tespit hâlâ çok zor. Termalin avantajı şu: ısıyı gördüğü için gece, siste ya da ağaçların arasında, gündüz kamerasının göremediği yerde drone'u bir ısı noktası olarak görebiliyoruz. Ben bunu drone üzerinden çalıştım, ama yöntem drone'a özgü değil; başka termal görevlerde de kullanılabilir.`],`savunma sanayi · radar + termal + gündüz · gündüzde çok veri · gece, sis, ağaç arası · drone'a özgü değil`,``,``,false],
+[4,`VLM'ler termalde neye göre iyi değil?`,1,39,[`Görsel dil modelleri termalde iyi değil dedim; ama neye göre? Bunu söylemek için bir kaynağa ihtiyacımız var. 2026'da yayımlanan ThermEval çalışması 25 görsel dil modelini termal görüntüde test etti. Testlerden biri insan sayma: termal yol görüntüsünde kaç yaya var? Bir model emin olmayınca sahneye bakmadan hep 11 diyor. Sıcaklık sorularında görüntüye bakmadan 36,8 derece, yani vücut sıcaklığı diyorlar. Ortak sebep: bu modeller çoğunlukla renkli fotoğraflarla eğitildi; termalde görüntü yerine ezbere dayanıyorlar. Drone tespitini ThermEval ölçmüyor; onu ben ölçtüm.`],`neye göre? kaynak lazım · ThermEval · 25 model · insan sayma “11” · 36,8°C · renkli fotoğrafla eğitim · drone'u ben ölçtüm`,`<b>Dikkat:</b> “emin <i>değilken</i> hep 11 diyor”.`,``,false],
+[5,`Qwen3-VL-2B-Thinking`,1,24,[`Kullandığım model Qwen3-VL-2B-Thinking. Alibaba'nın Qwen ekibinin 2025'te yayınladığı açık kaynak bir model; 2 milyar parametresi ve 28 layer'ı var. Adındaki Thinking, cevap vermeden önce düşündüğünü gösteriyor. Bu modeli seçtim çünkü weights'i açık, yani içine bakıp değiştirebiliyorum; küçük olduğu için GPU olmadan da çalışıyor; ve reasoning yapıyor.`],`Qwen3-VL-2B-Thinking · Alibaba, 2025 · 2 milyar · 28 layer · açık · küçük · reasoning`,`<b>Dikkat:</b> “2 milyar” (fazlası değil); seçme sebebi <i>küçük</i> olması.`,``,false],
+[6,`VLM nasıl karar veriyor?`,1,22,[`Model şöyle çalışıyor: görüntü küçük parçalara, token'lara bölünüyor; 28 layer'dan, yani katmandan geçiyor; model önce kendi kendine düşünüyor, buna reasoning diyoruz; sonunda drone var ya da yok diyor. Ben “var” ve “yok” cevaplarının skor farkını ölçüyorum; fark sıfırdan büyükse model “var” diyor.`],`token · 28 layer · reasoning · var / yok · skor farkı > 0 → var`,``,``,false],
+[7,`318 termal drone videosu, üç ayrı küme`,1,29,[`Veri seti Anti-UAV: termal kamerayla çekilmiş 318 drone videosu. Videoları üç kümeye ayırdım. Eğitim videolarından 609 kare LoRA'yı eğitmek için. Validation'da 129 kare var, 67'si drone'lu, 62'si boş: ayarları burada seçiyorum, bir deneme sınavı gibi. Test'te 178 kare: en sonda bir kez ölçüyorum, asıl sınav gibi. Aynı video iki kümede yok; yani model test'te gördüğünü ezberlemiş olamaz.`],`Anti-UAV · 318 video · 609 eğitim · 129 validation (67/62) · 178 test · aynı video iki kümede yok`,`<b>Telaffuz:</b> Anti-UAV = “anti yu-ey-vi”.`,``,false],
+[8,`Model drone'u görüyor ama söylemiyor`,1,22,[`Sorun şu: drone olan 67 termal karede model yalnızca 16'sında drone var dedi; tespit oranı yüzde 24. Düşünürken parlak cismi fark ediyor; ortada parlak, yuvarlak bir şey var diyor. Yani görüyor, ama bunu cevap olarak vermiyor. Kaçırılan her drone bir güvenlik açığı.`],`67 drone'lu karede 16 · %24 · parlak cisim görüyor · güvenlik açığı`,``,``,false],
+[9,`Araştırma soruları`,1,18,[`Araştırma sorularım şunlar. Birincisi: model drone'u görüyor mu, yani içeride drone'lu ve boş kareyi ayırt ediyor mu? İkincisi: görüyorsa, drone bilgisi hangi layer'da bozuluyor ya da kayboluyor? Üçüncüsü: weights'i değiştirerek modele drone'u buldurabilir miyiz?`],`görüyor mu? · hangi layer'da bozuluyor? · weights'i değiştirerek buldurabilir miyiz?`,``,``,false],
+[10,`Bu konuda neler yapıldı?`,1,27,[`Literatürde üç kol var. Interpretability, yani yorumlanabilirlik: modelin her layer'da ne düşündüğünü okumak. Reasoning VLM: 2025'te bu modellerin düşündükçe görüntüye daha az baktığı gösterildi. Weight analysis: veri kullanmadan weights'in kalitesini ölçüp ona göre değiştirmek. Uygulama tarafında, termalde, ThermEval ve IF-Bench modellerin zorlandığını ölçüyor ama içine bakmıyor. Bunları birleştiren, termalde bir çalışma bulamadım.`],`interpretability · reasoning VLM · weight analysis · ThermEval, IF-Bench içine bakmıyor · birleştiren bulamadım`,``,``,false],
+[11,`İçeride ayırt ediyor, threshold yanlış yerde`,2,31,[`İlk soru: görüyor mu? 129 validation karesinde modeli düşündürmeden karara zorladım ve iç skorunu okudum: “var” eksi “yok”. Her nokta bir görüntü; sağa gittikçe model “var”a yakın. Maviler drone'lu, turuncular boş kareler. Maviler açıkça sağda: model ikisini içeride ayırt ediyor, AUROC 0,98; 1 kusursuz demek. Ama mavilerin çoğu sıfır çizgisinin, yani threshold'un solunda. Yani cevap evet, görüyor; sorun karar vermekte.`],`soru 1 · 129 kare · iç skor · AUROC 0,98 · çoğu threshold'un solunda · sorun kararda`,``,``,false],
+[12,`Düşündükçe görüntüden uzaklaşıyor`,2,39,[`İkinci soru: karar nerede bozuluyor? Önce düşünme sürecine baktım. Bunu şimdilik 4 drone'lu kareyle, küçük bir ön denemeyle yaptım. Modeli farklı uzunluklarda düşündürdüm, sonra düşünmeyi kesip karar vermesini istedim. Hiç düşünmeden “yok” cevabını “var”dan 45 kat daha olası görüyor; 128 token düşündükten sonra 610 kat. Bu sırada görüntüye ayırdığı attention, yani dikkati, yüzde 10-13'ten yüzde 2-4'e düşüyor. Kısacası düşünmek hatayı düzeltmiyor, pekiştiriyor. Ama bu sadece 4 kare; genel bir sonuç diyebilmek için aynı ölçümü yüzlerce karede tekrarlayacağım.`],`soru 2 · 4 karelik ön deneme · 45 → 610 kat · dikkat %10–13 → %2–4 · pekiştiriyor · yüzlerce karede tekrar`,``,``,false],
+[13,`Karar hangi layer'da dönüyor?`,2,24,[`Sonra modelin içinde yerine baktım: “yok” cevabı hangi layer'da doğuyor? Logit lens ile her layer'da şu an cevap ne olurdu diye okudum. Modeli 28 katlı bir bina gibi düşünün. 8 ile 17. layer'lar arasında okuma “var” tarafında; 18 ile 22 arasında “yok”a kayıyor. Karar orada değişiyor.`],`logit lens · 28 katlı bina · 8–17 “var” · 18–22 “yok”a kayıyor`,`<b>Dikkat:</b> “18 <i>ile</i> 22 arasında” “yok”a kayıyor.`,``,false],
+[14,`Üç düzeltme yolu`,3,28,[`Logit lens kararın 18-22 civarında döndüğünü gösterdi; model zaten ayırt ediyor, sadece kararı kaydırmak gerekiyor. Bunun için üç yol denedim. Threshold ayarı: weights'e hiç dokunmadan karar çizgisini kaydırmak; bu kıyas çizgim. Pruning: veri kullanmadan küçük bileşenleri atmak. LoRA: küçük bir ek parçayı eğitmek. Pruning ve LoRA'yı hedef bölgeye, 17-23'e, ve kontrol olarak 8-14'e uyguladım.`],`logit lens 18–22 · kararı kaydırmak · threshold (kıyas) · pruning · LoRA · hedef 17–23, kontrol 8–14`,``,``,false],
+[15,`Küçük bileşenleri atınca recall artıyor`,3,19,[`İlk deney: 17-23'teki MLP matrislerinin küçük bileşenlerini attım. Attıkça recall, yani drone'u bulma, artıyor; boş kareye “yok” deme bir noktadan sonra düşüyor. Validation'da en iyisi yüzde 80 atmak. Test'te recall yüzde 5'ten yüzde 95'e çıktı.`],`17–23 MLP · küçük bileşenleri at · recall artıyor · %80 · test %5 → %95`,``,``,false],
+[16,`Yer önemli, ama dil bozuluyor`,3,18,[`Aynı işlemi kontrol olarak 8-14'e yapınca model her kareye “var” diyor; ayırt etme çöküyor. Yani yer önemli. Ama bedeli var: dil kaybı 2,8'den 4,2'ye çıktı ve reasoning sırasında okunur bir metin yazamıyor, sadece boşluk.`],`8–14'te her şeye “var” · yer önemli · NLL 2,8 → 4,2 · reasoning boş`,``,``,false],
+[17,`En basit düzeltme: threshold'u kaydırmak`,3,27,[`Kıyas için en basit düzeltme: weights'e hiç dokunmadan threshold'u sola kaydırmak. Recall yüzde 5'ten yüzde 87'ye çıktı; boş karelerde doğru “yok” yüzde 94. Bedeli de var: 91 drone'dan 12'si hâlâ kaçıyor, 87 boş karenin 5'inde yanlış alarm veriyor. Her weight düzeltmesi bunu geçmeli. Ama threshold modelin dışında; reasoning açıkken model kararı kendi yazıyor.`],`threshold'u sola kaydır · %5 → %87 · boşta %94 · bedel: 12/91 kaçıyor, 5/87 yanlış alarm · modelin dışında`,``,``,false],
+[18,`Neden LoRA? Küçük ve hedefli değişiklik`,3,25,[`Pruning dili bozdu; bu yüzden ikinci deneyde daha küçük ve hedefli bir değişiklik istedim: LoRA. Modelin asıl weights'i donuk kalıyor; yanına modelin binde biri kadar küçük bir ek parça ekleyip sadece onu 609 termal kareyle eğittim. Parçayı istediğim layer'lara koyabiliyorum: bir kez 17-23'e, bir kez kontrol olarak 8-14'e.`],`pruning dili bozdu · LoRA · weights donuk · binde bir · 609 kare · 17–23 / 8–14`,``,``,false],
+[19,`Sürpriz: LoRA layer 8–14'te daha iyi`,3,20,[`Sonuç şaşırttı: 17-23'te recall yüzde 55, 8-14'te yüzde 87; bu fark tesadüf değil. 8-14 threshold ayarı kadar iyi ve dil kaybı hiç artmıyor. Olası açıklama: drone bilgisi 8-17'de oluşuyor; düzeltmeyi bilginin oluştuğu yere koymak daha etkili olabilir.`],`sürpriz · 17–23 %55 · 8–14 %87 · tesadüf değil · dil bozulmuyor · bilginin oluştuğu yer`,``,``,false],
+[20,`Düşünürken de drone diyor mu?`,3,20,[`Ön bir sonuç: reasoning açıkken. Orijinal model 128 token düşündükten sonra 8 drone'un hiçbirinde “var” tarafına geçmiyor. LoRA 8-14 ile 8'in 7'sinde “var” tarafında; boş karelerde yine “yok”. Örnek az ve bu testi yarıda durdurdum; tam test sırada.`],`reasoning açık · ön sonuç · orijinal 0/8 · LoRA 7/8 · boşta yine yok · tam test sırada`,``,``,false],
+[21,`Sıradaki adımlar`,3,19,[`Sırada: activation patching ile drone bilgisinin hangi layer'da kaybolduğunu göstermek; attention steering ile modele görüntüye daha çok baktırmak; LoRA'yı her bloğa üç seed ile koymak; tam reasoning testi; ve renkli görüntü ve daha büyük modelle karşılaştırma.`],`activation patching · attention steering · her blok, 3 seed · tam reasoning · RGB + büyük model`,``,``,false],
+[22,`Dört cümlede`,0,16,[`Özetle: model drone'u içeride görüyor; sorun kararda. Karar 18-22. layer'larda “yok”a dönüyor. Pruning recall'u artırdı ama dili bozdu. Küçük hedefli eğitim, LoRA, 8-14'te dili bozmadan düzeltti. Dinlediğiniz için teşekkürler.`],`görüyor, sorun kararda · 18–22'de “yok” · pruning dili bozdu · LoRA 8–14 · teşekkürler`,``,``,false]
+];
+const Q_SLIDES=[];
+const SEC=['s0','s1','s2','s3'];
+
+/* ---------- VERİ: ders sohbeti ---------- */
+const D=[
+{t:`Logit lens: her layer'ı okumak`,m:[[0,`Model 28 layer'lı bir bina gibi. Her layer'ın çıktısını en sondaki karar katmanına sokup “şu an cevap verse ne derdi?” diye okuyabiliriz. Buna logit lens deniyor.`],[0,`Bizde okuma 8–17. layer'larda “var” tarafında, 18–22. layer'larda “yok”a kayıyor.`],[2,`Logit lens tek başına neyi kanıtlamaz?`,[`Kararın hangi layer'da değiştiğini`,`O layer'ın kararı neden değiştirdiğini`,`Modelin 28 layer'ı olduğunu`],1,`Logit lens gözlemdir, sebep göstermez. Sebep için activation patching gibi bir müdahale gerekir; bu yüzden sıradaki adımda var.`]]},
+{t:`Pruning ve NLL`,m:[[0,`SVD pruning: matrisi önem sırasına dizilmiş parçalara ayırıp küçük parçaları atmak. 17–23'te %80 atınca recall testte %5'ten %95'e çıktı.`],[0,`Bedeli dil: NLL, modelin sıradan 6 İngilizce cümleyi okurken ne kadar şaşırdığı. Düşük iyi. Pruning'de 2,8'den 4,2'ye çıktı; reasoning boş kaldı.`],[2,`LoRA 8–14'te NLL ne oldu?`,[`2,84 · neredeyse aynı`,`4,2 · bozuldu`,`1,5 · iyileşti`],0,`LoRA'da dil korundu: 2,83'e karşı 2,84.`]]},
+{t:`Neden LoRA?`,m:[[0,`Pruning dili bozdu, threshold modelin dışında kalıyor ve reasoning açıkken işe yaramıyor. LoRA ikisinin arasında: asıl weights donuk, yanına küçük bir ek parça (2,2 milyon parametre, binde bir) eğitiliyor.`],[0,`Parça istenen layer'a konabiliyor; çıkarınca model eski hali. 609 termal kare ve 300 adımla GPU olmadan eğitildi.`],[2,`Hangi yerleşim daha iyi çıktı?`,[`17–23 (teşhisin gösterdiği yer)`,`8–14 (kontrol bölgesi)`,`İkisi aynı`],1,`Sürpriz: 8–14 recall %87, 17–23 %55. Olası açıklama: drone bilgisi 8–17'de oluşuyor; düzeltmeyi oraya koymak daha etkili olabilir. Tek seed, tekrar gerekli.`]]}
+];
+
+/* ---------- VERİ: hoca soruları ---------- */
+const Q=[
+{c:`Kavram`,q:`AUROC ne demek, hangi skordan?`,a:`Rastgele bir drone'lu ve bir boş kare seçince modelin drone'luya daha yüksek puan verme olasılığı; 0,5 yazı tura, 1 kusursuz. Skor, modelin karar anındaki iç skoru: “var” ve “yok” logitlerinin farkı. Cevap metninden hesaplanmadı.`,k:`İç skor, metin değil.`,x:`“Doğruluk” ile karıştırmak.`},
+{c:`Yöntem`,q:`Eşiği değiştirsen olmaz mı?`,a:`Kısmen oluyor ve bunu kıyas çizgisi yaptım: validation'da seçilen eşikle testte recall %87, boşta %94. Ama eşik modelin dışında; reasoning açıkken model kararı kendi yazıyor, dışarıdan eşik koyamıyorum. Amacım modelin kendi cevabını düzeltmek.`,k:`Eşik kıyas çizgim; asıl hedef modelin kendi kararı.`,x:``},
+{c:`Yöntem`,q:`Logit lens nedensellik gösterir mi?`,a:`Hayır, gözlem. Tuned lens çalışması logit lensin yanlı olabileceğini de gösteriyor. Nedensel kanıt için sıradaki adım activation patching: o layer'ların aktivasyonunu değiştirip kararın değişip değişmediğine bakmak.`,k:`Gözlem; sebep için activation patching.`,x:`“Kanıtladım” demek.`},
+{c:`Sonuç`,q:`Örneklem yeterli mi?`,a:`Validation 129, test 178 kare; her videodan bir kare, örnekler bağımsız. Farklar için bootstrap güven aralığı var. Ama düşünme süreci ve logit lens bulguları 4 karelik ön denemeden; onları yüzlerce karede tekrarlayacağım.`,k:`Ana deneyler yeterli, ön deneme değil.`,x:``},
+{c:`Sonuç`,q:`LoRA 8–14 ile 17–23 farkı tesadüf mü?`,a:`Değil: test kümesinde eşli bootstrap ile %95 güven aralığı sıfırı içermiyor. 8–14 ile threshold arasında ise fark yok. Ama tek seed; üç seed ile tekrarlayacağım.`,k:`Fark anlamlı, tek seed.`,x:``},
+{c:`Sonuç`,q:`Neden 8–14'teki LoRA daha iyi çıktı?`,a:`Kesin değil. Olası açıklama: logit lense göre drone kanıtı 8–17'de oluşuyor; ek parçayı orada güçlendirmek sinyalin üst layer'lara taşınmasını sağlıyor olabilir. Her 7'li blokta ve üç seed ile tarama yapacağım.`,k:`Bilginin oluştuğu yer; henüz hipotez.`,x:``},
+{c:`Kavram`,q:`ThermEval'deki “11” nedir?`,a:`ThermEval'in insan sayma testi (T3): termal yol görüntüsünde kaç yaya var? InternVL-3 8B emin değilken sahneden bağımsız hep “11” diyor. Neden 11 olduğunu yazarlar açıklamıyor; önemli olan görüntü yerine ezbere dayanması.`,k:`Sahneden bağımsız sabit cevap = ezber.`,x:`“Emindeyken” demek.`},
+{c:`Yöntem`,q:`Test kümesine sızıntı var mı?`,a:`Hayır. Ayrım video düzeyinde: eğitim 160, validation 67, test 91 farklı video. Seçimler yalnız validation'da yapıldı; test bir kez ölçüldü.`,k:`Video düzeyinde ayrım.`,x:``},
+{c:`Plan`,q:`Termal ile RGB'yi birleştirsen?`,a:`Anti-UAV'de her video termal + RGB çifti. Önce sadece RGB ile aynı testi koşup sorunun termale özgü olup olmadığına bakacağım; sonra skorları birleştirmeyi deneyeceğim. Ama ana soru termal: gece ve siste RGB çalışmıyor.`,k:`Karşılaştırma deneyi olarak planlı.`,x:``},
+{c:`Plan`,q:`Neden weights'i değiştirmek?`,a:`Çıkarım sırasında ek maliyet getirmiyor ve hangi layer'ın neyi taşıdığını neden–sonuç olarak gösteriyor: değiştirince ne bozuluyorsa o layer onu taşıyor.`,k:`Ucuz ve açıklayıcı.`,x:``},
+{c:`Yöntem`,q:`Bilmediğin bir şey sorulursa?`,a:`“Bunu henüz ölçmedim; şöyle test edebilirim: …” de. Uydurmaktan çok daha güçlü bir cevap.`,k:`Ölçmedim, şöyle test ederim.`,x:`Uydurmak.`}
+];
+const NUMS=[[`2 milyar · 28`,`parametre · dil modeli layer'ı (Qwen3-VL-2B-Thinking)`],[`318 video`,`Anti-UAV, termal + RGB çiftleri`],[`609 · 129 · 178`,`kare: LoRA eğitimi · validation (67 drone'lu / 62 boş) · test`],[`16 / 67 = %24`,`validation tespit oranı`],[`AUROC 0,98`,`içeride ayırt etme (validation)`],[`45 → 610 kat`,`“yok”un “var”a üstünlüğü, 0 → 128 token (4 karelik ön deneme)`],[`%10–13 → %2–4`,`görüntüye giden dikkat: token 20–60 → 70 sonrası`],[`8–17 / 18–22`,`logit lens: “var” tarafı / “yok”a kayış`],[`%5 → %95`,`pruning %80 (17–23), test recall`],[`2,8 → 4,2`,`pruning sonrası NLL`],[`%5 → %87 · %94`,`threshold: recall · boşta “yok”`],[`%55 · %87`,`LoRA recall: 17–23 · 8–14 (test)`],[`2,83 → 2,84`,`LoRA 8–14 sonrası NLL`],[`2,2 milyon`,`LoRA parametresi (≈ binde bir) · 300 adım`],[`0/8 → 7/8`,`reasoning açık, “var” tarafı: orijinal → LoRA 8–14 (ön sonuç)`]];
+
+/* ---------- durum ---------- */
+const KEY='termal-vlm-prova-v2';
+let st={ezber:false,rate:{},ders:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)st=Object.assign(st,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=t=>{const a=Math.abs(t);return (t<0?'−':'')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0')};
+const total=S.reduce((a,s)=>a+s[3],0), short=S.reduce((a,s)=>a+(s[8]?Math.round(s[3]/3):s[3]),0);
+
+/* şerit */
+$('#strip').innerHTML=S.map(s=>`<a href="#s${s[0]}" class="${Q_SLIDES.includes(s[0])?'q':SEC[s[2]]}" title="${s[0]}. ${esc(s[1])}">${s[0]}</a>`).join('');
+
+/* metin */
+$('#slaytlar').innerHTML=S.map(s=>`<article class="sl" id="s${s[0]}"><div class="n" style="background:${Q_SLIDES.includes(s[0])?'#FFD23F':['#A8ADBF','#4C7DFF','#E0457B','#FF6B35'][s[2]]}">${s[0]}</div><div>
+<h3>${esc(s[1])}</h3><div class="meta"><span class="pill">${mmss(s[3])}</span>${s[8]?'<span class="pill cut">kısaltılabilir</span>':''}</div>
+<div class="kw">${esc(s[5])}</div><div class="say">${s[4].map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+<button class="peek" data-peek="${s[0]}">Metni göster</button>
+${s[6]?`<div class="etk">${s[6]}</div>`:''}${s[7]?`<p class="gec">Geçiş: ${esc(s[7])}</p>`:''}</div></article>`).join('');
+const setEz=()=>{document.body.classList.toggle('ezber',st.ezber);$('#ezber').textContent='Ezber modu: '+(st.ezber?'açık':'kapalı');$('#ezber').setAttribute('aria-pressed',st.ezber)};
+$('#ezber').onclick=()=>{st.ezber=!st.ezber;save();setEz()};setEz();
+$('#slaytlar').addEventListener('click',e=>{const b=e.target.closest('[data-peek]');if(!b)return;const a=b.closest('.sl');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Metni gizle':'Metni göster'});
+$('.bar .note').textContent=`Toplam konuşma ${mmss(total)}. Ezber modunda sadece anahtar kelimeler görünür.`;
+
+/* prova */
+let pi=0,pt0=0,ptimer=null,gt0=0;
+const draw=()=>{const s=S[pi];$('#ovNo').textContent=`Slayt ${s[0]} / ${S.length} · hedef ${mmss(s[3])}`;
+ $('#ovBody').innerHTML=`<h2>${esc(s[1])}</h2>${st.ezber?`<p style="color:#FF8A5C">${esc(s[5])}</p>`:s[4].map(p=>`<p>${esc(p)}</p>`).join('')}${s[6]?`<div class="etk">${s[6]}</div>`:''}${s[7]?`<p class="tq"><i>Geçiş: ${esc(s[7])}</i></p>`:''}`;
+ pt0=Date.now();tick()};
+const tick=()=>{const e=(Date.now()-pt0)/1000,s=S[pi];$('#ovClock').textContent=mmss(e);$('#ovClock').classList.toggle('over',e>s[3]+10);$('#ovTot').textContent='toplam '+mmss((Date.now()-gt0)/1000)+' / '+mmss(total)};
+const openP=()=>{pi=0;gt0=Date.now();$('#ov').classList.add('on');draw();clearInterval(ptimer);ptimer=setInterval(tick,250);$('#ovNext').focus()};
+const closeP=()=>{$('#ov').classList.remove('on');clearInterval(ptimer)};
+$('#prova').onclick=openP;$('#ovX').onclick=closeP;
+$('#ovNext').onclick=()=>{if(pi<S.length-1){pi++;draw()}else closeP()};
+$('#ovPrev').onclick=()=>{if(pi>0){pi--;draw()}};
+
+/* ders */
+let di=0,dpos=0;
+const lessonBtns=()=>{$('#dersler').innerHTML=D.map((d,i)=>{const done=st.ders[i]||0,n=D[i].m.length;return `<button data-d="${i}" aria-pressed="${i===di}"><span>${i+1}. ${esc(d.t)}</span><small>${done>=n?'✓':done?Math.round(done/n*100)+'%':''}</small></button>`}).join('')};
+const bubble=(m,answered)=>{if(m[0]===0)return `<div class="m koc"><span class="who">Koç</span>${esc(m[1])}</div>`;
+ const ops=m[2].map((o,j)=>{let cls='';if(answered!=null){if(j===m[3])cls='ok';else if(j===answered)cls='bad'}return `<button data-o="${j}" class="${cls}" ${answered!=null?'disabled':''}>${esc(o)}</button>`}).join('');
+ return `<div class="m q"><span class="who">Koç soruyor</span>${esc(m[1])}<div class="ops">${ops}</div>${answered!=null?`<div class="fb"><b>${answered===m[3]?'Doğru.':'Tam değil.'}</b> ${esc(m[4])}</div>`:''}</div>${answered!=null?`<div class="m sen"><span class="who">Sen</span>${esc(m[2][answered])}</div>`:''}`};
+let answers={};
+const renderChat=()=>{const L=D[di].m;let h='';for(let i=0;i<=dpos&&i<L.length;i++)h+=bubble(L[i],answers[di+':'+i]);
+ const cur=L[dpos],waiting=cur&&cur[0]===2&&answers[di+':'+dpos]==null,end=dpos>=L.length-1&&!waiting;
+ h+=`<div class="act">${end?(di<D.length-1?`<button class="pri" id="dNext">Sonraki ders: ${esc(D[di+1].t)}</button>`:'<span>Bütün dersler bitti. Şimdi “Hoca soruları”nda kendini dene.</span>'):`<button class="pri" id="dGo" ${waiting?'disabled':''}>Devam</button>`}<button id="dRe">Baştan</button></div>`;
+ $('#chat').innerHTML=h;st.ders[di]=Math.max(st.ders[di]||0,dpos+1);save();lessonBtns();
+ const go=$('#dGo');if(go&&!waiting)go.focus()};
+const openL=i=>{di=i;dpos=0;renderChat()};
+$('#dersler').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)openL(+b.dataset.d)});
+$('#chat').addEventListener('click',e=>{
+ const o=e.target.closest('[data-o]');if(o){answers[di+':'+dpos]=+o.dataset.o;renderChat();return}
+ if(e.target.id==='dGo'){dpos++;renderChat();$('#chat').lastElementChild.previousElementSibling?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(e.target.id==='dRe'){D[di].m.forEach((_,i)=>delete answers[di+':'+i]);openL(di)}
+ if(e.target.id==='dNext')openL(di+1)});
+lessonBtns();openL(0);
+$('#dersPrint').innerHTML=D.map((d,i)=>`<h3 style="margin:16pt 0 6pt">${i+1}. ${esc(d.t)}</h3>`+d.m.map(m=>m[0]===0?`<p>${esc(m[1])}</p>`:`<p><b>Soru:</b> ${esc(m[1])}<br><b>Cevap:</b> ${esc(m[2][m[3]])}<br><i>${esc(m[4])}</i></p>`).join('')).join('');
+
+/* sorular */
+const CATS=['Hepsi','Kavram','Yöntem','Sonuç','Plan','Bilemediklerim'];let cat='Hepsi';
+const RATE=[['b','Bildim'],['y','Yarım'],['n','Bilemedim']];
+$('#kat').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+const qcard=(x,i,open)=>`<article class="qc${open?' open':''}" data-i="${i}"><span class="lbl">${esc(x.c)}</span><h3>${esc(x.q)}</h3>
+<button data-t="${i}">${open?'Cevabı gizle':'Önce kendin cevapla, sonra göster'}</button>
+<div class="ans"><span class="lbl">Güçlü cevap</span><p>${esc(x.a)}</p><p class="kisa"><b>Tek cümle:</b> ${esc(x.k)}</p>${x.x?`<p class="kacin"><b>Kaçın:</b> ${esc(x.x)}</p>`:''}
+<div class="rate">${RATE.map(([k,l])=>`<button data-r="${i}:${k}" aria-pressed="${st.rate[i]===k}">${l}</button>`).join('')}</div></div></article>`;
+const opened=new Set();
+const renderQ=()=>{const L=Q.map((x,i)=>[x,i]).filter(([x,i])=>cat==='Hepsi'||(cat==='Bilemediklerim'?st.rate[i]==='n'||st.rate[i]==='y':x.c===cat));
+ $('#qs').innerHTML=L.length?L.map(([x,i])=>qcard(x,i,opened.has(i))).join(''):'<p class="note">Bu filtrede soru yok. Önce birkaç soruyu “Bilemedim” ya da “Yarım” diye işaretle.</p>'};
+$('#kat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;[...$('#kat').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===cat));renderQ()});
+$('#qs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){const i=+t.dataset.t;opened.has(i)?opened.delete(i):opened.add(i);renderQ();return}
+ const r=e.target.closest('[data-r]');if(r){const [i,k]=r.dataset.r.split(':');st.rate[i]=st.rate[i]===k?undefined:k;save();renderQ()}});
+renderQ();
+/* rastgele soru */
+let rqi=0,rqt=null,rq0=0;
+const rqDraw=()=>{const x=Q[rqi];$('#rqKat').textContent=x.c;$('#rqBody').innerHTML=`<h2>${esc(x.q)}</h2><p class="tq">Sesli cevap ver. Süre bitince ya da hazır olunca cevabı aç.</p>`;$('#rqShow').disabled=false;rq0=Date.now();clearInterval(rqt);rqt=setInterval(()=>{const l=60-(Date.now()-rq0)/1000;$('#rqClock').textContent=mmss(Math.max(0,l));$('#rqClock').classList.toggle('over',l<=10);if(l<=0)clearInterval(rqt)},250)};
+const pick=()=>{const pool=Q.map((x,i)=>i).filter(i=>st.rate[i]!=='b');const P=pool.length?pool:Q.map((x,i)=>i);let n=P[Math.floor(Math.random()*P.length)];if(P.length>1&&n===rqi)n=P[(P.indexOf(n)+1)%P.length];rqi=n;rqDraw()};
+$('#rast').onclick=()=>{$('#rq').classList.add('on');pick();$('#rqShow').focus()};
+$('#rqX').onclick=()=>{$('#rq').classList.remove('on');clearInterval(rqt)};
+$('#rqNext').onclick=pick;
+$('#rqShow').onclick=()=>{const x=Q[rqi];clearInterval(rqt);$('#rqShow').disabled=true;$('#rqBody').insertAdjacentHTML('beforeend',`<p>${esc(x.a)}</p><p style="color:#FFD23F"><b>Tek cümle:</b> ${esc(x.k)}</p>${x.x?`<p style="color:#FF8A7A"><b>Kaçın:</b> ${esc(x.x)}</p>`:''}<div class="nav" style="justify-content:flex-start">${RATE.map(([k,l])=>`<button data-rr="${k}">${l}</button>`).join('')}</div>`)};
+$('#rqBody').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;st.rate[rqi]=b.dataset.rr;save();renderQ();pick()});
+
+/* sayılar */
+$('#nums').innerHTML=NUMS.map(([a,b])=>`<div class="num"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+/* sekmeler */
+const V=['metin','ders','sorular','sayilar'];
+const route=()=>{let h=location.hash.slice(1);let v=V.includes(h)?h:(/^s\d+$/.test(h)?'metin':'metin');
+ V.forEach(x=>{$('#'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v));
+ if(/^s\d+$/.test(h)){const t=document.getElementById(h);if(t)t.scrollIntoView({block:'start'})}};
+addEventListener('hashchange',route);route();
+
+/* klavye */
+addEventListener('keydown',e=>{if($('#ov').classList.contains('on')){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();$('#ovNext').click()}if(e.key==='ArrowLeft')$('#ovPrev').click();if(e.key==='Escape')closeP()}
+ else if($('#rq').classList.contains('on')&&e.key==='Escape')$('#rqX').click()});
+}
+</script>
+</body>
+</html>

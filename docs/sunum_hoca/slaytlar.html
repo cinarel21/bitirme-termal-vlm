@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Termal VLM · 10 dakikalık sunum</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--paper:#F6F2EC;--ink:#121726;--soft:#4B5163;--card:#fff;--line:#E0D6C6;--hot:#B8410E;--blue:#2F5BD8;--night:#0B0F1C;--nink:#F1ECE4;--nsoft:#A8ADBF;--y:#FFD23F;--o:#FF6B35;--m:#E0457B;--p:#8E3BB8;--b:#4C7DFF}
+*{box-sizing:border-box;margin:0}
+html,body{background:#555}
+body{font:400 34px/1.42 "Nunito Sans",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);padding:92px 120px 120px;display:flex;flex-direction:column;break-after:page;page-break-after:always}
+.s::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--b),var(--p),var(--m),var(--o),var(--y))}
+.s.dark{background:var(--night);color:var(--nink)}
+.sec{font:700 26px/1 "Nunito Sans";color:var(--soft);display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec i{width:14px;height:14px;border-radius:50%;background:var(--o);display:block}
+.dark .sec{color:var(--nsoft)}
+h1{font:700 64px/1.08 Rubik,sans-serif;letter-spacing:-.5px;max-width:1600px;margin-bottom:40px}
+h2{font:600 40px/1.15 Rubik,sans-serif}
+h3{font:600 32px/1.15 Rubik,sans-serif}
+.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font:600 22px "Nunito Sans";color:#8A8F9E}
+.dark .foot{color:#6E7488}
+.soft{color:var(--soft)}.dark .soft{color:var(--nsoft)}
+.mono{font-family:"JetBrains Mono",monospace}
+.hot{color:var(--hot)}.dark .hot{color:var(--o)}
+.blue{color:var(--blue)}
+b{font-weight:800}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px 34px}
+.dark .card{background:#151B2E;border-color:#2A3150}
+.nn{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:auto}
+.nn>div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 32px;font-size:28px;line-height:1.4}
+.nn h3{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:30px}
+.nn h3::before{content:"";width:20px;height:20px;border-radius:50%;flex:none}
+.nn .ok h3::before{background:var(--blue)}
+.nn .no h3::before{background:var(--hot)}
+.chip{display:inline-flex;align-items:center;gap:12px;background:var(--y);color:#121726;font:800 30px/1 "Nunito Sans";padding:14px 26px;border-radius:999px;align-self:flex-start;margin-bottom:28px}
+.tag{display:inline-block;font:700 22px/1 "Nunito Sans";padding:10px 16px;border-radius:999px;background:#EAE3D8;color:var(--ink)}
+.tag.done{background:#DCE6FF;color:#1E3F9E}
+.tag.todo{background:#FBE3D6;color:#8A2F08}
+.small{font-size:26px;line-height:1.4}
+.lg .small,.lg.small,.lg p{font-size:31px;line-height:1.38}
+.xs{font-size:22px;line-height:1.35}
+.fig{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center}
+.fig img{display:block;max-width:100%;max-height:100%}
+ul.b{list-style:none;padding:0;display:flex;flex-direction:column;gap:22px}
+ul.b li{position:relative;padding-left:42px}
+ul.b li::before{content:"";position:absolute;left:4px;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--o)}
+.big{font:700 96px/1 Rubik;letter-spacing:-1px}
+.quote{border-left:8px solid var(--o);padding:6px 0 6px 30px;font-style:italic}
+.opt{display:flex;align-items:center;gap:28px;background:#151B2E;border:2px solid #2A3150;border-radius:24px;padding:30px 36px;font:600 40px/1.2 "Nunito Sans"}
+.opt span{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 40px Rubik;color:#0B0F1C;background:var(--y)}
+.tile{position:relative;border-radius:22px;overflow:hidden}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .lab{position:absolute;left:20px;top:16px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 40px Rubik;background:var(--y);color:#0B0F1C}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 24px;font-size:26px;line-height:1.3;flex:1}
+.flow .st h3{font-size:28px;margin-bottom:8px}
+.flow .ar{flex:none;width:56px;display:grid;place-items:center;color:var(--o);font:700 44px Rubik}
+.tok{display:flex;flex-wrap:wrap;gap:10px}
+.tok span{font:500 26px/1 "JetBrains Mono";padding:14px 14px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+.tok .im{background:#1D2440;color:#fff;border-color:#1D2440}
+.tok .th{background:#FFF3D6;border-color:#F2D58A}
+.tok .ctl{background:#EDE3FA;border-color:#CDB6F0;color:#4B1F7A}
+.tok .ans{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}
+.eq{font:500 36px/1.3 "JetBrains Mono";background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 28px}
+table.t{border-collapse:collapse;width:100%;font-size:27px;line-height:1.3}
+table.t th{text-align:left;font:700 22px "Nunito Sans";color:var(--soft);padding:0 18px 14px;border-bottom:2px solid var(--line)}
+table.t td{padding:16px 18px;border-bottom:2px solid var(--line);vertical-align:middle}
+table.t tr.grp td{font:700 24px Rubik;color:var(--hot);padding-top:22px;border-bottom:0;padding-bottom:4px}
+.lay{display:grid;grid-template-columns:330px repeat(28,1fr);gap:5px;align-items:center;font-size:24px}
+.lay .c{height:64px;border-radius:6px;background:#E7DFD2}
+.lay .c.h{background:var(--o)}
+.lay .c.h2{background:var(--m)}
+.lay .c.h3{background:var(--p)}
+.lay .c.l{background:#E9B9CF}
+.lay .n{font:600 18px "JetBrains Mono";text-align:center;color:var(--soft)}
+.lay .lbl{font:700 28px/1.2 "Nunito Sans";padding-right:16px}
+.step{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;padding:22px 0;border-bottom:2px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .w{font:700 30px Rubik;color:var(--hot)}
+</style>
+</head>
+<style>
+h1{font-size:72px;margin-bottom:44px}
+.lead{font-size:40px;line-height:1.38}
+.mid{font-size:34px;line-height:1.38}
+.stp{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:34px 36px}
+.stp .no{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px Rubik;background:var(--o);color:#fff}
+.stp h2{font-size:42px}
+.stp p{font-size:32px;line-height:1.35;color:var(--soft)}
+.dark .opt{font-size:40px}
+.bars{display:flex;align-items:flex-end;gap:60px;height:560px;padding:0 20px;border-bottom:4px solid var(--ink)}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .v{font:700 54px Rubik;color:var(--hot);margin-bottom:12px}
+.bars .b{width:100%;background:var(--o);border-radius:14px 14px 0 0}
+.bl{display:flex;gap:60px;padding:16px 20px 0}
+.bl div{flex:1;text-align:center;font-size:30px;color:var(--soft)}
+.gauge{height:110px;border-radius:20px;background:#E7DFD2;overflow:hidden;position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--b);border-radius:20px 0 0 20px}
+.note{font-size:26px;color:var(--soft)}
+</style>
+<body>
+
+<!-- 1 KAPAK -->
+<section class="s dark">
+  <div class="row grow" style="align-items:center;gap:80px">
+    <div class="col" style="flex:1.25;gap:0">
+      <div class="sec"><i></i>FIZ4901E Bitirme 1 · 15 Aralık 2026</div>
+      <h1 style="font-size:90px;margin-bottom:40px">Düşünen yapay zekâ termal görüntüde drone'u neden kaçırıyor?</h1>
+      <p class="soft" style="font-size:28px;max-width:1050px;margin-bottom:56px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</p>
+      <p style="font:700 40px Rubik">Elif Beyza Çınar</p>
+      <p class="soft" style="font-size:28px">Danışman: Prof. Dr. Emre Onur Kahya · İTÜ Fizik Mühendisliği</p>
+    </div>
+    <div style="flex:.75">
+      <div class="tile" style="width:600px;height:600px;margin-left:auto;box-shadow:0 0 0 6px #1A2036"><img src="img/r1_poz_kutusuz.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 OYUN -->
+<section class="s dark">
+  <span class="chip">SİZCE?</span>
+  <h1 style="margin-bottom:46px">Bu üç termal kareden hangisinde drone var?</h1>
+  <div class="row grow" style="gap:48px;justify-content:center">
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_neg.png" alt=""><div class="lab">A</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div></div>
+    <div class="tile" style="width:540px;height:540px"><img src="img/r1_sil.png" alt=""><div class="lab">C</div></div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>2 / 13</span></div>
+</section>
+
+<!-- 3 CEVAP -->
+<section class="s dark">
+  <h1>Cevap B. Biz hemen gördük, yapay zekâ görmedi.</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div class="tile" style="width:580px;height:580px;flex:none"><img src="img/r1_poz_kutusuz.png" alt=""><div class="lab">B</div>
+      <div style="position:absolute;left:50%;top:50%;width:200px;height:156px;transform:translate(-50%,-58%);border:6px solid var(--y);border-radius:50%"></div></div>
+    <div class="col" style="flex:1;gap:36px">
+      <div class="row" style="gap:60px;align-items:flex-end">
+        <div><div class="soft mid">Cevabı</div><div class="big" style="color:var(--o);font-size:120px">HAYIR</div></div>
+        <div><div class="soft mid">4 resimde</div><div class="big" style="font-size:120px">4 / 4</div></div>
+      </div>
+      <div class="quote" style="font-size:36px">“Ortada parlak, bulanık bir şekil var… ama drone'lar böyle görünmez.”</div>
+      <p class="lead"><b>Parlak noktayı gördü ama “drone” demedi.</b> Neden?</p>
+    </div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>3 / 13</span></div>
+</section>
+
+<!-- 4 NASIL DÜŞÜNÜYOR -->
+<section class="s">
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Model cevap vermeden önce kendi kendine yazıyor</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>Resmi parçalara böler</h2>
+      <div class="tile" style="height:300px;position:relative"><img src="img/r1_poz_kutusuz.png" alt=""><svg viewBox="0 0 14 14" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M1 0V14M2 0V14M3 0V14M4 0V14M5 0V14M6 0V14M7 0V14M8 0V14M9 0V14M10 0V14M11 0V14M12 0V14M13 0V14M0 1H14M0 2H14M0 3H14M0 4H14M0 5H14M0 6H14M0 7H14M0 8H14M0 9H14M0 10H14M0 11H14M0 12H14M0 13H14" stroke="#FFD23F" stroke-width=".05" opacity=".7"/></svg></div>
+      <p>196 küçük kare. Her kare onun için bir “kelime”.</p></div>
+    <div class="stp"><div class="no">2</div><h2>Düşünür</h2>
+      <p class="mono" style="font-size:25px;line-height:1.5;color:var(--ink);background:#FFF3D6;border-radius:16px;padding:20px">So, let's look at the image. The main thing is the bright, blurry shape in the center. Wait…</p>
+      <p>Yazdığı her kelime bir <b style="color:var(--ink)">düşünme adımı</b>.</p></div>
+    <div class="stp"><div class="no">3</div><h2>Karar verir</h2>
+      <div class="col" style="gap:16px;margin:10px 0"><div class="opt" style="background:#DCE6FF;border-color:#B9CCF7;color:#1E3F9E;font-size:36px">EVET: drone var</div><div class="opt" style="background:#FBE3D6;border-color:#F2C2A8;color:#8A2F08;font-size:36px">HAYIR: drone yok</div></div>
+      <p>Ben hem ne yazdığına hem de içinde ne olduğuna bakıyorum.</p></div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>4 / 13</span></div>
+</section>
+
+<!-- 5 KATMAN -->
+<section class="s">
+  <div class="sec"><i></i>Önce: bu yapay zekâ nasıl çalışıyor?</div>
+  <h1>Katman: modelin içi 28 katlı bir bina gibi</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina1" width="560" height="660" viewBox="0 0 560 660" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:34px">
+      <p class="lead">Her kelime binaya <b>zemin kattan</b> girer, <b>28 kat</b> çıkar, cevap <b>en üstten</b> çıkar.</p>
+      <p class="lead">Her katta biraz daha işlenir.</p>
+      <p class="lead">Ben her katta duruyorum ve soruyorum: <b class="hot">“Şu an ne düşünüyorsun?”</b></p>
+      <p class="mid soft">Hastaya “neren ağrıyor?” diye sormak yerine MR çekmek gibi.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>5 / 13</span></div>
+</section>
+
+<!-- 6 ÜÇ SORU -->
+<section class="s">
+  <div class="sec"><i></i>Ne yaptım?</div>
+  <h1>Modelin içine üç soru sordum</h1>
+  <div class="row grow" style="gap:36px;align-items:stretch">
+    <div class="stp"><div class="no">1</div><h2>Kararı hangi katta veriyor?</h2><p>Her katta “şimdi dursan EVET mi derdin, HAYIR mı?” diye okuyorum.</p><p class="note" style="margin-top:auto">Araç: logit lens</p></div>
+    <div class="stp"><div class="no">2</div><h2>Düşünürken resme bakıyor mu?</h2><p>Her kelimeyi yazarken dikkatinin ne kadarı resimde, ne kadarı kendi yazısında?</p><p class="note" style="margin-top:auto">Araç: dikkat ölçümü</p></div>
+    <div class="stp"><div class="no">3</div><h2>Hangi katlar zayıf?</h2><p>Hiç resim göstermeden, sadece ağırlıklara bakarak her katın ne kadar iyi eğitildiğini ölçüyorum.</p><p class="note" style="margin-top:auto">Araç: WeightWatcher</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">Model: Qwen3-VL-2B-Thinking · Veri: Anti-UAV300 termal drone videoları · İlk deney: 4 termal resim</p>
+  <div class="foot"><span>Termal VLM</span><span>6 / 13</span></div>
+</section>
+
+<!-- 7 TAHMİN -->
+<section class="s dark">
+  <span class="chip">SİZCE?</span>
+  <h1>Model daha uzun düşünürse ne olur?</h1>
+  <div class="col grow" style="gap:28px;max-width:1350px">
+    <div class="opt"><span>A</span>Daha doğru olur. Düşünmek iyidir.</div>
+    <div class="opt"><span>B</span>Hiçbir şey değişmez.</div>
+    <div class="opt"><span>C</span>Yanlışına daha çok inanır.</div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>7 / 13</span></div>
+</section>
+
+<!-- 8 CEVAP C -->
+<section class="s">
+  <div class="sec"><i></i>Bulgu 1</div>
+  <h1>Cevap C: düşündükçe yanlışına daha çok inanıyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <div style="flex:none;width:1080px">
+      <div class="bars">
+        <div><div class="v">45×</div><div class="b" style="height:7%"></div></div>
+        <div><div class="v">180×</div><div class="b" style="height:29%"></div></div>
+        <div><div class="v">380×</div><div class="b" style="height:62%"></div></div>
+        <div><div class="v">610×</div><div class="b" style="height:100%"></div></div>
+      </div>
+      <div class="bl"><div>düşünmeden</div><div>32 kelime</div><div>64 kelime</div><div>128 kelime</div></div>
+    </div>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">“HAYIR” cevabını “EVET”ten <b class="hot">kaç kat</b> daha olası görüyor?</p>
+      <p class="lead">Önce 45 kat, sonunda <b>610 kat</b>.</p>
+      <p class="mid soft">Yani düşünmek düzeltmiyor, yanlışı pekiştiriyor.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:18px">4 resmin ortalaması · şimdilik ilk ipucu, kesin sonuç değil</p>
+  <div class="foot"><span>Termal VLM</span><span>8 / 13</span></div>
+</section>
+
+<!-- 9 HANGİ KAT -->
+<section class="s">
+  <div class="sec"><i></i>Bulgu 2</div>
+  <h1>Orta katlar “drone var”a yakın, üst katlar “hayır”a çeviriyor</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina2" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead"><b style="color:var(--blue)">8–17. katlar:</b> okuma “drone var” tarafında.</p>
+      <p class="lead"><b class="hot">18–22. katlar:</b> fikrini değiştiriyor, karar “hayır”a dönüyor.</p>
+      <p class="mid soft">Yani içeride bir yerde drone'u fark ediyor olabilir; üst katlar bunu bastırıyor.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>9 / 13</span></div>
+</section>
+
+<!-- 10 DİKKAT -->
+<section class="s">
+  <div class="sec"><i></i>Bulgu 3</div>
+  <h1>Düşündükçe resme bakmayı bırakıyor</h1>
+  <div class="col grow" style="gap:44px;justify-content:center">
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Düşüncenin başı</b><br><span class="soft">resmi anlatırken</span></div><div class="gauge" style="flex:1"><i style="width:12%"></i></div><div class="big" style="width:300px;flex:none;font-size:80px;color:var(--blue)">%10–13</div></div>
+    <div class="row" style="gap:40px;align-items:center"><div class="mid" style="width:420px;flex:none"><b>Sonrası</b><br><span class="soft">70. kelimeden sonra</span></div><div class="gauge" style="flex:1"><i style="width:3%"></i></div><div class="big hot" style="width:300px;flex:none;font-size:80px">%2–4</div></div>
+    <p class="lead">Dikkatinin çok azı resimde kalıyor; gerisi <b>kendi yazdığı metinde</b>: “drone'lar genelde neye benzer?”</p>
+  </div>
+  <p class="note">Çubuk: dikkatin resme giden payı · 4 resmin ortak deseni</p>
+  <div class="foot"><span>Termal VLM</span><span>10 / 13</span></div>
+</section>
+
+<!-- 11 AĞIRLIK -->
+<section class="s">
+  <div class="sec"><i></i>Bulgu 4</div>
+  <h1>Zayıf eğitilmiş katlar da tam aynı yerde</h1>
+  <div class="row grow" style="gap:70px;align-items:center">
+    <svg id="bina3" width="760" height="620" viewBox="0 0 760 620" style="flex:none"></svg>
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">Hiç resim göstermeden, sadece ağırlıklara baktım.</p>
+      <p class="lead"><b style="color:var(--p)">17–23. katlar</b> diğerlerinden daha zayıf eğitilmiş çıktı.</p>
+      <p class="lead">Kararın “hayır”a döndüğü katlarla <b>aynı bölge</b>.</p>
+      <p class="mid soft">Fizik bağlantısı: rastgele matris teorisi.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>11 / 13</span></div>
+</section>
+
+<!-- 12 GÖZLÜK -->
+<section class="s">
+  <div class="sec"><i></i>Sıradaki adım</div>
+  <h1>Şimdi düşünceye dokunacağım: modele “gözlük” takmak</h1>
+  <div class="row grow" style="gap:60px;align-items:stretch">
+    <div class="col" style="flex:1;gap:30px">
+      <p class="lead">Model düşünürken, 17–23. katlarda resme <b>2–4 kat daha fazla</b> baktıracağım.</p>
+      <p class="lead">Modeli yeniden eğitmiyorum; sadece düşünme sırasında dokunuyorum.</p>
+      <p class="mid soft">Kod hazır, bu hafta çalıştırıyorum.</p>
+    </div>
+    <div class="card col" style="flex:1;gap:20px;background:#121726;border-color:#121726;color:#F1ECE4">
+      <span class="chip" style="margin:0">SİZCE?</span>
+      <p class="mid" style="color:#F1ECE4">Gözlük takınca ne olacak?</p>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">A</span>Drone'u bulur</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">B</span>Hiçbir şey değişmez</div>
+      <div class="opt" style="font-size:32px;padding:20px 26px"><span style="width:60px;height:60px;font-size:32px">C</span>Her şeye “drone” der</div>
+    </div>
+  </div>
+  <div class="foot"><span>Termal VLM</span><span>12 / 13</span></div>
+</section>
+
+<!-- 13 ÖZET -->
+<section class="s dark">
+  <div class="sec"><i></i>Özetle</div>
+  <div class="col grow" style="justify-content:center;gap:40px">
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">1.</span> Model drone'u gördü ama tanımadı.</p>
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">2.</span> Düşündükçe resimden koptu, yanlışına daha çok inandı.</p>
+    <p style="font:600 54px/1.25 Rubik"><span style="color:var(--y)">3.</span> Sorun 17–23. katlarda olabilir; şimdi orayı düzeltmeyi deneyeceğim.</p>
+    <p style="font:700 52px Rubik;color:var(--o);margin-top:30px">Teşekkürler</p>
+  </div>
+  <div class="foot"><span>Elif Beyza Çınar · İTÜ Fizik Mühendisliği</span><span>13 / 13</span></div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y,'font-family':'Nunito Sans','font-size':26,fill:'#4B5163'},a||{}),p);e.textContent=s;return e};
+/* bina: 28 kat; renk fonksiyonu kat numarasına göre */
+function bina(id,color,marks){
+  const g=document.getElementById(id);const H=+g.getAttribute('height');const x0=60,w=300,top=110,fh=(H-top-70)/28;
+  el('path',{d:`M${x0-10},${top} L${x0+w/2},${top-46} L${x0+w+10},${top} Z`,fill:'#121726'},g);
+  for(let k=0;k<28;k++){const y=top+(27-k)*fh;el('rect',{x:x0,y,width:w,height:fh-3,rx:3,fill:color(k)},g);
+    if(k%5===0||k===27)txt(g,x0-14,y+fh-6,String(k),{'text-anchor':'end','font-family':'JetBrains Mono','font-size':18})}
+  txt(g,x0+w/2,top+28*fh+34,'zemin: resim + soru girer',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  txt(g,x0+w/2,top-56,'cevap: EVET / HAYIR',{'text-anchor':'middle','font-weight':700,fill:'#121726'});
+  (marks||[]).forEach(([a,b,c,l1,l2])=>{const y1=top+(27-b)*fh,y2=top+(28-a)*fh-3;const X=x0+w+24;
+    el('path',{d:`M${X},${y1} h14 V${y2} h-14`,fill:'none',stroke:c,'stroke-width':5},g);
+    txt(g,X+30,(y1+y2)/2-4,l1,{'font-weight':800,fill:c,'font-size':26});
+    if(l2)txt(g,X+30,(y1+y2)/2+26,l2,{fill:c,'font-size':22});});
+}
+bina('bina1',k=>k%2?'#E7DFD2':'#DDD3C3',[]);
+{const g=document.getElementById('bina1');const H=660,top=110,fh=(H-top-70)/28;
+ [0,9,20].forEach((k,i)=>{const y=top+(27-k)*fh+fh/2;el('circle',{cx:430,cy:y,r:16,fill:'#FF6B35'},g);el('path',{d:`M372,${y} H412`,stroke:'#FF6B35','stroke-width':4},g);txt(g,454,y+9,i===2?'?':'?',{'font-weight':800,fill:'#B8410E','font-size':30})});
+ txt(g,420,top+(27-20)*fh-30,'bakıyorum',{'font-weight':700,fill:'#B8410E','font-size':22});}
+const C2=k=>k<8?'#D9D4CC':k<=17?'#4C7DFF':k<=22?'#FF6B35':'#C2410C';
+bina('bina2',C2,[[8,17,'#2F5BD8','“drone var”a yakın',''],[18,22,'#B8410E','“hayır”a dönüyor','karar burada'],[0,7,'#8A8F9E','ilk katlar','okuma henüz anlamsız']]);
+bina('bina3',C2,[[17,23,'#8E3BB8','zayıf eğitilmiş','(WeightWatcher)'],[8,16,'#2F5BD8','“drone var”a yakın','']]);
+}
+</script>
+</body>
+</html>
