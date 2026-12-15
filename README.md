@@ -4,7 +4,7 @@
 
 Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek karar verebiliyor. Bu proje, termal (kızılötesi) görüntülerde bu düşünme sürecinin **içeride nasıl işlediğini** inceliyor ve bu bilgiyi düşünmeyi daha kısa ve görsel kanıta daha bağlı hale getirmek için kullanıyor.
 
-- Sunum: [docs/sunum.md](docs/sunum.md)
+- Sunum: [sunum/Termal_VLM_Sunum.pdf](sunum/Termal_VLM_Sunum.pdf)
 - Çalışma raporu (taslak): [docs/rapor_taslak.md](docs/rapor_taslak.md)
 - Literatür taraması: [docs/literatur.md](docs/literatur.md)
 - Çalışma günlüğü: [docs/gunluk.md](docs/gunluk.md)
