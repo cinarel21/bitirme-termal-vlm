@@ -5,6 +5,7 @@
 - `Termal_VLM_Sunum_10dk.pdf`: 25 ana slayt (içindekiler dahil) + 1 kaynakça slaytı (16:9). Her slaytta tek fikir, grafik/şekil ağırlıklı; kaynakça özetten sonra.
 - `Sunum_Metni_10dk.pdf`: slayt slayt konuşma metni (~9 dakika), yöntem notları ve olası sorular.
 - `slaytlar10.html`: PDF'in kaynağı (Chromium ile 1920×1080 sayfa olarak yazdırılır; `img/` klasörünü kullanır).
+- `prova.html`: prova sayfası (25 slaytın metni, ezber kelimeleri, zamanlı prova, kavram dersleri, hoca soruları, sayılar).
 
 Akış: kapak ve içindekiler (1–2) → motivasyon, model ve veri (3–7) → problem ve sorular (8–9) → literatür (10) → bulgular (11–15) → hipotez ve deneyler (16–23) → sıradaki adımlar ve özet (24–25) → kaynakça.
 
@@ -22,4 +23,4 @@ Bütün sayılar koşulmuş deneylerden gelir: `docs/sonuclar.md` (tablolar) ve 
 - "45 kat → 610 kat", bina (logit lens) ve dikkat bulguları 4 resimlik ilk denemeden; büyük örneklemde tekrarlanacak.
 - 45 kat → 610 kat, ortalama YES−NO logit farkından gelir: e^3,81 ≈ 45 (B = 0), e^6,42 ≈ 614 (B = 128).
 
-Önceki 13 slaytlık 10 dakikalık sürüm (ağırlık deneylerinden önce) git geçmişinde: `f47c401`. `slaytlar.html` ve `prova.html` o sürüme aittir.
+Önceki 13 slaytlık 10 dakikalık sürüm (ağırlık deneylerinden önce) git geçmişinde: `f47c401`. `slaytlar.html` o sürüme aittir.
